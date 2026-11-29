@@ -69,3 +69,11 @@ Implementar depois das outras duas changes na mesma `dev`. Não criar migração
 Concluir atualização conjunta de pacote/lockfile, três propostas e `.release.json` em `0.6.0`. Executar checks locais e abrir imediatamente PR `dev` → `main`, fornecendo instruções de execução e teste de tags, abas e campo removido. Cada fix posterior incrementa patch e alinha a entrega inteira. O titular faz merge; produção valida o commit final, cria tag e publica no Pages no mesmo workflow, sem modificar a main. Registrar versão pública, tag, commit, execução e homologação.
 
 Em regressão de layout, corrigir em `dev` e entregar por PR. Para regressão de dados, preferir correção compatível com tipos/marcadores; não reativar deduplicação antiga sobre coleções com homônimos de tipos diferentes nem mover tags publicadas.
+
+## Patches 0.6.1 e 0.6.2 — revisão do PR #9
+
+A entrega alvo passa a 0.6.2, incluindo a paginação preparada na 0.6.1 e a troca de selects por rádios, sem publicação intermediária. A biblioteca mede a própria largura com ResizeObserver; cards usam largura mínima de referência de 160 px, gap de 16 px e uma a cinco colunas. O hook fornece o mesmo número ao grid via variável CSS e à capacidade `ceil(12 / colunas) * colunas`. Isso substitui os breakpoints de viewport da lista. Em cinco colunas a capacidade é 15; nas demais é 12. A última página aceita sobra e não duplica conteúdo.
+
+A navegação guarda o índice de referência da obra, em vez de apenas o número de página. Redimensionar recalcula a página desse índice sem atualizar o índice sucessivamente durante animações do menu, evitando deriva. Trocas explícitas de aba/filtro/ordem reiniciam o índice; salvar calcula a posição com a capacidade atual. O observador acompanha a seção sempre montada, inclusive quando a lista está vazia, e é desconectado ao desmontar.
+
+Os campos de progresso/tipo do formulário usam fieldset/legend e rádios nativos com nomes distintos; mantêm valores padrão e validação existentes. O filtro de tipo da barra de busca continua independente. Testar quantidade/ordem em páginas completas e na sobra, redimensionamento em uma a cinco colunas, abertura do menu, foco após salvar, escolhas de rádio por teclado e round trip local/remoto.

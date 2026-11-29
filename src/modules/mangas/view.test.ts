@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { readingPage, visibleReadings } from './view'
+import { readingPage, readingLayout, visibleReadings } from './view'
 import type { Manga } from './model'
 const records: Manga[] = [
   { id: 'b', title: 'Zebra', lastReadOn: '2026-01-01', lastChapter: '1', updatedAt: '' },
@@ -52,4 +52,15 @@ it('combina aba, tipo e busca antes da paginação sem alterar a coleção', () 
   expect(readingPage(filtered, 2)).toMatchObject({ current: 2, total: 2, first: 13, last: 15 })
   expect(visibleReadings(items, '', 'date-desc', 'in-progress', 'novel')).toEqual([])
   expect(items).toEqual(before)
+})
+
+it('ajusta capacidade para linhas completas em uma a cinco colunas', () => {
+  for (const [width, columns, pageSize] of [[280, 1, 12], [361, 2, 12], [520, 3, 12], [704, 4, 12], [1088, 5, 15]]) {
+    expect(readingLayout(width)).toEqual({ columns, pageSize })
+    const items = Array.from({ length: 126 }, (_, index) => index)
+    const pages = Array.from({ length: Math.ceil(items.length / pageSize) }, (_, index) => readingPage(items, index + 1, pageSize))
+    expect(pages.slice(0, -1).every(page => page.items.length % columns === 0)).toBe(true)
+    expect(pages.flatMap(page => page.items)).toEqual(items)
+    expect(pages.at(-1)?.items).toHaveLength(6)
+  }
 })

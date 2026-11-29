@@ -28,7 +28,7 @@ Registros sem progresso SHALL ser tratados como Em andamento ao consultar, filtr
 - **THEN** a interface informa incompatibilidade e preserva os dados e pendências, bloqueando a edição da seção
 
 ### Requirement: Dividir a biblioteca em abas de progresso
-A biblioteca SHALL oferecer duas abas acessíveis, Em andamento e Concluídas, abrindo inicialmente Em andamento. A aba ativa SHALL combinar com busca, tipo e ordem antes de paginar em 12 obras. Trocar a aba SHALL reiniciar a primeira página sem chamadas Drive ou novas pendências. Os totais exibidos MUST distinguir resultados da aba e coleção completa.
+A biblioteca SHALL oferecer duas abas acessíveis, Em andamento e Concluídas, abrindo inicialmente Em andamento. A aba ativa SHALL combinar com busca, tipo e ordem antes de paginar com capacidade próxima de 12 obras e linhas completas. Trocar a aba SHALL reiniciar a primeira página sem chamadas Drive ou novas pendências. Os totais exibidos MUST distinguir resultados da aba e coleção completa.
 
 #### Scenario: Combinar abas com busca e paginação
 - **WHEN** o leitor abre a aba Concluídas e pesquisa um título em uma biblioteca paginada

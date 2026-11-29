@@ -96,6 +96,30 @@ A sincronização SHALL unir obras de cache/fila e Drive por UUID ou combinaçã
 - **AND** registros e exclusões antigos sem tipo equivalem a Comics, sem excluir uma Novel homônima de UUID diferente
 
 
+### Requirement: Paginar a biblioteca localmente
+O módulo SHALL paginar após filtros/ordem com capacidade igual ao menor múltiplo das colunas que alcance 12 obras. Grid e paginação SHALL usar a largura disponível, inclusive ao recolher o menu. Navegar MUST NOT consultar Drive ou alterar dados. Filtros/ordem SHALL reiniciar a página; salvar SHALL revelar e focar a obra. Redimensionar SHALL manter visível a obra de referência, sem roubar foco. A última página SHALL aceitar sobra com cards do mesmo tamanho.
+
+#### Scenario: Biblioteca com 126 obras
+- **WHEN** o leitor carrega 126 obras com até quatro colunas
+- **THEN** vê no máximo 12 registros por página, 11 páginas no total e 6 registros na última
+- **AND** apenas as imagens da página exibida são montadas e navegar não faz chamadas Drive
+
+#### Scenario: Filtrar ou salvar fora da primeira página
+- **WHEN** o leitor busca/ordena ou salva uma obra em uma biblioteca paginada
+- **THEN** a busca/ordenação abre a primeira página e salvar abre a página da obra, fecha o formulário e move o foco para ela
+- **AND** os dados e a ordenação persistida permanecem intactos até edição explícita
+
+#### Scenario: Completar as linhas em cinco colunas
+- **WHEN** a biblioteca tem cinco colunas e 126 obras
+- **THEN** cada página intermediária mostra 15 obras em três linhas completas, com nove páginas e seis obras na última
+- **AND** a sobra da última página permanece alinhada à esquerda, sem duplicar obras ou esticar cards
+
+#### Scenario: Redimensionar e recolher o menu
+- **WHEN** a largura da biblioteca muda ao redimensionar a janela ou abrir e recolher o menu
+- **THEN** grid e paginação compartilham a nova quantidade de colunas e a obra de referência continua na página exibida
+- **AND** ordem, filtros, foco e pendências são preservados sem chamadas Drive
+
+
 ## ADDED Requirements
 
 ### Requirement: Classificar obras como Comics ou Novel
@@ -112,7 +136,7 @@ O módulo SHALL permitir selecionar Comics ou Novel no cadastro e na edição e 
 - **AND** um tipo presente incompatível gera erro recuperável sem apagamento da coleção
 
 ### Requirement: Filtrar o tipo dentro de cada aba de progresso
-Cada aba de progresso SHALL oferecer filtro Todos, Comics ou Novel, inicialmente Todos. O filtro SHALL combinar com busca e ordem antes da paginação local em 12 obras. Trocar tipo ou aba SHALL reiniciar a primeira página sem chamadas Drive ou pendências; trocar aba SHALL manter busca, tipo e ordem. Salvar SHALL revelar a obra na aba e página correspondentes, limpar a busca e limpar o filtro de tipo somente se ele ocultar a obra.
+Cada aba de progresso SHALL oferecer filtro Todos, Comics ou Novel, inicialmente Todos. O filtro SHALL combinar com busca e ordem antes da paginação local com linhas completas e capacidade próxima de 12 obras. Trocar tipo ou aba SHALL reiniciar a primeira página sem chamadas Drive ou pendências; trocar aba SHALL manter busca, tipo e ordem. Salvar SHALL revelar a obra na aba e página correspondentes, limpar a busca e limpar o filtro de tipo somente se ele ocultar a obra.
 
 #### Scenario: Combinar Novel com leituras concluídas
 - **WHEN** o leitor abre Concluídas, seleciona Novel e busca um título
@@ -123,3 +147,11 @@ Cada aba de progresso SHALL oferecer filtro Todos, Comics ou Novel, inicialmente
 - **WHEN** o leitor altera Comics para Novel com o filtro Comics ativo e salva
 - **THEN** a interface limpa o filtro impeditivo, mantém a aba do progresso da obra e alcança seu card na página correta
 - **AND** nenhuma alteração é enviada ao Drive sem Sincronizar
+
+### Requirement: Escolher tipo e progresso por rádio
+O formulário SHALL apresentar Progresso da leitura e Tipo de obra como grupos de rádio identificados por legendas, com uma opção selecionada em cada grupo. As escolhas SHALL ser acessíveis por teclado e manter o mesmo salvamento manual. O filtro de tipo da biblioteca SHALL permanecer independente.
+
+#### Scenario: Alterar escolhas no formulário
+- **WHEN** o leitor abre cadastro ou edição e escolhe Concluída ou Novel por rádio
+- **THEN** a seleção fica explícita no respectivo grupo e é preservada ao salvar, sem envio automático
+- **AND** os campos não usam select nem alteram implicitamente capítulo e data

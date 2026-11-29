@@ -32,6 +32,14 @@
 - [ ] 5.4 Tratar fixes posteriores com patch incrementado em pacote, lockfile e três propostas no mesmo PR, verificando a seleção de release e os checks pertinentes a cada correção.
 - [ ] 5.5 Após merge do titular, conferir workflow Prod, tag, pacote/lockfile, alvos e versão pública/SHA, registrar URL/execução e homologação; verificar que produção não cria commits de versão nem move tags.
 
+## 6. Patches de revisão 0.6.1 e 0.6.2
+
+- [x] 6.1 Medir largura da biblioteca e compartilhar colunas entre grid e capacidade múltipla, verificando uma a cinco colunas em testes de paginação e navegador.
+- [x] 6.2 Preservar a obra de referência ao redimensionar/recolher menu e foco ao salvar; verificar ausência de perda, duplicação, tráfego Drive e pendências novas ao navegar.
+- [x] 6.3 Trocar progresso e tipo do formulário por rádios com legendas e seleção exclusiva, verificando teclado, cadastro/edição e persistência nos testes existentes.
+- [x] 6.4 Alinhar pacote, lockfile e três propostas à versão 0.6.2, documentar revisão e validar lint/tipos/testes/build/release/OpenSpec/navegador.
+- [ ] 6.5 Enviar o patch ao mesmo PR #9, preservar Closes #8 e verificar CI, entregando checklist de validação ao titular.
+
 ## Workflow follow-up
 
 - Sincronizar specs e arquivar as três changes somente após a revisão e solicitação de encerramento pelo titular.

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { useHub } from '../../shared/session/hooks'
 import { canonical } from '../../shared/storage/library'
@@ -6,7 +6,8 @@ import { absoluteDay, elapsed, readingEmphasis } from './dates'
 import { readSection, readingStatus, workType, type ReadingStatus, type WorkType, removeReading, updateReading, validateFields, type Errors, type Manga, type MangaSection } from './model'
 import { useLocalDay } from './useLocalDay'
 import { ReadingCard } from './ReadingCard'
-import { PAGE_SIZE, readingPage, visibleReadings, type ReadingOrder } from './view'
+import { useReadingLayout } from './useReadingLayout'
+import { readingPage, visibleReadings, type ReadingOrder } from './view'
 import './mangas.css'
 import { DriveNotice } from '../../shared/components/DriveNotice'
 import { Notice } from '../../shared/components/Notice'
@@ -38,7 +39,10 @@ export function MangasPage() {
   const [typeFilter, setTypeFilter] = useState<WorkType | 'all'>('all')
   const [query, setQuery] = useState('')
   const [order, setOrder] = useState<ReadingOrder>('date-desc')
-  const [requestedPage, setRequestedPage] = useState(1)
+  const { columns, pageSize, ref: layoutRef } = useReadingLayout()
+  const [anchorIndex, setAnchorIndex] = useState(0)
+  const requestedPage = Math.floor(anchorIndex / pageSize) + 1
+  const setRequestedPage = (next: number) => setAnchorIndex((next - 1) * pageSize)
   const formTitle = useRef<HTMLInputElement>(null)
   const createButton = useRef<HTMLButtonElement>(null)
   const libraryHeading = useRef<HTMLHeadingElement>(null)
@@ -56,7 +60,7 @@ export function MangasPage() {
   const feedbackVisible = feedback && section.items.some(item => item.id === feedback.record.id && canonical(item) === canonical(feedback.record))
   const feedbackConfirmed = feedback && confirmed.some(item => item.id === feedback.record.id && canonical(item) === canonical(feedback.record))
   const visible = visibleReadings(section.items, query, order, activeStatus, typeFilter)
-  const page = readingPage(visible, requestedPage)
+  const page = readingPage(visible, requestedPage, pageSize)
   const changePage = (next: number) => {
     setRequestedPage(next)
     requestAnimationFrame(() => libraryHeading.current?.focus())
@@ -82,10 +86,10 @@ export function MangasPage() {
     const nextType = typeFilter === 'all' || typeFilter === workType(record) ? typeFilter : 'all'
     setActiveStatus(nextStatus); setTypeFilter(nextType)
     const position = visibleReadings(next.items, '', order, nextStatus, nextType).findIndex(item => item.id === record.id)
-    setRequestedPage(Math.floor(position / PAGE_SIZE) + 1)
+    setRequestedPage(Math.floor(position / pageSize) + 1)
     requestAnimationFrame(() => document.getElementById(`reading-${record.id}`)?.focus())
   }
-  return <section className="mangas-page" aria-labelledby="mangas-title">
+  return <section ref={layoutRef} className="mangas-page" aria-labelledby="mangas-title" style={{ '--reading-columns': columns } as CSSProperties}>
     <div className="mangas-heading"><div><p className="eyebrow">SUAS LEITURAS</p><h1 id="mangas-title">Mangás</h1>
       <p className="page-description">Guarde onde parou. Retome no seu ritmo.</p></div>
       <button ref={createButton} className="manga-primary" disabled={!canEdit} onClick={() => open()}><Icon name="plus" />Cadastrar mangá</button>
@@ -122,8 +126,8 @@ export function MangasPage() {
       {section.items.some(item => item.id === draft.id) && <div className="reading-details"><p>Última leitura em <time dateTime={draft.lastReadOn}>{absoluteDay(draft.lastReadOn)}</time></p><p className={`manga-elapsed manga-elapsed-${readingEmphasis(draft.lastReadOn, today)}`}>{elapsed(draft.lastReadOn, today)}</p></div>}
       <p className="manga-help">A data é o dia em que você leu, mesmo que esteja cadastrando depois. Corrigir título ou capítulo mantém essa data.</p>
       <div className="manga-fields">
-        <div><label htmlFor="reading-status">Progresso da leitura</label><select id="reading-status" value={readingStatus(draft)} onChange={event => setDraft({ ...draft, readingStatus: event.target.value as ReadingStatus })}><option value="in-progress">Em andamento</option><option value="completed">Concluída</option></select></div>
-        <div><label htmlFor="work-type">Tipo de obra</label><select id="work-type" value={workType(draft)} onChange={event => setDraft({ ...draft, workType: event.target.value as WorkType })}><option value="comics">Comics</option><option value="novel">Novel</option></select></div>
+        <fieldset className="reading-options"><legend>Progresso da leitura</legend>{(['in-progress', 'completed'] as const).map(status => <label key={status}><input type="radio" name="reading-status" value={status} checked={readingStatus(draft) === status} onChange={() => setDraft({ ...draft, readingStatus: status })} />{status === 'completed' ? 'Concluída' : 'Em andamento'}</label>)}</fieldset>
+        <fieldset className="reading-options"><legend>Tipo de obra</legend>{(['comics', 'novel'] as const).map(type => <label key={type}><input type="radio" name="work-type" value={type} checked={workType(draft) === type} onChange={() => setDraft({ ...draft, workType: type })} />{type === 'novel' ? 'Novel' : 'Comics'}</label>)}</fieldset>
         <div className="manga-title-field"><label htmlFor="manga-title">Título</label><input ref={formTitle} id="manga-title" value={draft.title} required aria-invalid={!!errors.title} aria-describedby={errors.title ? 'title-error' : undefined} onChange={event => setDraft({ ...draft, title: event.target.value })} />{errors.title && <span id="title-error" className="field-error">{errors.title}</span>}</div>
         <div className="manga-title-field"><label htmlFor="manga-english-title">Nome em inglês (opcional)</label><input id="manga-english-title" value={draft.englishTitle ?? ''} placeholder="Ex.: The Beginning After the End" aria-describedby="english-title-help" onChange={event => setDraft({ ...draft, englishTitle: event.target.value })} /><span id="english-title-help" className="manga-help">Aparece como nome secundário e também pode ser usado na busca.</span></div>
         <div><label htmlFor="manga-chapter">Último capítulo lido</label><input id="manga-chapter" value={draft.lastChapter} required placeholder="Ex.: 1130, 12.5 ou Extra 1" aria-invalid={!!errors.lastChapter} aria-describedby={errors.lastChapter ? 'chapter-error' : undefined} onChange={event => setDraft({ ...draft, lastChapter: event.target.value })} />{errors.lastChapter && <span id="chapter-error" className="field-error">{errors.lastChapter}</span>}</div>
@@ -153,7 +157,7 @@ export function MangasPage() {
           const isPending = !saved || canonical(saved) !== canonical(item)
           return <ReadingCard today={today} key={`${item.id}-${item.updatedAt}`} item={item} pending={isPending} canEdit={!!canEdit} highlighted={feedback?.record.id === item.id} onEdit={() => open(item)} onDelete={trigger => { deletionTrigger.current = trigger; setDeleting(item) }} />
         })}</ul>}
-      {visible.length > PAGE_SIZE && <nav className="manga-pagination" aria-label="Paginação da biblioteca">
+      {visible.length > pageSize && <nav className="manga-pagination" aria-label="Paginação da biblioteca">
         <button className="manga-secondary" aria-label="Página anterior" disabled={page.current === 1} onClick={() => changePage(page.current - 1)}>Anterior</button>
         {page.controls.map((number, index) => number === 'gap' ? <span key={`gap-${index}`} aria-hidden="true">…</span> : <button key={number} className="manga-secondary" aria-label={`Página ${number}`} aria-current={number === page.current ? 'page' : undefined} disabled={number === page.current} onClick={() => changePage(number)}>{number}</button>)}
         <button className="manga-secondary" aria-label="Próxima página" disabled={page.current === page.total} onClick={() => changePage(page.current + 1)}>Próxima</button>

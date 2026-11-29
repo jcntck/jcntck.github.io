@@ -6,7 +6,7 @@ O titular quer distinguir leituras concluídas de leituras em andamento na [issu
 
 ## Version
 
-`0.6.0`
+`0.6.2`
 
 Incremento minor solicitado pelo titular sobre `0.5.6`, na mesma entrega de `fix-drive-sync-experience` e `add-work-types-and-card-details`.
 
@@ -32,4 +32,12 @@ Nenhuma.
 
 Afeta modelo/validação, formulário, `visibleReadings`, paginação, resumo e `ReadingCard`. Usa `modules.mangas`, UUID e `updatedAt` existentes, sem criar outra biblioteca ou fila. Novos testes cobrem legado, troca de progresso, filtros e round trip no cache/Drive.
 
-Implementar em `dev` após o fluxo de sincronização e antes dos detalhes de tipo/card. Entregar as três changes em `0.6.0`, alinhando pacote/lockfile e seleção de release. Abrir PR `dev` → `main` assim que implementação e checks locais terminarem, com instruções de teste; correções do titular incrementam patch de toda a entrega. O titular faz o merge; o workflow de produção valida, cria tag e publica, sem commits de versão na main. Registrar evidências e homologação.
+Implementar em `dev` após o fluxo de sincronização e antes dos detalhes de tipo/card. Entregar as três changes em `0.6.2`, alinhando pacote/lockfile e seleção de release. Abrir PR `dev` → `main` assim que implementação e checks locais terminarem, com instruções de teste; correções do titular incrementam patch de toda a entrega. O titular faz o merge; o workflow de produção valida, cria tag e publica, sem commits de versão na main. Registrar evidências e homologação.
+
+## Patch 0.6.1
+
+Revisão no PR #9: paginação alinhada às colunas medidas da biblioteca, com capacidade arredondada para linhas completas e preservação da obra de referência ao redimensionar. Versão inicial aprovada: 0.6.0; patch preparado: 0.6.1, incorporado à 0.6.2 sem entrega intermediária.
+
+## Patch 0.6.2
+
+Nova revisão no mesmo ciclo: Progresso da leitura e Tipo de obra usam grupos de rádio acessíveis no formulário. Inclui a paginação responsiva preparada na 0.6.1, sem publicação intermediária.
