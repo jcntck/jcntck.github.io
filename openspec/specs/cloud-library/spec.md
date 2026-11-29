@@ -111,7 +111,7 @@ O sistema SHALL exibir link para o documento confirmado da conta atual após lei
 - **AND** sair ou trocar a conta remove o link anterior da UI
 
 ### Requirement: Coordenar sincronização com estado compartilhado
-O sistema SHALL compartilhar identidade, conexão Drive e sincronização entre shell e consumidores, distinguindo pendência de sucesso remoto. Sincronizar SHALL obter autorização quando necessária, conferir conta e documento e só confirmar sucesso após conclusão remota. Sem pendência, SHALL apenas reler, sem criar arquivo ou alteração. Falha de autorização ou leitura MUST impedir envio e preservar pendências não superadas pela política de atualização.
+O sistema SHALL compartilhar identidade, conexão Drive e sincronização entre shell e consumidores, distinguindo pendência de sucesso remoto. Sincronizar SHALL obter autorização quando necessária, conferir conta e documento e só confirmar sucesso após conclusão remota. Sem pendência após leitura e mescla, SHALL concluir sem criar arquivo ou alteração. Falha de autorização ou leitura MUST impedir envio e preservar pendências não superadas pela política de atualização.
 
 #### Scenario: Preparar e enviar amostra técnica
 - **WHEN** o usuário prepara uma amostra e depois escolhe sincronizar
@@ -138,9 +138,19 @@ O sistema SHALL compartilhar identidade, conexão Drive e sincronização entre 
 - **AND** a interface distingue falha de autorização/leitura de sincronização confirmada e permite nova tentativa explícita
 
 #### Scenario: Sincronizar sem alterações pendentes
-- **WHEN** o usuário solicita Sincronizar sem pendências, inclusive após obter nova autorização
+- **WHEN** o usuário solicita Sincronizar e a leitura e mescla não produzem pendências, inclusive após obter nova autorização
 - **THEN** a aplicação apresenta o resultado da leitura remota sem criar documento vazio ou nova operação
 - **AND** não anuncia gravação de uma alteração que não foi enviada
+
+#### Scenario: Mescla gera pendência durante o clique
+- **WHEN** o leitor solicita Sincronizar sem pendência inicial e a leitura identifica obras exclusivas locais
+- **THEN** a mescla é enviada e confirmada no mesmo ciclo, sem exigir outro clique
+- **AND** apenas Reler ou Conectar continua preservando a união como pendência sem escrita
+
+#### Scenario: Abranger a fila existente sem enviar edições futuras
+- **WHEN** há várias operações pendentes ao concluir a conferência inicial e o leitor solicita Sincronizar
+- **THEN** o ciclo envia sequencialmente as operações abrangidas e confirma o resultado, sem parar após a primeira
+- **AND** edições posteriores ao início do envio ficam recuperáveis como nova pendência sem prolongar indefinidamente o ciclo
 
 ### Requirement: Limitar sincronização automática à sessão autorizada
 O sistema SHALL oferecer sincronização manual por padrão. A automação, habilitada explicitamente na sessão, MUST executar apenas para alterações pendentes com aplicação aberta, conta conferida e token Drive válido. MUST serializar operações, pausar em falha/expiração/conflito e não abrir consentimento automaticamente.
@@ -185,7 +195,7 @@ O sistema SHALL oferecer o mesmo fluxo de autorização e sincronização aos co
 - **AND** concluir o carregamento não abre um popup sem novo acionamento do usuário
 
 ### Requirement: Distinguir confirmações temporárias de atenção persistente
-Confirmações de conexão, leitura e sincronização sem pendências ou problemas SHALL aparecer em verde por três segundos. Progresso SHALL usar estilo neutro. Pendências, cache indisponível, erros e conflitos SHALL permanecer visíveis enquanto aplicáveis. Nova confirmação SHALL reaparecer e reiniciar seu prazo; renderizações alheias MUST NOT prolongá-lo. Descartar o aviso MUST NOT alterar a fila ou a conexão.
+Confirmações de conexão, leitura e sincronização sem pendências ou problemas SHALL aparecer em verde por três segundos. Progresso SHALL usar estilo neutro. Desconexão, autorização expirada, pendências, cache indisponível, erros e conflitos SHALL permanecer visíveis enquanto aplicáveis. Nova confirmação SHALL reaparecer e reiniciar seu prazo; renderizações alheias MUST NOT prolongá-lo. Descartar o aviso MUST NOT alterar a fila ou a conexão.
 
 #### Scenario: Concluir e dispensar uma confirmação
 - **WHEN** uma operação termina com sucesso sem pendências ou problemas
@@ -195,8 +205,18 @@ Confirmações de conexão, leitura e sincronização sem pendências ou problem
 - **WHEN** uma pendência, falha ou conflito substitui a confirmação
 - **THEN** o estado de atenção fica visível e o timer anterior não o remove
 
+#### Scenario: Cache restaurado sem autorização Drive
+- **WHEN** o login restaura uma biblioteca válida e o Drive permanece desconectado, com ou sem pendências
+- **THEN** um aviso de desconexão permanece visível, inclusive depois de três segundos e ao navegar entre biblioteca e Conexão
+- **AND** se houver pendências, a interface comunica também que ainda não foram confirmadas no Drive
+
+#### Scenario: Separar desconexão de falha de rede
+- **WHEN** a autorização expira ou uma tentativa de sincronização falha por rede indisponível
+- **THEN** a interface mantém a causa correspondente e as pendências visíveis até resolução
+- **AND** não apresenta uma confirmação temporária como estado final de atenção
+
 ### Requirement: Mesclar biblioteca por obra
-O sistema SHALL mesclar mangás por UUID ou título normalizado, preservando obras exclusivas apesar da data global. Repetições SHALL usar o registro completo de maior updatedAt, com empate a favor do Drive. A regra SHALL valer ao conectar, reler e enviar antes de substituir conteúdo local. Dados incompatíveis SHALL bloquear a mescla sem descartar pendências. Outros módulos SHALL ser preservados.
+O sistema SHALL mesclar mangás por UUID ou combinação de tipo e título normalizado, preservando obras exclusivas apesar da data global. Repetições SHALL usar o registro completo de maior updatedAt, com empate a favor do Drive. A regra SHALL valer ao conectar, reler e enviar antes de substituir conteúdo local. Dados incompatíveis SHALL bloquear a mescla sem descartar pendências. Outros módulos SHALL ser preservados.
 
 #### Scenario: Bibliotecas divergentes e documento remoto mais recente
 - **WHEN** cache contém A e B e Drive contém uma versão mais recente de A e uma obra C, com documento remoto mais recente
@@ -204,7 +224,7 @@ O sistema SHALL mesclar mangás por UUID ou título normalizado, preservando obr
 - **AND** conectar mantém a mescla pendente sem gravar; sincronizar grava e confirma a união por releitura
 
 #### Scenario: Título repetido com IDs diferentes
-- **WHEN** duas obras possuem o mesmo título após normalizar maiúsculas e espaços, com UUIDs diferentes
+- **WHEN** duas obras do mesmo tipo possuem o mesmo título após normalizar maiúsculas e espaços, com UUIDs diferentes
 - **THEN** apenas a versão com updatedAt mais recente é apresentada; em empate prevalece Drive
 
 #### Scenario: Exclusão explícita e cópia antiga
@@ -215,3 +235,13 @@ O sistema SHALL mesclar mangás por UUID ou título normalizado, preservando obr
 #### Scenario: Resposta perdida ou fila posterior
 - **WHEN** uma gravação mesclada perde a resposta ou há edição posterior em fila
 - **THEN** a releitura recupera o resultado confirmado e mantém edições posteriores sem descartar obras independentes ou duplicar títulos
+
+#### Scenario: Manter Novel e Comics com o mesmo título
+- **WHEN** bibliotecas local e remota contêm obras de UUIDs diferentes, mesmo título e tipos distintos
+- **THEN** ambas são mantidas, mesmo que suas datas coincidam
+- **AND** ausência de tipo em registros antigos equivale a Comics para comparação, sem modificar o arquivo ao apenas ler
+
+#### Scenario: Excluir somente a adaptação escolhida
+- **WHEN** uma Novel tem exclusão datada e há uma Comics homônima com UUID diferente
+- **THEN** o marcador afeta somente a Novel, preservando a Comics
+- **AND** marcadores legados sem tipo correspondem a Comics; UUID igual continua reconhecendo a mesma obra após renomear ou reclassificar
