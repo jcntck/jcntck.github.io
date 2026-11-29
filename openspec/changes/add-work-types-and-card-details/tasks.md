@@ -29,7 +29,7 @@
 - [x] 5.1 Participar da atualização única em `dev` de `package.json`, ambos os campos de versão do lockfile e `.release.json` selecionando as três changes `0.6.0`; verificar release, identificação pública e alvos.
 - [x] 5.2 Validar a integração pelos checks locais obrigatórios, OpenSpec estrito e navegador pertinente, verificando que os deltas das três changes não se sobrescrevem nem contradizem as abas solicitadas.
 - [x] 5.3 Incluir tudo no PR `dev` → `main` imediatamente após implementação/checks, com comandos/URL local e roteiro para testar tags, tipos, abas e campo removido; verificar CI e manter merge exclusivo do titular.
-- [ ] 5.4 Tratar fixes posteriores com patch incrementado em pacote, lockfile e três propostas no mesmo PR, verificando a seleção de release e os checks pertinentes a cada correção.
+- [x] 5.4 Tratar fixes posteriores com patch incrementado em pacote, lockfile e três propostas no mesmo PR, verificando a seleção de release e os checks pertinentes a cada correção.
 - [ ] 5.5 Após merge do titular, conferir workflow Prod, tag, pacote/lockfile, alvos e versão pública/SHA, registrar URL/execução e homologação; verificar que produção não cria commits de versão nem move tags.
 
 ## 6. Patches de revisão 0.6.1 e 0.6.2
@@ -38,7 +38,7 @@
 - [x] 6.2 Preservar a obra de referência ao redimensionar/recolher menu e foco ao salvar; verificar ausência de perda, duplicação, tráfego Drive e pendências novas ao navegar.
 - [x] 6.3 Trocar progresso e tipo do formulário por rádios com legendas e seleção exclusiva, verificando teclado, cadastro/edição e persistência nos testes existentes.
 - [x] 6.4 Alinhar pacote, lockfile e três propostas à versão 0.6.2, documentar revisão e validar lint/tipos/testes/build/release/OpenSpec/navegador.
-- [ ] 6.5 Enviar o patch ao mesmo PR #9, preservar Closes #8 e verificar CI, entregando checklist de validação ao titular.
+- [x] 6.5 Enviar o patch ao mesmo PR #9, preservar Closes #8 e verificar CI, entregando checklist de validação ao titular.
 
 ## Workflow follow-up
 
