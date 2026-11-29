@@ -74,3 +74,12 @@
 @media(hover:hover) { .reading-card:hover .card-action { pointer-events:auto; } }
 
 .reading-card .cover-age { z-index:3; max-width:calc(100% - 54px); pointer-events:none; }
+
+.reading-tabs { display:flex; gap:8px; margin:20px 0; border-bottom:1px solid var(--border); }
+.reading-tabs button { flex:1; min-width:0; padding:10px 14px; border:0; border-bottom:3px solid transparent; background:transparent; color:var(--muted-foreground); cursor:pointer; }
+.reading-tabs button[aria-selected=true] { border-bottom-color:var(--primary); color:var(--foreground); font-weight:700; }
+.cover-bottom-tags { position:absolute; bottom:8px; left:8px; right:8px; z-index:3; display:flex; align-items:flex-end; gap:6px; justify-content:space-between; pointer-events:none; }
+.cover-type,.cover-chapter { border-radius:8px; padding:4px 6px; font-size:11px; background:color-mix(in oklch,var(--background) 94%,transparent); color:var(--foreground); }
+.cover-type { flex-shrink:0; }.cover-chapter { min-width:0; overflow-wrap:anywhere; text-align:right; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
+.reading-progress { font-size:12px; color:var(--muted-foreground); }
+.manga-fields select,.manga-toolbar select { padding:10px; border:1px solid var(--border); border-radius:8px; background:var(--background); color:var(--foreground); max-width:100%; }

@@ -52,3 +52,12 @@ it('mesclar resultado novamente não altera conteúdo nem duplica marcadores', (
   const merged = mergeMangas(deleted, { items: [a] })
   expect(mergeMangas(merged, merged)).toEqual(merged)
 })
+
+it('separa adaptações homônimas por tipo e aplica exclusão somente ao tipo escolhido', () => {
+  const comics = { id: 'a30bb95b-a749-4366-8e68-ec1e3f7bc5f3', title: 'Mesmo título', lastChapter: '12.5', lastReadOn: '2026-01-01', updatedAt: '2026-01-01T00:00:00Z' }
+  const novel = { ...comics, id: 'b30bb95b-a749-4366-8e68-ec1e3f7bc5f3', workType: 'novel' }
+  expect(mergeMangas({ items: [comics] }, { items: [novel] }).items).toHaveLength(2)
+  const deletion = { id: novel.id, title: novel.title, workType: 'novel', updatedAt: '2026-02-01T00:00:00Z' }
+  expect(mergeMangas({ items: [], deletedItems: [deletion] }, { items: [comics, novel] }).items).toEqual([comics])
+  expect(mergeMangas({ items: [], deletedItems: [{ ...deletion, id: comics.id, workType: 'comics' }] }, { items: [comics, novel] }).items).toEqual([novel])
+})

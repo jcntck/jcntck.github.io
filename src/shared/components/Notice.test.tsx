@@ -40,5 +40,15 @@ it('distingue sucesso, progresso, pendências e problemas sem promover erros a s
   expect(driveNotice({ ...ready, syncPhase: 'conflict' })?.tone).toBe('error')
   expect(driveNotice({ ...ready, phase: 'error' })?.tone).toBe('error')
   expect(driveNotice({ ...ready, message: 'A versão mais recente do Drive foi mantida.' })?.tone).toBe('warning')
-  expect(driveNotice({ ...ready, phase: 'disconnected' })).toBeNull()
+  expect(driveNotice({ ...ready, phase: 'disconnected' })).toMatchObject({ tone: 'warning', message: 'Drive desconectado.' })
+})
+
+it('mantém desconexão, pendência e limitação de cache visíveis depois do prazo de sucesso', () => {
+  vi.useFakeTimers()
+  const state: State = { ...ready, phase: 'disconnected', pending: { id: 'edit', target: 'modules', key: 'mangas', value: {} }, cacheError: 'Cache indisponível.' }
+  const notice = driveNotice(state)!
+  render(<Notice {...notice} />)
+  act(() => vi.advanceTimersByTime(10_000))
+  expect(screen.getByRole('status')).toHaveTextContent('Drive desconectado. Alterações pendentes de sincronização. Cache indisponível.')
+  expect(driveNotice({ ...ready, phase: 'expired' })).toMatchObject({ tone: 'warning', message: 'Autorização Drive expirada.' })
 })

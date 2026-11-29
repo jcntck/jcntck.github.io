@@ -43,3 +43,13 @@ it('busca pelos dois nomes sem duplicar obras e mantém a ordenação pelo títu
   const aliases = [{ ...records[0], englishTitle: 'Shared Name' }, { ...records[1], englishTitle: 'Shared Name' }, { ...records[2], title: 'Shared Name', englishTitle: 'Shared Name' }]
   expect(visibleReadings(aliases, 'shared name', 'date-desc').map(item => item.id)).toEqual(['a', 'c', 'b'])
 })
+
+it('combina aba, tipo e busca antes da paginação sem alterar a coleção', () => {
+  const items: Manga[] = Array.from({ length: 30 }, (_, index) => ({ ...records[1], id: String(index), readingStatus: index < 20 ? 'completed' : 'in-progress', workType: index < 15 ? 'novel' : 'comics' }))
+  const before = structuredClone(items)
+  const filtered = visibleReadings(items, 'world', 'date-desc', 'completed', 'novel')
+  expect(filtered).toHaveLength(15)
+  expect(readingPage(filtered, 2)).toMatchObject({ current: 2, total: 2, first: 13, last: 15 })
+  expect(visibleReadings(items, '', 'date-desc', 'in-progress', 'novel')).toEqual([])
+  expect(items).toEqual(before)
+})

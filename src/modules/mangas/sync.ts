@@ -1,4 +1,4 @@
-import { readSection, type DeletedManga, type Manga, type MangaSection } from './model'
+import { readSection, workType, type DeletedManga, type Manga, type MangaSection } from './model'
 import type { Json } from '../../shared/storage/library'
 
 const titleKey = (title: string) => title.normalize('NFKC').trim().replace(/\s+/gu, ' ').toLowerCase()
@@ -17,7 +17,7 @@ export function mergeMangas(localValue: Json | undefined, remoteValue: Json | un
   const root = (index: number): number => roots[index] === index ? index : (roots[index] = root(roots[index]))
   const identities = new Map<string, number>()
   entries.forEach(({ record }, index) => {
-    for (const key of [`id:${record.id}`, `title:${titleKey(record.title)}`]) {
+    for (const key of [`id:${record.id}`, `title:${workType(record)}:${titleKey(record.title)}`]) {
       const previous = identities.get(key)
       if (previous !== undefined) roots[root(index)] = root(previous)
       identities.set(key, index)

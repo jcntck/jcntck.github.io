@@ -101,3 +101,13 @@ it('remoto inválido bloqueia reconexão sem sobrescrever cache ou pendência', 
   expect(session.getSnapshot().phase).toBe('error'); expect(session.getSnapshot().pending).toEqual(before)
   expect(f.writes()).toBe(0)
 })
+
+it('sincroniza a mescla criada na leitura no mesmo clique sem pendência inicial', async () => {
+  const f = fixture(); const session = f.create(); await session.connect(async () => grant)
+  expect(session.getSnapshot().pending).toBeUndefined()
+  f.set({ ...f.remote(), modules: { mangas: { items: [b] } } })
+  await session.sync()
+  expect(f.remote().modules.mangas).toEqual({ items: [b, a] })
+  expect(f.writes()).toBe(1)
+  expect(session.getSnapshot()).toMatchObject({ syncPhase: 'synced', pending: undefined })
+})
