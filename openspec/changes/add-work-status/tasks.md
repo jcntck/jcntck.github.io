@@ -22,7 +22,7 @@
 
 - [x] 4.1 Participar da atualização única em `dev` de pacote/lockfile e seleção das três changes para `0.6.0`; verificar `npm run check:release` e alvos sincronizados.
 - [x] 4.2 Verificar a integração com tipo/card e sincronização pelos checks locais obrigatórios e OpenSpec estrito, registrando os resultados no documento da entrega.
-- [ ] 4.3 Incluir esta change no PR `dev` → `main` aberto imediatamente após implementação/checks, com instruções locais e roteiro das abas; verificar que os fixes do titular incrementam patch de toda a entrega no mesmo PR e que o merge permanece a cargo dele.
+- [x] 4.3 Incluir esta change no PR `dev` → `main` aberto imediatamente após implementação/checks, com instruções locais e roteiro das abas; verificar que os fixes do titular incrementam patch de toda a entrega no mesmo PR e que o merge permanece a cargo dele.
 - [ ] 4.4 Após merge do titular, conferir execução Prod, tag/versão publicada/SHA/pacote/lockfile/alvos e registrar URL e homologação do progresso e das abas.
 
 ## Workflow follow-up

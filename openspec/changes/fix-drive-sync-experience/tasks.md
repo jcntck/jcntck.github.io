@@ -23,7 +23,7 @@
 
 - [x] 4.1 Depois das outras duas changes, atualizar em `dev` `package.json`, os dois campos do lockfile e `.release.json` para selecionar as três propostas em `0.6.0`; verificar `npm run check:release` e coerência dos alvos.
 - [x] 4.2 Executar os checks de integração exigidos: lint, tipos, testes, build/release, OpenSpec estrito e navegador; registrar resultados reais e limitações sem repetir suites aprovadas sem motivo.
-- [ ] 4.3 Abrir imediatamente PR `dev` → `main` após implementação/checks locais, fornecendo `npm ci`, `npm run dev -- --host localhost`, URL local e roteiro de teste; verificar o link do PR e checks obrigatórios sem efetuar merge.
+- [x] 4.3 Abrir imediatamente PR `dev` → `main` após implementação/checks locais, fornecendo `npm ci`, `npm run dev -- --host localhost`, URL local e roteiro de teste; verificar o link do PR e checks obrigatórios sem efetuar merge.
 - [ ] 4.4 Atender cada fix do titular no mesmo PR com incremento patch em pacote, lockfile e três propostas, evidências coerentes e checks pertinentes; verificar novamente release e CI antes de devolver para revisão.
 - [ ] 4.5 Acompanhar o merge realizado pelo titular e a execução Prod; conferir versão pública, pacote, lockfile, três alvos, tag, SHA, URL e execução e registrar homologação explícita sem criar/mover tag manualmente.
 
