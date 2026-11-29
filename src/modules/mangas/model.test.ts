@@ -34,10 +34,10 @@ describe('biblioteca de leituras', () => {
     const original = readSection({ extension: 'keep', items: [{ ...record, future: 'keep' }] })
     expect(original.items[0].scanUrl).toBeUndefined()
     const added = updateReading(original, { ...record, scanUrl: ' https://scan.example/obra ', scanName: '  Minha scan  ' }, '2026-11-09')
-    expect(added.items[0]).toMatchObject({ id: record.id, lastReadOn: record.lastReadOn, scanUrl: 'https://scan.example/obra', scanName: 'Minha scan', future: 'keep' })
+    expect(added.items[0]).toMatchObject({ id: record.id, lastReadOn: record.lastReadOn, scanUrl: 'https://scan.example/obra', future: 'keep' })
     const edited = updateReading(added, { ...added.items[0], title: 'Título corrigido' }, '2026-11-09')
     expect(edited.items[0].scanUrl).toBe('https://scan.example/obra')
-    expect(edited.items[0].scanName).toBe('Minha scan')
+    expect(edited.items[0]).not.toHaveProperty('scanName')
     expect(updateReading(edited, { ...edited.items[0], scanName: '' }, '2026-11-09').items[0]).not.toHaveProperty('scanName')
     expect(updateReading(edited, { ...edited.items[0], scanUrl: '' }, '2026-11-09').items[0]).not.toHaveProperty('scanName')
     expect(updateReading(edited, { ...edited.items[0], scanUrl: '' }, '2026-11-09').items[0]).not.toHaveProperty('scanUrl')
@@ -82,9 +82,20 @@ it('remove somente o UUID escolhido e preserva a seção e registros restantes',
   const other = { ...record, id: 'b30bb95b-a749-4366-8e68-ec1e3f7bc5f3', extra: 'preserve' }
   const section = { items: [record, other], extension: 'preserve' }
   const next = removeReading(section, record.id, '2026-11-10T12:00:00.000Z')
-  expect(next).toEqual({ items: [other], extension: 'preserve', deletedItems: [{ id: record.id, title: record.title, updatedAt: '2026-11-10T12:00:00.000Z' }] })
+  expect(next).toEqual({ items: [other], extension: 'preserve', deletedItems: [{ id: record.id, title: record.title, updatedAt: '2026-11-10T12:00:00.000Z', workType: 'comics' }] })
   expect(section.items).toHaveLength(2)
   expect(removeReading(next, record.id)).toEqual(next)
   expect(removeReading(next, other.id).items).toEqual([])
   expect(() => removeReading({ items: [{} as Manga] }, record.id)).toThrow()
+})
+
+it('projeta legado sem migrar e preserva leitura ao concluir e reclassificar', () => {
+  const old = { ...record, scanUrl: 'https://scan.example/obra', scanName: 'Legado' }
+  const base = readSection({ items: [old] })
+  expect(base.items[0]).not.toHaveProperty('readingStatus')
+  expect(base.items[0]).not.toHaveProperty('workType')
+  const saved = updateReading(base, { ...old, readingStatus: 'completed', workType: 'novel' }, '2026-11-09').items[0]
+  expect(saved).toMatchObject({ id: old.id, lastReadOn: old.lastReadOn, readingStatus: 'completed', workType: 'novel', scanName: 'Legado' })
+  expect(updateReading({ items: [saved] }, { ...saved, scanUrl: 'https://other.example/' }, '2026-11-09').items[0]).not.toHaveProperty('scanName')
+  for (const fields of [{ readingStatus: 'unknown' }, { workType: 'unknown' }, { workType: ['novel'] }, { readingStatus: ['completed'] }]) expect(() => readSection({ items: [{ ...record, ...fields }] })).toThrow()
 })

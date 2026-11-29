@@ -127,8 +127,8 @@ describe('sincronização compartilhada', () => {
     expect(session.pendingSection('modules', 'second')).toBe(3)
     finish({ fileId: 'a', document: applyOperation(emptyEnvelope(), first) }); await sending
     expect(session.getSnapshot().pending?.value).toBe(2)
-    await session.sync(); expect(session.getSnapshot().pending?.key).toBe('second')
-    await session.sync(); expect(session.getSnapshot().snapshot?.document.modules).toEqual({ first: 2, second: 3 })
+    await session.sync(); expect(session.getSnapshot().pending).toBeUndefined()
+    expect(session.getSnapshot().snapshot?.document.modules).toEqual({ first: 2, second: 3 })
     expect(session.pendingSection('modules', 'first')).toBeUndefined()
     session.disconnect()
   })

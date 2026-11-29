@@ -22,7 +22,7 @@ test('mescla cache após refresh com obras exclusivas e atualizações individua
   await expect(page.getByRole('heading', { name: 'Obra A', exact: true })).toBeVisible()
   await page.getByRole('button', { name: 'Cadastrar mangá', exact: true }).click()
   await page.getByLabel('Título', { exact: true }).fill('Obra B')
-  await page.getByLabel('Último capítulo lido').fill('30')
+  await page.getByLabel('Último capítulo lido', { exact: true }).fill('30')
   await page.getByLabel('Data da leitura').fill('2026-01-02')
   await page.getByRole('button', { name: 'Salvar leitura' }).click()
   await expect(page.getByRole('heading', { name: 'Obra B', exact: true })).toBeVisible()

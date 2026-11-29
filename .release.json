@@ -1,5 +1,7 @@
 {
   "changes": [
-    "refine-hub-reading-experience"
+    "fix-drive-sync-experience",
+    "add-work-status",
+    "add-work-types-and-card-details"
   ]
 }

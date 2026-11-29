@@ -51,7 +51,7 @@ test('restaura login após refresh, mantém Drive independente e sincroniza com 
   const previous = driveRequests
   await page.reload()
   await expect(page.getByRole('heading', { name: 'Conexão', exact: true })).toBeVisible()
-  await expect(page.getByText(/^Drive desconectado/)).toHaveCount(0)
+  await expect(page.getByText(/^Drive desconectado/)).toBeVisible()
   expect(driveRequests).toBe(previous)
   expect(await page.evaluate(() => JSON.stringify(localStorage))).not.toContain('synthetic-drive-only')
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)

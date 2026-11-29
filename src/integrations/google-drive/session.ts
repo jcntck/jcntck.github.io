@@ -11,7 +11,7 @@ export interface State {
   lastSynced?: string
 }
 export interface AccountStorage extends LibraryStorage { account(): Promise<Account>; subject?(): Promise<string> }
-interface StagedOperation extends Operation { manual?: boolean }
+interface StagedOperation extends Operation { manual?: boolean; intent?: string }
 export class CloudSession {
   private token = ''
   private expires = 0
@@ -91,7 +91,7 @@ export class CloudSession {
     let mangaPending: StagedOperation | undefined
     if (merged && canonical(merged) !== canonical(remote?.document.modules.mangas ?? null)) {
       const previous = mangaEdits.at(-1)
-      mangaPending = previous && canonical(previous.value) === canonical(merged) ? previous : { id: crypto.randomUUID(), target: 'modules', key: 'mangas', value: merged, updatedAt: new Date(Math.max(updatedTime(this.base), updatedTime(remote), ...staged.map(op => Date.parse(op.updatedAt ?? '') || 0))).toISOString(), manual: true }
+      mangaPending = previous && canonical(previous.value) === canonical(merged) ? previous : { id: crypto.randomUUID(), intent: previous?.intent ?? previous?.id, target: 'modules', key: 'mangas', value: merged, updatedAt: new Date(Math.max(updatedTime(this.base), updatedTime(remote), ...staged.map(op => Date.parse(op.updatedAt ?? '') || 0))).toISOString(), manual: true }
     }
     const otherOperations = staged.filter(op => !isManga(op))
     this.pending = otherOperations.shift(); this.queue = otherOperations
@@ -184,19 +184,33 @@ export class CloudSession {
   private scheduleAutomatic() {
     clearTimeout(this.automaticTimer)
     if (!this.automatic || this.busy || !this.known || !this.pending || this.pending.manual || this.syncPhase !== 'pending' || !this.token || (typeof document !== 'undefined' && document.visibilityState === 'hidden')) return
-    this.automaticTimer = setTimeout(() => { void this.sync() }, 750)
+    this.automaticTimer = setTimeout(() => { void this.sync(false) }, 750)
   }
   resumeAutomatic() { this.scheduleAutomatic() }
-  async sync() {
+  async sync(manualCycle = true) {
     if (this.busy || !this.known || !this.token || (this.identity && !this.identity())) return
-    if (!this.pending) { await this.reload(); return }
-    this.busy = true; clearTimeout(this.automaticTimer); const generation = this.generation; const operation = this.pending
+    const generation = this.generation
+    this.busy = true; clearTimeout(this.automaticTimer)
     this.syncPhase = 'syncing'; this.update('saving', 'Sincronizando e confirmando no Drive…')
     try {
-      const saved = await this.storage.save(this.base, operation)
-      if (generation !== this.generation) return
-      this.accessToken(); this.pending = this.queue.shift(); this.adoptRemote(saved, true); this.busy = false; this.lastSynced = new Date().toISOString(); this.syncPhase = this.pending ? 'pending' : 'synced'; this.persist()
-      this.update('ready', this.pending ? 'Envio confirmado. Há uma nova alteração pendente.' : saved.document.revision === operation.id ? 'Gravação confirmada por releitura do Drive.' : 'Biblioteca conferida e mesclada com o Drive.')
+      if (!this.pending) {
+        const remote = await this.storage.load()
+        if (generation !== this.generation) return
+        this.accessToken(); this.adoptRemote(remote)
+      }
+      const intents = new Set([this.pending, ...this.queue].filter((op): op is StagedOperation => !!op).map(op => op.intent ?? op.id))
+      let wrote = false
+      while (this.pending && intents.has(this.pending.intent ?? this.pending.id)) {
+        const operation = this.pending
+        const saved = await this.storage.save(this.base, operation)
+        if (generation !== this.generation) return
+        this.accessToken(); intents.delete(operation.intent ?? operation.id)
+        this.pending = this.queue.shift(); this.adoptRemote(saved, true)
+        this.lastSynced = new Date().toISOString(); wrote = true
+        if (!manualCycle) break
+      }
+      this.busy = false; this.syncPhase = this.pending ? 'pending' : wrote ? 'synced' : 'idle'; this.persist()
+      this.update('ready', this.pending ? 'Envio confirmado. Há uma nova alteração pendente.' : wrote ? 'Gravação confirmada por releitura do Drive.' : 'Nova leitura remota concluída.')
       this.scheduleAutomatic()
     } catch (error) { if (generation === this.generation) { this.busy = false; this.failure(error) } }
   }

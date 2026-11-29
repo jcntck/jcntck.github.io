@@ -27,7 +27,7 @@ export function DrivePanel({ diagnostics = false, clientId = import.meta.env.VIT
       <div className="connection-actions">
         <button disabled={!actions.ready || busy} onClick={() => void actions.run(false, true)}><Icon name="refresh" />Escolher conta do Drive</button>
         {diagnostics && <button onClick={() => { if (hub.auth.isValid()) controller.stageProbe() }}><Icon name="flask" />Preparar amostra</button>}
-        <button className="connection-primary" disabled={busy || (!state.canWrite && (!actions.ready || !clientId))} onClick={() => { if (!hub.auth.isValid()) return; if (state.canWrite) void controller.sync(); else void actions.run() }}><Icon name="upload" />Sincronizar</button>
+        <button className="connection-primary" disabled={busy || (!state.canWrite && (!actions.ready || !clientId))} onClick={() => { if (!hub.auth.isValid()) return; void actions.run() }}><Icon name="upload" />Sincronizar</button>
         <button disabled={busy || !state.account || state.phase === 'expired'} onClick={() => { if (!hub.auth.isValid()) return; void controller.reload() }}><Icon name="download" />Reler do Drive</button>
       </div>
       <label className="automatic-control"><input type="checkbox" checked={state.automatic} disabled={busy || (!state.canWrite && !state.automatic)} onChange={event => controller.setAutomatic(event.target.checked)} /> Sincronizar automaticamente nesta sessão</label>
