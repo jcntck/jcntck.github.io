@@ -107,7 +107,15 @@ A confirmação de troca evita persistências desnecessárias causadas por cliqu
 
 Exemplo: previsão de 4h e realização de 5h, das quais 1h espontânea, resultam em duração real de 5h e diferença de +1h. Uma atividade sem previsão apresenta somente a duração real e os demais indicadores aplicáveis.
 
-## 6. Visão funcional pós-MVP
+## 6. Regras complementares do modelo conceitual — MVP
+
+| ID | Regra |
+| --- | --- |
+| BR-054 | Uma atividade pode possuir múltiplas configurações de planejamento simultâneas, por exemplo uma série de dias úteis e outra de fim de semana. |
+| BR-055 | Uma atividade criada a partir de outra preserva uma referência explícita à atividade de origem para análise histórica consolidada, sem depender da igualdade de nomes. Ambas permanecem independentes operacionalmente. |
+| BR-056 | Um apontamento iniciado sem selecionar explicitamente uma ocorrência planejada pode ser associado automaticamente quando houver correspondência inequívoca de atividade e contexto. Sem ocorrência correspondente, é espontâneo. Casos ambíguos serão refinados. |
+
+## 7. Visão funcional pós-MVP
 
 As regras abaixo registram decisões do discovery, não requisitos de implementação do MVP nem autorização de versões futuras:
 
@@ -118,4 +126,4 @@ As regras abaixo registram decisões do discovery, não requisitos de implementa
 
 O tratamento de conflitos, pendências e exclusões externas envolvendo histórico de execução ainda exige refinamento específico.
 
-Pontos específicos ainda abertos incluem validações cadastrais, categorias com histórico, efeito sobre compromissos individuais já cadastrados ao concluir uma atividade, forma de associação das atividades relacionadas e eventual alteração da modalidade de planejamento. Não antecipar decisões técnicas nesses pontos.
+Pontos específicos ainda abertos incluem validações cadastrais, categorias com histórico, efeito sobre compromissos individuais já cadastrados ao concluir uma atividade, tratamento de associações ambíguas, edição de categorias e eventual alteração da modalidade de planejamento. Não antecipar decisões técnicas nesses pontos.
