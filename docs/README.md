@@ -1,6 +1,6 @@
 # Documentação do My Hub
 
-Esta documentação descreve a aplicação **0.6.2**, a partir do código em `86256b2` e das decisões registradas no repositório. Revisão documental: **1**, consolidada em **2026-12-25**. A tag documental é independente da tag de publicação da aplicação: `docs-v0.6.2` identifica documentação referente à aplicação `v0.6.2`; revisões seguintes usam `docs-v0.6.2-r2`, `-r3` etc.
+Esta documentação descreve a aplicação **0.6.2**, a partir do código em `86256b2` e das decisões registradas no repositório. Revisão documental: **2**, consolidada em **2026-12-26**. A revisão acrescenta a visão de produto planejada do Time Tracker, sem alterar a aplicação descrita. A tag documental é independente da tag de publicação da aplicação: `docs-v0.6.2` identifica documentação referente à aplicação `v0.6.2`; revisões seguintes usam `docs-v0.6.2-r2`, `-r3` etc.
 
 | Documento | Conteúdo |
 | --- | --- |
@@ -13,6 +13,14 @@ Esta documentação descreve a aplicação **0.6.2**, a partir do código em `86
 | [Configuração Firebase](firebase-setup.md) | Configuração e avaliação manual da autenticação. |
 | [Configuração Google Drive](google-drive-setup.md) | Configuração e avaliação manual da autorização e armazenamento. |
 | [Evidências da aplicação 0.6.2](releases/0.6.2.md) | Publicação e homologação registradas da versão documentada. |
+
+## Documentação de produto
+
+Os documentos em `product/` descrevem funcionalidades planejadas e decisões de produto. Não constituem evidência de que essas funcionalidades estejam disponíveis na versão 0.6.2.
+
+| Documento | Conteúdo |
+| --- | --- |
+| [Time Tracker — visão de produto](product/time-tracker/README.md) | Objetivo, princípios, escopo do MVP e evolução planejada. |
 
 ## Como interpretar estes documentos
 

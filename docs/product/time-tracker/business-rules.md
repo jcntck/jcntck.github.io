@@ -1,0 +1,136 @@
+# Time Tracker — regras de negócio
+
+**Estado:** regras funcionais gerais do MVP validadas no discovery; permanecem pendências de refinamento por feature e decisões técnicas. A visão pós-MVP tem escopo geral validado, sem versões aprovadas.
+
+Referência: [visão do produto](README.md), [discovery #11](https://github.com/jcntck/jcntck.github.io/issues/11).
+
+## 1. Gerenciamento de atividades — MVP
+
+| ID | Regra |
+| --- | --- |
+| BR-001 | Uma atividade pertence a uma categoria; a categoria permite análise macro e a atividade, análise micro. |
+| BR-002 | Uma atividade possui um critério principal de acompanhamento: Duration ou Frequency. |
+| BR-003 | Toda execução preserva sua duração real independentemente do critério principal. |
+| BR-004 | Uma atividade pode ser reutilizada em múltiplos planejamentos e apontamentos. |
+| BR-005 | Critério de acompanhamento e modalidade de planejamento são características independentes, definidas no cadastro da atividade. A execução espontânea não altera essas características. |
+| BR-006 | Não há prazo obrigatório de validade da atividade nem tipo separado de atividade de escopo fechado ou contínuo. |
+| BR-007 | Uma atividade pode ser executada sem planejamento prévio. |
+| BR-008 | Remarcar uma ocorrência não duplica o cadastro da atividade. |
+| BR-009 | Múltiplos apontamentos no mesmo dia são válidos. A análise distingue número de apontamentos, dias distintos de execução e duração total, sem exigir uma entidade de interrupção ou realização separada. |
+| BR-021 | Se Duration e Frequency utilizarem a mesma estrutura de dados, o critério pode ser alterado e os dados históricos reinterpretados sem modificar os apontamentos originais. Se as estruturas divergirem, a alteração do critério após o primeiro apontamento será impedida. A confirmação da alternativa depende do refinamento técnico. |
+| BR-022 | Uma atividade pode estar ativa ou concluída. Atividade concluída não recebe novos apontamentos nem planejamentos, mas permanece disponível para histórico e relatórios. |
+| BR-023 | Uma atividade concluída pode ser reativada ou servir de base para criar uma nova atividade independente, preservando a possibilidade de análise histórica consolidada das atividades relacionadas. |
+| BR-024 | A exclusão de atividade é permitida apenas quando não há apontamentos associados. |
+
+### Critérios de acompanhamento e planejamento
+
+- **Duration:** o indicador principal é o tempo dedicado.
+- **Frequency:** os indicadores principais são quantidade de apontamentos e dias distintos com execução. A duração continua sendo registrada e analisável.
+- Modalidades de planejamento: **Time Block** (intervalo previsto, fixo ou flexível) e **Daily Task** (data sem intervalo reservado).
+- Uma execução sem planejamento é um contexto de execução, não uma terceira modalidade de cadastro.
+
+Exemplos ilustrativos: estudo pode usar Duration e Time Block; mercado, Frequency e Daily Task. Uma interrupção que gere dois apontamentos em um dia resulta em dois apontamentos, um dia distinto e a soma das durações.
+
+## 2. Planejamento — MVP
+
+| ID | Regra |
+| --- | --- |
+| BR-010 | Uma atividade pode possuir planejamento recorrente ou eventual. |
+| BR-011 | A edição de recorrência pode afetar somente a ocorrência selecionada, essa e as futuras ou todas as ocorrências planejadas, conforme a escolha do usuário. |
+| BR-012 | Alterações no planejamento não modificam apontamentos reais já registrados. |
+| BR-013 | Ocorrências canceladas individualmente são preservadas no histórico; a utilidade analítica será avaliada durante o uso. |
+| BR-014 | Durante o MVP os conflitos de planejamento são resolvidos manualmente, sem cancelamento ou realocação automática. |
+| BR-015 | O período de recorrência possui data inicial e pode ter data final opcional. A data final da recorrência não constitui meta ou prazo obrigatório da atividade. |
+| BR-016 | Um Time Block possui data, horário previsto de início e horário previsto de fim obrigatórios. Uma Daily Task possui data, sem duração prevista artificial. |
+| BR-017 | A característica Fixed/Flexible pertence à atividade. Compromissos fixos não são deslocados automaticamente; mudanças manuais são possíveis. |
+| BR-018 | Uma atividade concluída deixa de gerar novas ocorrências recorrentes após a conclusão, sem cancelar ocorrências futuras apenas virtuais. |
+| BR-019 | A conclusão preserva apontamentos e planejamento histórico. |
+| BR-020 | Alterações individuais de recorrência preservam o restante da série. |
+| BR-025 | O planejamento histórico deve poder ser reconstituído com as configurações vigentes em cada período, incluindo exceções, evitando que mudanças posteriores reescrevam indevidamente períodos anteriores. A análise inicial utiliza o planejamento vigente aplicável ao período. |
+
+### Diretriz para refinamento técnico
+
+**Aquilo que pode ser previsto ou reconstituído deterministamente a partir dos dados persistidos é virtual; os fatos, configurações e exceções necessários para essa reconstrução são persistidos.**
+
+A projeção de recorrências, fixas ou flexíveis, não deve exigir materializar indiscriminadamente todas as ocorrências futuras. Compromissos individuais, remarcações individuais, cancelamentos, apontamentos reais e configurações necessárias à projeção devem ser preservados. A estratégia de snapshots ou vigência, identidade das ocorrências, estrutura física e tratamento de referências do Calendar serão definidos nos refinamentos técnicos. Não se trata de uma escolha de banco de dados ou aprovação de schema.
+
+## 3. Execução e apontamentos — MVP
+
+| ID | Regra |
+| --- | --- |
+| BR-026 | Somente uma atividade pode estar em execução simultaneamente. |
+| BR-027 | O check-in utiliza o horário atual por padrão. |
+| BR-028 | O check-out utiliza o horário atual por padrão. |
+| BR-029 | Os horários reais podem ser corrigidos manualmente, respeitando a integridade dos intervalos. |
+| BR-030 | É permitido registrar apontamentos retroativos com início e fim explícitos. |
+| BR-031 | A duração real é calculada pela diferença entre início e fim. |
+| BR-032 | Atividades passivas simultâneas não são contabilizadas. |
+| BR-033 | A troca rápida de atividade encerra a anterior e inicia a seguinte no mesmo instante. |
+| BR-034 | Um apontamento pode existir sem ocorrência planejada. Quando houver uma ocorrência planejada vinculada, múltiplos apontamentos podem se associar a ela, permitindo retomar uma atividade após interrupções. |
+| BR-035 | Apontamentos reais não podem se sobrepor. No MVP, uma correção que cause sobreposição deve ser impedida e indicar o conflito para resolução manual. Ajustes simultâneos assistidos podem ser avaliados conforme necessidade de uso. |
+| BR-036 | Um apontamento que cruza a meia-noite permanece um único registro. Sua duração é distribuída entre os períodos de análise pela interseção do intervalo real com os limites do período. |
+| BR-037 | A quantidade de apontamentos por período considera o instante de check-in, sem duplicar o registro ao cruzar períodos. O número de dias distintos com execução considera os dias nos quais houve duração real positiva. |
+
+### Interseção temporal
+
+Para relatórios, selecionar apontamentos cujo início é anterior ao fim do período consultado e cujo fim é posterior ao início do período. A duração de cada interseção é a diferença positiva entre o menor fim e o maior início. Limites de dia, semana, mês ou ano consideram o fuso horário do usuário. Armazenamento de instantes em UTC é a diretriz técnica proposta; nenhuma estrutura física foi definida.
+
+Exemplo: um apontamento iniciado às 23h e terminado à 01h do dia seguinte representa um apontamento, duas horas totais, uma hora em cada dia e dois dias distintos de execução. Na contagem por data, o apontamento pertence ao dia do check-in.
+
+## 4. Quick Actions — MVP
+
+| ID | Regra |
+| --- | --- |
+| BR-038 | O conjunto de ações rápidas combina atividades favoritas configuradas manualmente e ações contextuais derivadas do planejamento do dia e da atividade em execução. |
+| BR-039 | Iniciar uma atividade quando não há outra ativa e finalizar a atividade explicitamente são ações diretas, utilizando o horário atual por padrão. |
+| BR-040 | Ao solicitar a troca de uma atividade ativa para outra, apresentar confirmação (double check) antes de executar a operação. Cancelar a confirmação não altera apontamentos nem dispara escritas de troca. Não usar undo como fluxo principal de prevenção de trocas acidentais. |
+| BR-041 | Após a confirmação, o check-out da atividade anterior e o check-in da nova usam o mesmo instante, preservando a regra de exclusividade e evitando intervalos artificiais. |
+| BR-042 | Ações rápidas reutilizam atividades cadastradas e permitem execução espontânea mesmo sem ocorrência planejada. |
+| BR-043 | A criação espontânea de uma atividade ainda não cadastrada usa formulário mínimo com nome, categoria e critério de acompanhamento. A modalidade inicial padrão é Daily Task; pode ser alterada antes de criar planejamentos futuros. |
+| BR-044 | Ações rápidas devem estar disponíveis em computador e celular; formulários detalhados ficam reservados a cadastro e exceções. |
+
+A confirmação de troca evita persistências desnecessárias causadas por cliques acidentais. Estrutura dos favoritos, apresentação contextual, timestamp exato da confirmação, tratamento de falhas de sincronização e experiência visual serão refinados na feature #19.
+
+## 5. Time Analytics — MVP
+
+| ID | Regra |
+| --- | --- |
+| BR-045 | A análise macro consolida indicadores por categoria; a análise micro apresenta indicadores por atividade e pode consolidar atividades relacionadas. |
+| BR-046 | O MVP disponibiliza recortes diário, semanal, mensal e anual. Intervalos personalizados e comparativos entre períodos ficam para avaliação posterior. |
+| BR-047 | Os indicadores incluem duração total real, quantidade de apontamentos, dias distintos com execução, duração média por apontamento e participação no tempo total contabilizado. Tempo previsto e diferença são exibidos quando aplicáveis. |
+| BR-048 | O critério principal Duration/Frequency determina quais indicadores recebem maior destaque, sem impedir a consulta dos demais indicadores aplicáveis. |
+| BR-049 | O percentual de distribuição utiliza o total de tempo contabilizado no período como denominador, e não todas as horas civis do período. |
+| BR-050 | Execuções espontâneas integram a duração real da atividade. Se houver previsão aplicável no período, a comparação inclui a duração real total, inclusive execuções espontâneas. |
+| BR-051 | Sem previsão de duração aplicável no período, informar a duração real; não apresentar diferença previsto versus realizado como se o previsto fosse zero. |
+| BR-052 | Ocorrências canceladas ficam fora do tempo previsto vigente usado no relatório principal, permanecendo no histórico. |
+| BR-053 | A diferença de duração é real menos previsto. Os indicadores são neutros: diferenças positivas ou negativas não são automaticamente classificadas como sucesso ou falha. |
+
+Exemplo: previsão de 4h e realização de 5h, das quais 1h espontânea, resultam em duração real de 5h e diferença de +1h. Uma atividade sem previsão apresenta somente a duração real e os demais indicadores aplicáveis.
+
+## 6. Regras complementares do modelo conceitual — MVP
+
+| ID | Regra |
+| --- | --- |
+| BR-054 | Uma atividade pode possuir múltiplas configurações de planejamento simultâneas, por exemplo uma série de dias úteis e outra de fim de semana. |
+| BR-055 | Uma atividade criada a partir de outra preserva uma referência explícita à atividade de origem para análise histórica consolidada, sem depender da igualdade de nomes. Ambas permanecem independentes operacionalmente. |
+| BR-056 | Um apontamento iniciado sem selecionar explicitamente uma ocorrência planejada pode ser associado automaticamente quando houver correspondência inequívoca de atividade e contexto. Sem ocorrência correspondente, é espontâneo. Casos ambíguos seguem BR-060. |
+| BR-057 | Categorias podem ser renomeadas e somente excluídas quando não houver atividades associadas, inclusive concluídas. |
+| BR-058 | Uma atividade pode ser transferida para outra categoria; os relatórios históricos refletem a classificação atual. |
+| BR-059 | Blocos planejados podem se sobrepor; o sistema sinaliza o conflito visualmente sem impedir o salvamento. Essa regra não permite sobreposição de apontamentos reais e não equivale ao aviso pós-MVP de apontamentos faltantes. |
+| BR-060 | Se houver múltiplas ocorrências candidatas para uma associação de apontamento, o usuário pode selecionar uma delas ou registrar como espontâneo. Somente correspondências inequívocas são associadas automaticamente. |
+| BR-061 | No calendário do MVP, ocorrências futuras planejadas são apresentadas com borda tracejada e execuções realizadas com preenchimento. Não é necessário sobrepor previsão e execução em uma mesma representação visual; os dados de previsão permanecem disponíveis para análise. |
+| BR-062 | O planejamento a partir do calendário utiliza uma atividade previamente cadastrada. Cadastro inline durante o planejamento pode ser avaliado se o fluxo se mostrar custoso. |
+| BR-063 | No MVP, Quick Actions estão disponíveis nas seções do Time Tracker, sem integração ao shell global dos demais módulos. |
+
+## 7. Visão funcional pós-MVP
+
+As regras abaixo registram decisões do discovery, não requisitos de implementação do MVP nem autorização de versões futuras:
+
+- **Pending Entries:** avisos quando um horário planejado ou dia aplicável já passou sem resolução; correção por formulário com início e fim de cada apontamento.
+- **Schedule Conflict Resolution:** oferecer escolhas de resolução ao usuário quando a execução ocupar uma janela planejada; permitir replanejamento em cascata de blocos flexíveis mediante confirmação. Compromissos fixos não são deslocados automaticamente. Cancelamentos individuais permanecem no histórico.
+- **Google Calendar Integration:** sincronização bidirecional de compromissos; check-in/out são operações do Time Tracker. Exclusões do Calendar refletem sempre no Time Tracker; exclusão de evento externo iniciada no Time Tracker é opcional e exige dupla confirmação quando aplicável.
+- **Evolução de Time Analytics:** relatórios adicionais, intervalos personalizados e comparativos entre períodos, conforme necessidade demonstrada.
+
+O tratamento de conflitos, pendências e exclusões externas envolvendo histórico de execução ainda exige refinamento específico.
+
+Pontos específicos ainda abertos incluem validações cadastrais, efeito sobre compromissos individuais já cadastrados ao concluir uma atividade e eventual alteração da modalidade de planejamento. Não antecipar decisões técnicas nesses pontos.
