@@ -118,6 +118,9 @@ Exemplo: previsão de 4h e realização de 5h, das quais 1h espontânea, resulta
 | BR-058 | Uma atividade pode ser transferida para outra categoria; os relatórios históricos refletem a classificação atual. |
 | BR-059 | Blocos planejados podem se sobrepor; o sistema sinaliza o conflito visualmente sem impedir o salvamento. Essa regra não permite sobreposição de apontamentos reais e não equivale ao aviso pós-MVP de apontamentos faltantes. |
 | BR-060 | Se houver múltiplas ocorrências candidatas para uma associação de apontamento, o usuário pode selecionar uma delas ou registrar como espontâneo. Somente correspondências inequívocas são associadas automaticamente. |
+| BR-061 | No calendário do MVP, ocorrências futuras planejadas são apresentadas com borda tracejada e execuções realizadas com preenchimento. Não é necessário sobrepor previsão e execução em uma mesma representação visual; os dados de previsão permanecem disponíveis para análise. |
+| BR-062 | O planejamento a partir do calendário utiliza uma atividade previamente cadastrada. Cadastro inline durante o planejamento pode ser avaliado se o fluxo se mostrar custoso. |
+| BR-063 | No MVP, Quick Actions estão disponíveis nas seções do Time Tracker, sem integração ao shell global dos demais módulos. |
 
 ## 7. Visão funcional pós-MVP
 

@@ -1,6 +1,6 @@
 # Time Tracker — fluxos de usuário
 
-**Estado:** rascunho de fluxos funcionais do MVP, derivados do discovery e das regras validadas. Pontos de interação visual pendentes estão explicitados na seção final. Não é especificação de layout nem contrato técnico.
+**Estado:** fluxos funcionais gerais do MVP aprovados no discovery. Detalhes de interação visual e implementação permanecem para as respectivas features. Não é especificação de layout nem contrato técnico.
 
 Referências: [visão](README.md), [regras de negócio](business-rules.md), [modelo conceitual](domain-model.md), [issue #11](https://github.com/jcntck/jcntck.github.io/issues/11).
 
@@ -27,7 +27,7 @@ Referências: [visão](README.md), [regras de negócio](business-rules.md), [mod
 3. Ao iniciar, registra apontamento relacionado à atividade e ocorrência.
 4. Durante a execução há uma única atividade ativa.
 5. Usuário realiza check-out; a duração decorre dos instantes reais.
-6. Se necessário, retoma a mesma ocorrência por outro apontamento. O calendário diferencia previsão de execução.
+6. Se necessário, retoma a mesma ocorrência por outro apontamento. O calendário representa ocorrências futuras planejadas com bordas tracejadas e execuções realizadas com preenchimento, sem exigir sobreposição da previsão com a execução. A previsão continua disponível para análise.
 
 ## UF-04 — Quick Actions e troca de atividade
 
@@ -40,7 +40,7 @@ flowchart TD
     D -->|Confirmar| F["Check-out anterior e check-in seguinte no mesmo instante"]
 ```
 
-Ações favoritas manuais são combinadas com ações contextuais. Check-out explícito finaliza a atividade atual. Em troca, cancelar a confirmação não altera apontamentos. O instante exato e os mecanismos de gravação e recuperação serão refinados na feature.
+Ações favoritas manuais são combinadas com ações contextuais e ficam disponíveis nas seções do Time Tracker, sem integração global ao shell do My Hub no MVP. Check-out explícito finaliza a atividade atual. Em troca, cancelar a confirmação não altera apontamentos. O instante exato e os mecanismos de gravação e recuperação serão refinados na feature.
 
 ## UF-05 — Registrar execução espontânea
 
@@ -80,11 +80,11 @@ Durante o MVP, a correção é iniciada manualmente; os avisos de registros falt
 - Resolução assistida de conflitos mediante escolha, incluindo realocação em cascata para flexíveis e tratamento de cancelamentos de compromissos fixos.
 - Sincronização bidirecional Google Calendar, com check-in/out exclusivos do Time Tracker e regras de exclusão já registradas.
 
-## Pontos de interface para validação
+## Decisões gerais de interface do MVP
 
-- Manter cadastro previamente existente como requisito ao planejar a partir do calendário (versus permitir cadastro inline), conforme esboço inicial.
-- Definir se previsão e execução se sobrepõem em uma representação visual ou ocupam áreas distintas na mesma grade. Previsão tracejada e opaca, execução contínua e mais vívida foram propostas no esboço.
-- Definir se Quick Actions ficam disponíveis dentro de todo o módulo ou também em outros módulos do My Hub.
-- Refinar interação no celular, navegação, disposição das tarefas diárias e acessibilidade na feature Calendar Interface.
+- O planejamento pelo calendário utiliza atividades previamente cadastradas; cadastro inline será considerado se a experiência justificar.
+- Ocorrências futuras planejadas têm borda tracejada; execuções realizadas têm preenchimento. Não exigir sobreposição visual nem duas colunas de previsão versus execução no MVP. A previsão não é eliminada dos dados analíticos.
+- Quick Actions ficam disponíveis dentro do Time Tracker, não em todo o My Hub.
+- Interação no celular, navegação, disposição das tarefas diárias, tratamento visual de execução parcial e acessibilidade serão refinados na feature Calendar Interface.
 
 Voltar à [visão do produto](README.md).

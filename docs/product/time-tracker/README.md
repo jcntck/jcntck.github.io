@@ -85,10 +85,10 @@ As seguintes capacidades fazem parte da visão de produto, sem versão de entreg
 
 ## Documentação complementar
 
-Serão refinados e registrados separadamente:
+Documentos complementares aprovados no discovery; detalhes de implementação permanecem para os refinamentos individuais:
 
-- [business-rules.md](business-rules.md): regras de negócio (em refinamento).
-- [domain-model.md](domain-model.md): conceitos e relações do domínio (em refinamento).
-- [user-flows.md](user-flows.md): jornadas principais e excepcionais (em refinamento).
+- [business-rules.md](business-rules.md): regras de negócio.
+- [domain-model.md](domain-model.md): conceitos e relações do domínio.
+- [user-flows.md](user-flows.md): jornadas principais e excepcionais.
 
 Voltar ao [índice da documentação](../../README.md).
