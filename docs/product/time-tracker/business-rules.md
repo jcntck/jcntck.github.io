@@ -158,7 +158,19 @@ Referência: [#16 — Activity Scheduling](https://github.com/jcntck/jcntck.gith
 
 Referência: [#17 — Calendar Interface](https://github.com/jcntck/jcntck.github.io/issues/17).
 
-## 10. Visão funcional pós-MVP
+## 10. Regras complementares do refinamento de Time Tracking
+
+| ID | Regra |
+| --- | --- |
+| BR-079 | Check-in e check-out reais não podem representar instantes futuros; término deve ser estritamente posterior ao início. |
+| BR-080 | No fluxo padrão, novo check-in enquanto existir atividade ativa é impedido e informa a atividade a finalizar. Troca em operação única pertence a Quick Actions. |
+| BR-081 | Apontamento ativo permanece aberto e recuperável até check-out/correção explícita, inclusive ao atravessar dias, superar horário previsto ou recarregar. Não realizar check-out automático nem inferir término. |
+| BR-082 | A exclusão de apontamento exige dupla confirmação e deve impedir restauração indevida por uma cópia antiga; cancelamento da confirmação não altera dados. |
+| BR-083 | Pode-se corrigir ou excluir apontamentos já existentes de uma atividade concluída, sem reativação. Novos apontamentos continuam proibidos enquanto concluída. |
+
+Referência: [#18 — Time Tracking](https://github.com/jcntck/jcntck.github.io/issues/18).
+
+## 11. Visão funcional pós-MVP
 
 As regras abaixo registram decisões do discovery, não requisitos de implementação do MVP nem autorização de versões futuras:
 
