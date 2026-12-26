@@ -1,6 +1,6 @@
 # Time Tracker — regras de negócio
 
-**Estado:** em refinamento. Os blocos de gerenciamento, planejamento e execução abaixo foram validados no discovery; quick actions, análises e integrações ainda serão detalhadas.
+**Estado:** em refinamento. Os blocos de gerenciamento, planejamento, execução e quick actions abaixo foram validados no discovery; análises e integrações ainda serão detalhadas.
 
 Referência: [visão do produto](README.md), [discovery #11](https://github.com/jcntck/jcntck.github.io/issues/11).
 
@@ -77,9 +77,22 @@ Para relatórios, selecionar apontamentos cujo início é anterior ao fim do per
 
 Exemplo: um apontamento iniciado às 23h e terminado à 01h do dia seguinte representa um apontamento, duas horas totais, uma hora em cada dia e dois dias distintos de execução. Na contagem por data, o apontamento pertence ao dia do check-in.
 
-## 4. Próximos blocos
+## 4. Quick Actions — MVP
 
-- Quick Actions e transições entre atividades.
+| ID | Regra |
+| --- | --- |
+| BR-038 | O conjunto de ações rápidas combina atividades favoritas configuradas manualmente e ações contextuais derivadas do planejamento do dia e da atividade em execução. |
+| BR-039 | Iniciar uma atividade quando não há outra ativa e finalizar a atividade explicitamente são ações diretas, utilizando o horário atual por padrão. |
+| BR-040 | Ao solicitar a troca de uma atividade ativa para outra, apresentar confirmação (double check) antes de executar a operação. Cancelar a confirmação não altera apontamentos nem dispara escritas de troca. Não usar undo como fluxo principal de prevenção de trocas acidentais. |
+| BR-041 | Após a confirmação, o check-out da atividade anterior e o check-in da nova usam o mesmo instante, preservando a regra de exclusividade e evitando intervalos artificiais. |
+| BR-042 | Ações rápidas reutilizam atividades cadastradas e permitem execução espontânea mesmo sem ocorrência planejada. |
+| BR-043 | A criação espontânea de uma atividade ainda não cadastrada usa formulário mínimo com nome, categoria e critério de acompanhamento. A modalidade inicial padrão é Daily Task; pode ser alterada antes de criar planejamentos futuros. |
+| BR-044 | Ações rápidas devem estar disponíveis em computador e celular; formulários detalhados ficam reservados a cadastro e exceções. |
+
+A confirmação de troca evita persistências desnecessárias causadas por cliques acidentais. Estrutura dos favoritos, apresentação contextual, timestamp exato da confirmação, tratamento de falhas de sincronização e experiência visual serão refinados na feature #19.
+
+## 5. Próximos blocos
+
 - Análise e agregação de indicadores.
 - Tratamento de pendências, conflitos assistidos e integração Google Calendar (pós-MVP).
 
