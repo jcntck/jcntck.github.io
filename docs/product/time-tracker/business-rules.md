@@ -1,6 +1,6 @@
 # Time Tracker — regras de negócio
 
-**Estado:** em refinamento. Os blocos de gerenciamento e planejamento abaixo foram validados no discovery; regras de execução, quick actions, análises e integrações ainda serão detalhadas.
+**Estado:** em refinamento. Os blocos de gerenciamento, planejamento e execução abaixo foram validados no discovery; quick actions, análises e integrações ainda serão detalhadas.
 
 Referência: [visão do produto](README.md), [discovery #11](https://github.com/jcntck/jcntck.github.io/issues/11).
 
@@ -54,9 +54,31 @@ Exemplos ilustrativos: estudo pode usar Duration e Time Block; mercado, Frequenc
 
 A projeção de recorrências, fixas ou flexíveis, não deve exigir materializar indiscriminadamente todas as ocorrências futuras. Compromissos individuais, remarcações individuais, cancelamentos, apontamentos reais e configurações necessárias à projeção devem ser preservados. A estratégia de snapshots ou vigência, identidade das ocorrências, estrutura física e tratamento de referências do Calendar serão definidos nos refinamentos técnicos. Não se trata de uma escolha de banco de dados ou aprovação de schema.
 
-## 3. Próximos blocos
+## 3. Execução e apontamentos — MVP
 
-- Execução, intervalos reais, integridade e correções.
+| ID | Regra |
+| --- | --- |
+| BR-026 | Somente uma atividade pode estar em execução simultaneamente. |
+| BR-027 | O check-in utiliza o horário atual por padrão. |
+| BR-028 | O check-out utiliza o horário atual por padrão. |
+| BR-029 | Os horários reais podem ser corrigidos manualmente, respeitando a integridade dos intervalos. |
+| BR-030 | É permitido registrar apontamentos retroativos com início e fim explícitos. |
+| BR-031 | A duração real é calculada pela diferença entre início e fim. |
+| BR-032 | Atividades passivas simultâneas não são contabilizadas. |
+| BR-033 | A troca rápida de atividade encerra a anterior e inicia a seguinte no mesmo instante. |
+| BR-034 | Um apontamento pode existir sem ocorrência planejada. Quando houver uma ocorrência planejada vinculada, múltiplos apontamentos podem se associar a ela, permitindo retomar uma atividade após interrupções. |
+| BR-035 | Apontamentos reais não podem se sobrepor. No MVP, uma correção que cause sobreposição deve ser impedida e indicar o conflito para resolução manual. Ajustes simultâneos assistidos podem ser avaliados conforme necessidade de uso. |
+| BR-036 | Um apontamento que cruza a meia-noite permanece um único registro. Sua duração é distribuída entre os períodos de análise pela interseção do intervalo real com os limites do período. |
+| BR-037 | A quantidade de apontamentos por período considera o instante de check-in, sem duplicar o registro ao cruzar períodos. O número de dias distintos com execução considera os dias nos quais houve duração real positiva. |
+
+### Interseção temporal
+
+Para relatórios, selecionar apontamentos cujo início é anterior ao fim do período consultado e cujo fim é posterior ao início do período. A duração de cada interseção é a diferença positiva entre o menor fim e o maior início. Limites de dia, semana, mês ou ano consideram o fuso horário do usuário. Armazenamento de instantes em UTC é a diretriz técnica proposta; nenhuma estrutura física foi definida.
+
+Exemplo: um apontamento iniciado às 23h e terminado à 01h do dia seguinte representa um apontamento, duas horas totais, uma hora em cada dia e dois dias distintos de execução. Na contagem por data, o apontamento pertence ao dia do check-in.
+
+## 4. Próximos blocos
+
 - Quick Actions e transições entre atividades.
 - Análise e agregação de indicadores.
 - Tratamento de pendências, conflitos assistidos e integração Google Calendar (pós-MVP).
