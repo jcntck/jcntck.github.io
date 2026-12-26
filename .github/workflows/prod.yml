@@ -18,9 +18,53 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  scope:
+    name: Delivery scope
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      application: ${{ steps.scope.outputs.application }}
+      documentation: ${{ steps.scope.outputs.documentation }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: .nvmrc
+      - name: Identify changed delivery scope
+        id: scope
+        env:
+          DELIVERY_EVENT: ${{ github.event_name }}
+          BEFORE_SHA: ${{ github.event.before }}
+          AFTER_SHA: ${{ github.sha }}
+        run: node scripts/delivery.mjs
+
+  documentation:
+    name: Documentation tag
+    needs: scope
+    if: needs.scope.outputs.documentation == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: .nvmrc
+      - run: node --test scripts/delivery.test.mjs scripts/docs-release.test.mjs
+      - name: Tag documentation without publishing the application
+        run: node scripts/docs-release.mjs tag
+
   validate:
     name: Production validation
-    if: github.ref == 'refs/heads/main'
+    needs: scope
+    if: needs.scope.outputs.application == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     outputs:

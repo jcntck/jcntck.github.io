@@ -1,0 +1,29 @@
+# Documentação do My Hub
+
+Esta documentação descreve a aplicação **0.6.2**, a partir do código em `86256b2` e das decisões registradas no repositório. Revisão documental: **1**, consolidada em **2026-12-25**. A tag documental é independente da tag de publicação da aplicação: `docs-v0.6.2` identifica documentação referente à aplicação `v0.6.2`; revisões seguintes usam `docs-v0.6.2-r2`, `-r3` etc.
+
+| Documento | Conteúdo |
+| --- | --- |
+| [Architecture Overview](architecture-overview.md) | Estrutura, responsabilidades, dados, execução e limitações atuais. |
+| [Diagramas C4](c4-diagrams.md) | Contexto, contêineres, componentes, código e implantação em Mermaid. |
+| [ADRs](adr/README.md) | Decisões arquiteturais retrospectivas, com contexto, consequências e fontes. |
+| [Security Architecture](security-architecture.md) | Fronteiras de confiança, identidade, dados, controles e riscos residuais. |
+| [Versões documentais](documentation-releases.md) | Tags vinculadas à aplicação, conferência de defasagem e fluxo sem deploy. |
+| [Contrato de armazenamento](storage-contract.md) | Detalhamento do envelope, cache, operações e compatibilidade histórica. |
+| [Configuração Firebase](firebase-setup.md) | Configuração e avaliação manual da autenticação. |
+| [Configuração Google Drive](google-drive-setup.md) | Configuração e avaliação manual da autorização e armazenamento. |
+| [Evidências da aplicação 0.6.2](releases/0.6.2.md) | Publicação e homologação registradas da versão documentada. |
+
+## Como interpretar estes documentos
+
+A descrição atual usa o código como fonte primária. Propostas e designs arquivados fundamentam as decisões históricas; comportamentos alterados depois são apresentados conforme a implementação 0.6.2. Os guias antigos contêm instruções históricas, como a antiga ausência de fila durável, que não descrevem o cache atual.
+
+Configurações presentes nos arquivos são distintas de configurações efetivamente ativas nos consoles dos provedores. Estes documentos não atestam o estado atual dos consoles Google/Firebase, do plano contratado, das permissões de arquivos ou das regras de proteção do GitHub. Quando não há evidência suficiente, o ponto é identificado como não verificado ou não definido.
+
+O titular confirmou nesta revisão que a escolha do Drive decorre de custo, reaproveitamento da segurança do Google e simplicidade de armazenamento. Não há política adicional de retenção, exclusão definitiva ou backup definida fora do repositório.
+
+## Manutenção
+
+Ao alterar autenticação, armazenamento, sincronização, implantação ou fronteiras de confiança, revisar os documentos correspondentes e os ADRs afetados. Atualizar a versão da aplicação descrita e a referência do código; comparar a tag `docs-v<versão>` com a versão da aplicação para identificar uma documentação potencialmente defasada. A correspondência de versão é um indicador; não substitui revisar o conteúdo.
+
+ADRs descrevem decisões; mudanças futuras devem registrar a substituição da decisão anterior, preservando o histórico. Uma entrega exclusivamente documental não incrementa a versão da aplicação nem publica o site. Veja o [fluxo documental](documentation-releases.md). As regras operacionais do repositório continuam em [AGENTS.md](../AGENTS.md).

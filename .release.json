@@ -3,5 +3,10 @@
     "fix-drive-sync-experience",
     "add-work-status",
     "add-work-types-and-card-details"
-  ]
+  ],
+  "archivedChanges": {
+    "fix-drive-sync-experience": "2026-11-29-fix-drive-sync-experience",
+    "add-work-status": "2026-11-29-add-work-status",
+    "add-work-types-and-card-details": "2026-11-29-add-work-types-and-card-details"
+  }
 }
