@@ -1,6 +1,6 @@
 # Time Tracker — regras de negócio
 
-**Estado:** em refinamento. Os blocos de gerenciamento, planejamento, execução e quick actions abaixo foram validados no discovery; análises e integrações ainda serão detalhadas.
+**Estado:** regras funcionais gerais do MVP validadas no discovery; permanecem pendências de refinamento por feature e decisões técnicas. A visão pós-MVP tem escopo geral validado, sem versões aprovadas.
 
 Referência: [visão do produto](README.md), [discovery #11](https://github.com/jcntck/jcntck.github.io/issues/11).
 
@@ -91,9 +91,31 @@ Exemplo: um apontamento iniciado às 23h e terminado à 01h do dia seguinte repr
 
 A confirmação de troca evita persistências desnecessárias causadas por cliques acidentais. Estrutura dos favoritos, apresentação contextual, timestamp exato da confirmação, tratamento de falhas de sincronização e experiência visual serão refinados na feature #19.
 
-## 5. Próximos blocos
+## 5. Time Analytics — MVP
 
-- Análise e agregação de indicadores.
-- Tratamento de pendências, conflitos assistidos e integração Google Calendar (pós-MVP).
+| ID | Regra |
+| --- | --- |
+| BR-045 | A análise macro consolida indicadores por categoria; a análise micro apresenta indicadores por atividade e pode consolidar atividades relacionadas. |
+| BR-046 | O MVP disponibiliza recortes diário, semanal, mensal e anual. Intervalos personalizados e comparativos entre períodos ficam para avaliação posterior. |
+| BR-047 | Os indicadores incluem duração total real, quantidade de apontamentos, dias distintos com execução, duração média por apontamento e participação no tempo total contabilizado. Tempo previsto e diferença são exibidos quando aplicáveis. |
+| BR-048 | O critério principal Duration/Frequency determina quais indicadores recebem maior destaque, sem impedir a consulta dos demais indicadores aplicáveis. |
+| BR-049 | O percentual de distribuição utiliza o total de tempo contabilizado no período como denominador, e não todas as horas civis do período. |
+| BR-050 | Execuções espontâneas integram a duração real da atividade. Se houver previsão aplicável no período, a comparação inclui a duração real total, inclusive execuções espontâneas. |
+| BR-051 | Sem previsão de duração aplicável no período, informar a duração real; não apresentar diferença previsto versus realizado como se o previsto fosse zero. |
+| BR-052 | Ocorrências canceladas ficam fora do tempo previsto vigente usado no relatório principal, permanecendo no histórico. |
+| BR-053 | A diferença de duração é real menos previsto. Os indicadores são neutros: diferenças positivas ou negativas não são automaticamente classificadas como sucesso ou falha. |
+
+Exemplo: previsão de 4h e realização de 5h, das quais 1h espontânea, resultam em duração real de 5h e diferença de +1h. Uma atividade sem previsão apresenta somente a duração real e os demais indicadores aplicáveis.
+
+## 6. Visão funcional pós-MVP
+
+As regras abaixo registram decisões do discovery, não requisitos de implementação do MVP nem autorização de versões futuras:
+
+- **Pending Entries:** avisos quando um horário planejado ou dia aplicável já passou sem resolução; correção por formulário com início e fim de cada apontamento.
+- **Schedule Conflict Resolution:** oferecer escolhas de resolução ao usuário quando a execução ocupar uma janela planejada; permitir replanejamento em cascata de blocos flexíveis mediante confirmação. Compromissos fixos não são deslocados automaticamente. Cancelamentos individuais permanecem no histórico.
+- **Google Calendar Integration:** sincronização bidirecional de compromissos; check-in/out são operações do Time Tracker. Exclusões do Calendar refletem sempre no Time Tracker; exclusão de evento externo iniciada no Time Tracker é opcional e exige dupla confirmação quando aplicável.
+- **Evolução de Time Analytics:** relatórios adicionais, intervalos personalizados e comparativos entre períodos, conforme necessidade demonstrada.
+
+O tratamento de conflitos, pendências e exclusões externas envolvendo histórico de execução ainda exige refinamento específico.
 
 Pontos específicos ainda abertos incluem validações cadastrais, categorias com histórico, efeito sobre compromissos individuais já cadastrados ao concluir uma atividade, forma de associação das atividades relacionadas e eventual alteração da modalidade de planejamento. Não antecipar decisões técnicas nesses pontos.
