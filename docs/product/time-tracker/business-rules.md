@@ -89,7 +89,7 @@ Exemplo: um apontamento iniciado às 23h e terminado à 01h do dia seguinte repr
 | BR-043 | A criação espontânea de uma atividade ainda não cadastrada usa formulário mínimo com nome, categoria e critério de acompanhamento. A modalidade inicial padrão é Daily Task, com opção Time Block antes de confirmar o cadastro. A modalidade é imutável após cadastro (BR-065). |
 | BR-044 | Ações rápidas devem estar disponíveis em computador e celular; formulários detalhados ficam reservados a cadastro e exceções. |
 
-A confirmação de troca evita persistências desnecessárias causadas por cliques acidentais. Estrutura dos favoritos, apresentação contextual, timestamp exato da confirmação, tratamento de falhas de sincronização e experiência visual serão refinados na feature #19.
+A confirmação de troca evita persistências desnecessárias causadas por cliques acidentais. Estrutura física dos favoritos, apresentação contextual, tratamento de falhas de sincronização e experiência visual serão refinados na feature #19. O instante comum da troca é o da confirmação (BR-087).
 
 ## 5. Time Analytics — MVP
 
@@ -170,7 +170,19 @@ Referência: [#17 — Calendar Interface](https://github.com/jcntck/jcntck.githu
 
 Referência: [#18 — Time Tracking](https://github.com/jcntck/jcntck.github.io/issues/18).
 
-## 11. Visão funcional pós-MVP
+## 11. Regras complementares do refinamento de Quick Actions
+
+| ID | Regra |
+| --- | --- |
+| BR-084 | Ações contextuais mostram atividade em execução, prevista para o horário atual, próxima atividade e Daily Tasks do dia ainda não executadas. |
+| BR-085 | Daily Task executada deixa de ser sugerida como pendente; novas execuções permanecem possíveis por calendário/favoritas. |
+| BR-086 | Favoritas são referências configuráveis e ordenáveis manualmente, sem limite fixo no MVP. Remover favorita não altera atividade/histórico; renomear ou reclassificar preserva associação; atividade concluída não aparece como ação disponível. |
+| BR-087 | A troca usa o instante da confirmação para os dois apontamentos e é uma única operação local integral: ambas ações ocorrem ou nenhuma, preservando a anterior em caso de falha. A sincronização remota respeita a infraestrutura local-first, sem prometer transação distribuída. |
+| BR-088 | Selecionar a própria atividade ativa não cria novo apontamento. |
+
+Referência: [#19 — Quick Actions](https://github.com/jcntck/jcntck.github.io/issues/19).
+
+## 12. Visão funcional pós-MVP
 
 As regras abaixo registram decisões do discovery, não requisitos de implementação do MVP nem autorização de versões futuras:
 
