@@ -85,6 +85,9 @@ Durante o MVP, a correção é iniciada manualmente; os avisos de registros falt
 - O planejamento pelo calendário utiliza atividades previamente cadastradas; cadastro inline será considerado se a experiência justificar.
 - Ocorrências futuras planejadas têm borda tracejada; execuções realizadas têm preenchimento. Não exigir sobreposição visual nem duas colunas de previsão versus execução no MVP. A previsão não é eliminada dos dados analíticos.
 - Quick Actions ficam disponíveis dentro do Time Tracker, não em todo o My Hub.
-- Interação no celular, navegação, disposição das tarefas diárias, tratamento visual de execução parcial e acessibilidade serão refinados na feature Calendar Interface.
+- Desktop: semana de segunda a domingo, grade de 24h com rolagem inicial próxima ao horário atual; mobile: dia selecionado e seletor semanal. Daily Tasks acima da grade. Dia, hora, próxima atividade e navegação temporal disponíveis.
+- Desktop: seleção, movimento e resize em passos de 15 min. Clique consulta detalhes, double click permite editar diretamente no formulário (precisão de minuto). Após movimento/resize, mostrar formulário pré-preenchido e exigir confirmação antes de gravar; escolha de escopo para séries.
+- Mobile: toque para abrir formulário, criar e editar; drag e resize não são requisitos do MVP.
+- Detalhes de layout original, execução parcial e acessibilidade serão refinados no OpenSpec.
 
 Voltar à [visão do produto](README.md).
