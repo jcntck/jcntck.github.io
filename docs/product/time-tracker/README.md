@@ -89,6 +89,6 @@ Serão refinados e registrados separadamente:
 
 - [business-rules.md](business-rules.md): regras de negócio (em refinamento).
 - [domain-model.md](domain-model.md): conceitos e relações do domínio (em refinamento).
-- `user-flows.md`: jornadas principais e excepcionais.
+- [user-flows.md](user-flows.md): jornadas principais e excepcionais (em refinamento).
 
 Voltar ao [índice da documentação](../../README.md).

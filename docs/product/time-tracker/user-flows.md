@@ -1,0 +1,90 @@
+# Time Tracker — fluxos de usuário
+
+**Estado:** rascunho de fluxos funcionais do MVP, derivados do discovery e das regras validadas. Pontos de interação visual pendentes estão explicitados na seção final. Não é especificação de layout nem contrato técnico.
+
+Referências: [visão](README.md), [regras de negócio](business-rules.md), [modelo conceitual](domain-model.md), [issue #11](https://github.com/jcntck/jcntck.github.io/issues/11).
+
+## UF-01 — Cadastrar ou reutilizar uma atividade
+
+1. Usuário seleciona uma categoria existente ou cadastra uma.
+2. Seleciona uma atividade existente ou cadastra nome, critério principal e modalidade de planejamento; para Time Block, define flexibilidade.
+3. A atividade ativa passa a estar disponível para planejamentos e apontamentos.
+4. Exclusão de categoria com atividades e exclusão de atividade com apontamentos são impedidas.
+
+## UF-02 — Planejar a rotina
+
+1. Usuário consulta a semana e as tarefas diárias.
+2. Para um bloco de horário, seleciona data e intervalo (por exemplo, seleção por clique e arraste no calendário desktop, conforme esboço).
+3. Escolhe atividade compatível já cadastrada, configuração eventual ou recorrente, datas e horários previstos. Para tarefa diária, seleciona data sem reservar intervalo.
+4. Salva o planejamento; recorrências são projetadas para a janela visualizada.
+5. Se houver sobreposição de blocos, exibe aviso visual sem impedir o salvamento.
+6. Ao editar série, usuário escolhe somente esta ocorrência, esta e futuras ou todas as ocorrências planejadas. O histórico real não é alterado. Cancelamento individual é preservado.
+
+## UF-03 — Executar uma atividade planejada
+
+1. Usuário seleciona ocorrência no calendário ou na lista diária.
+2. Sistema disponibiliza check-in; o instante atual é o padrão.
+3. Ao iniciar, registra apontamento relacionado à atividade e ocorrência.
+4. Durante a execução há uma única atividade ativa.
+5. Usuário realiza check-out; a duração decorre dos instantes reais.
+6. Se necessário, retoma a mesma ocorrência por outro apontamento. O calendário diferencia previsão de execução.
+
+## UF-04 — Quick Actions e troca de atividade
+
+```mermaid
+flowchart TD
+    A["Selecionar atividade rápida"] --> B{"Há outra atividade ativa?"}
+    B -->|Não| C["Check-in"]
+    B -->|Sim| D["Confirmar troca"]
+    D -->|Cancelar| E["Manter atividade atual"]
+    D -->|Confirmar| F["Check-out anterior e check-in seguinte no mesmo instante"]
+```
+
+Ações favoritas manuais são combinadas com ações contextuais. Check-out explícito finaliza a atividade atual. Em troca, cancelar a confirmação não altera apontamentos. O instante exato e os mecanismos de gravação e recuperação serão refinados na feature.
+
+## UF-05 — Registrar execução espontânea
+
+1. Usuário escolhe atividade existente ou utiliza cadastro espontâneo mínimo (nome, categoria, critério; modalidade padrão Daily Task).
+2. Se houver correspondência inequívoca a uma ocorrência, vincula automaticamente; se houver opções ambíguas, usuário escolhe uma ou registra como espontâneo; se não houver correspondência, registra sem vínculo com ocorrência.
+3. Se outra atividade estiver ativa, aplica UF-04; caso contrário, inicia pelo horário atual.
+4. Check-out e relatórios seguem as mesmas regras dos demais apontamentos.
+
+## UF-06 — Corrigir ou registrar intervalo retroativo
+
+1. Usuário informa atividade e instantes reais de início e fim ou edita um apontamento existente.
+2. Sistema verifica se a correção geraria sobreposição com outro intervalo real.
+3. Se houver conflito, impede a alteração e informa o apontamento conflitante para correção manual.
+4. Caso válido, registra a correção; as projeções analíticas são recalculadas.
+5. Intervalos que cruzam meia-noite continuam um único apontamento; a duração é distribuída pelos limites dos períodos de análise.
+
+Durante o MVP, a correção é iniciada manualmente; os avisos de registros faltantes e a resolução assistida de conflitos serão evolução posterior.
+
+## UF-07 — Concluir ou reativar uma atividade
+
+1. Usuário conclui uma atividade ativa.
+2. A atividade deixa de receber novos planejamentos e apontamentos e de projetar recorrências futuras; o histórico permanece.
+3. Usuário pode reativá-la ou criar outra atividade independente a partir da anterior, com referência de origem para consolidação analítica.
+4. Efeito sobre compromissos individuais futuros e sobre eventual apontamento ainda ativo requer refinamento.
+
+## UF-08 — Consultar relatórios
+
+1. Usuário escolhe recorte diário, semanal, mensal ou anual.
+2. Consulta distribuição de duração por categoria (macro).
+3. Consulta atividades (micro), incluindo duração real, quantidade de apontamentos, dias distintos, médias, participação e previsão/diferença quando aplicáveis.
+4. A previsão utiliza o planejamento vigente do período, excluindo cancelamentos; a execução espontânea integra os dados reais.
+5. Sem previsão de duração aplicável, a diferença é não aplicável. Indicadores não emitem julgamentos de sucesso ou falha.
+
+## Evolução pós-MVP
+
+- Avisos de apontamentos faltantes e central de pendências.
+- Resolução assistida de conflitos mediante escolha, incluindo realocação em cascata para flexíveis e tratamento de cancelamentos de compromissos fixos.
+- Sincronização bidirecional Google Calendar, com check-in/out exclusivos do Time Tracker e regras de exclusão já registradas.
+
+## Pontos de interface para validação
+
+- Manter cadastro previamente existente como requisito ao planejar a partir do calendário (versus permitir cadastro inline), conforme esboço inicial.
+- Definir se previsão e execução se sobrepõem em uma representação visual ou ocupam áreas distintas na mesma grade. Previsão tracejada e opaca, execução contínua e mais vívida foram propostas no esboço.
+- Definir se Quick Actions ficam disponíveis dentro de todo o módulo ou também em outros módulos do My Hub.
+- Refinar interação no celular, navegação, disposição das tarefas diárias e acessibilidade na feature Calendar Interface.
+
+Voltar à [visão do produto](README.md).

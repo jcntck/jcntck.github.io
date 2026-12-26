@@ -1,6 +1,6 @@
 # Time Tracker — modelo conceitual de domínio
 
-**Estado:** conceitos e três decisões complementares aprovados; atributos conceituais em refinamento. Este modelo não define tabelas, classes, formatos JSON, schema ou tecnologia de armazenamento.
+**Estado:** conceitos, relações e regras gerais de integridade aprovados; atributos conceituais registrados, detalhes técnicos em refinamento. Este modelo não define tabelas, classes, formatos JSON, schema ou tecnologia de armazenamento.
 
 Referências: [visão de produto](README.md) e [regras de negócio](business-rules.md).
 
@@ -36,7 +36,7 @@ erDiagram
 - Uma atividade pode originar outra atividade independente (referência de origem opcional). O relatório pode consolidar a continuidade histórica; nomes iguais não implicam associação.
 - Um planejamento gera suas ocorrências, recorrentes ou eventuais. Exceções individuais alteram ou cancelam ocorrências específicas sem modificar toda a série.
 - Todo apontamento pertence a uma atividade. O vínculo com uma ocorrência é opcional; múltiplos apontamentos podem se vincular à mesma ocorrência.
-- Quando o apontamento não seleciona explicitamente uma ocorrência, o sistema associa a correspondência inequívoca de atividade e contexto. Sem correspondência, trata-se de execução espontânea. Ambiguidades serão refinadas.
+- Quando o apontamento não seleciona explicitamente uma ocorrência, o sistema associa a correspondência inequívoca de atividade e contexto. Sem correspondência, trata-se de execução espontânea. Em casos ambíguos, o usuário seleciona uma ocorrência candidata ou registra espontaneamente.
 
 A identidade de uma ocorrência deve ser estável o suficiente para recuperar exceções e vínculos históricos, mesmo sem entidade materializada; mecanismo e cardinalidade física não definidos.
 
@@ -47,7 +47,7 @@ As informações abaixo não são nomes de colunas nem requisitos de implementa�
 | Conceito | Informações necessárias |
 | --- | --- |
 | Category | Identidade e nome. |
-| Activity | Identidade, nome, categoria, critério principal (Duration/Frequency), modalidade (Time Block/Daily Task), característica Fixed/Flexible quando aplicável, estado (Active/Completed), referência de origem quando houver. |
+| Activity | Identidade, nome, categoria, critério principal (Duration/Frequency), modalidade (Time Block/Daily Task), característica Fixed/Flexible quando aplicável, estado (Active/Completed), informação temporal necessária para encerrar a projeção sem perder o histórico, referência de origem quando houver. |
 | Schedule | Atividade, configuração eventual ou recorrente, dia(s), período de recorrência, horários de início/fim previstos quando Time Block, vigência da configuração. |
 | Schedule Exception | Identificação da ocorrência, alteração ou cancelamento individual, nova data/intervalo quando remarcada. |
 | Occurrence | Identidade conceitual, atividade, planejamento de origem e data/intervalo previsto vigente, considerando exceções. |
@@ -63,11 +63,12 @@ As informações abaixo não são nomes de colunas nem requisitos de implementa�
 - Usar interseção temporal para distribuir duração entre períodos sem dividir fisicamente o apontamento.
 - A conclusão de uma atividade encerra a projeção de novas recorrências; o histórico permanece disponível.
 - Estados visuais do calendário são projeções funcionais; sua persistência e transições serão refinadas.
+- Renomear categorias é permitido; excluir categoria com atividades associadas (incluindo concluídas) não é permitido. Transferir atividade entre categorias reflete nos relatórios históricos.
+- Sobreposição de planejamento é permitida com aviso visual; sobreposição de intervalos reais é impedida.
 
 ## 5. Pontos abertos
 
-- Validação de nomes e gestão de categorias com atividades associadas.
-- Comportamento frente a blocos planejados simultâneos e ambiguidades na associação automática.
+- Validação de nomes e campos cadastrais.
 - Tratamento de compromissos individuais futuros na conclusão de uma atividade.
 - Alteração de modalidade de planejamento após existirem registros.
 - Identidade de ocorrências, snapshots, concorrência entre dispositivos, modelo físico e estratégia de sincronização.
