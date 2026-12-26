@@ -133,7 +133,20 @@ Exemplo: previsão de 4h e realização de 5h, das quais 1h espontânea, resulta
 
 Referência: [#13 — Activity Management](https://github.com/jcntck/jcntck.github.io/issues/13).
 
-## 8. Visão funcional pós-MVP
+## 8. Regras complementares do refinamento de Activity Scheduling
+
+| ID | Regra |
+| --- | --- |
+| BR-068 | O MVP oferece planejamento eventual, recorrência diária, semanal, quinzenal e mensal. Recorrência anual não integra o MVP. |
+| BR-069 | Recorrência mensal usa o dia civil configurado, ou o último dia do mês se aquele dia não existir; mês seguinte retoma o dia originalmente configurado quando disponível. |
+| BR-070 | A data inicial de uma recorrência quinzenal ancora as semanas alternadas; remarcação individual não altera a sequência. |
+| BR-071 | Time Block pode atravessar a meia-noite. Término posterior ao início representa o mesmo dia; término anterior representa o dia seguinte e deve ser indicado explicitamente ao usuário; início e fim iguais são inválidos. O intervalo permanece único, distribuído entre períodos por interseção. |
+| BR-072 | Recorrências preservam horário/data civil e fuso de referência; instantes absolutos e instantes projetados utilizam UTC. Mudança de fuso do dispositivo não reescreve silenciosamente a recorrência. |
+| BR-073 | A área de gerenciamento de planejamentos e séries existe independentemente do calendário visual e permanece disponível após sua introdução. |
+
+Referência: [#16 — Activity Scheduling](https://github.com/jcntck/jcntck.github.io/issues/16).
+
+## 9. Visão funcional pós-MVP
 
 As regras abaixo registram decisões do discovery, não requisitos de implementação do MVP nem autorização de versões futuras:
 
