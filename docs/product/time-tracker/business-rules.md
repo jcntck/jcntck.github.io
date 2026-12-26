@@ -86,7 +86,7 @@ Exemplo: um apontamento iniciado às 23h e terminado à 01h do dia seguinte repr
 | BR-040 | Ao solicitar a troca de uma atividade ativa para outra, apresentar confirmação (double check) antes de executar a operação. Cancelar a confirmação não altera apontamentos nem dispara escritas de troca. Não usar undo como fluxo principal de prevenção de trocas acidentais. |
 | BR-041 | Após a confirmação, o check-out da atividade anterior e o check-in da nova usam o mesmo instante, preservando a regra de exclusividade e evitando intervalos artificiais. |
 | BR-042 | Ações rápidas reutilizam atividades cadastradas e permitem execução espontânea mesmo sem ocorrência planejada. |
-| BR-043 | A criação espontânea de uma atividade ainda não cadastrada usa formulário mínimo com nome, categoria e critério de acompanhamento. A modalidade inicial padrão é Daily Task; pode ser alterada antes de criar planejamentos futuros. |
+| BR-043 | A criação espontânea de uma atividade ainda não cadastrada usa formulário mínimo com nome, categoria e critério de acompanhamento. A modalidade inicial padrão é Daily Task, com opção Time Block antes de confirmar o cadastro. A modalidade é imutável após cadastro (BR-065). |
 | BR-044 | Ações rápidas devem estar disponíveis em computador e celular; formulários detalhados ficam reservados a cadastro e exceções. |
 
 A confirmação de troca evita persistências desnecessárias causadas por cliques acidentais. Estrutura dos favoritos, apresentação contextual, timestamp exato da confirmação, tratamento de falhas de sincronização e experiência visual serão refinados na feature #19.
@@ -122,7 +122,18 @@ Exemplo: previsão de 4h e realização de 5h, das quais 1h espontânea, resulta
 | BR-062 | O planejamento a partir do calendário utiliza uma atividade previamente cadastrada. Cadastro inline durante o planejamento pode ser avaliado se o fluxo se mostrar custoso. |
 | BR-063 | No MVP, Quick Actions estão disponíveis nas seções do Time Tracker, sem integração ao shell global dos demais módulos. |
 
-## 7. Visão funcional pós-MVP
+## 7. Regras complementares do refinamento de Activity Management
+
+| ID | Regra |
+| --- | --- |
+| BR-064 | Nome é obrigatório para categorias e atividades. Categorias equivalentes por nome são impedidas; duas atividades ativas com nome equivalente na mesma categoria são impedidas. Nomes iguais em categorias distintas ou entre atividade ativa e concluída são permitidos. Comparar desconsiderando caixa e espaços supérfluos. |
+| BR-065 | A modalidade de planejamento Time Block ou Daily Task é imutável após o cadastro, por representar naturezas distintas. Em caso de erro, excluir e cadastrar novamente quando permitido; se houver histórico, concluir e criar outra atividade relacionada. Fixed/Flexible pode ser alterado somente enquanto não existirem planejamentos associados. |
+| BR-066 | Impedir conclusão enquanto houver apontamento em execução ou compromisso individual futuro não resolvido. Encerrar apenas a projeção das recorrências futuras, preservando histórico e evitando descarte silencioso de compromissos individuais. |
+| BR-067 | O cadastro espontâneo via Quick Actions utiliza Daily Task como padrão e permite escolher Time Block antes da confirmação, sem permitir alteração posterior da modalidade. Para atividades que exigem planejamento, priorizar o fluxo padrão de cadastro e planejamento. |
+
+Referência: [#13 — Activity Management](https://github.com/jcntck/jcntck.github.io/issues/13).
+
+## 8. Visão funcional pós-MVP
 
 As regras abaixo registram decisões do discovery, não requisitos de implementação do MVP nem autorização de versões futuras:
 
@@ -133,4 +144,4 @@ As regras abaixo registram decisões do discovery, não requisitos de implementa
 
 O tratamento de conflitos, pendências e exclusões externas envolvendo histórico de execução ainda exige refinamento específico.
 
-Pontos específicos ainda abertos incluem validações cadastrais, efeito sobre compromissos individuais já cadastrados ao concluir uma atividade e eventual alteração da modalidade de planejamento. Não antecipar decisões técnicas nesses pontos.
+Pontos específicos ainda abertos incluem limites e validações técnicas de campos, tratamento de vínculos sem apontamentos ao excluir uma atividade e casos excepcionais das integrações. Não antecipar decisões técnicas nesses pontos.

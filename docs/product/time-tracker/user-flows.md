@@ -44,7 +44,7 @@ Ações favoritas manuais são combinadas com ações contextuais e ficam dispon
 
 ## UF-05 — Registrar execução espontânea
 
-1. Usuário escolhe atividade existente ou utiliza cadastro espontâneo mínimo (nome, categoria, critério; modalidade padrão Daily Task).
+1. Usuário escolhe atividade existente ou utiliza cadastro espontâneo mínimo (nome, categoria, critério; modalidade padrão Daily Task, com escolha Time Block antes de confirmar; modalidade imutável após cadastro).
 2. Se houver correspondência inequívoca a uma ocorrência, vincula automaticamente; se houver opções ambíguas, usuário escolhe uma ou registra como espontâneo; se não houver correspondência, registra sem vínculo com ocorrência.
 3. Se outra atividade estiver ativa, aplica UF-04; caso contrário, inicia pelo horário atual.
 4. Check-out e relatórios seguem as mesmas regras dos demais apontamentos.
@@ -61,10 +61,10 @@ Durante o MVP, a correção é iniciada manualmente; os avisos de registros falt
 
 ## UF-07 — Concluir ou reativar uma atividade
 
-1. Usuário conclui uma atividade ativa.
+1. Usuário solicita concluir uma atividade ativa; se possuir apontamento ativo ou compromissos individuais futuros não resolvidos, resolver previamente.
 2. A atividade deixa de receber novos planejamentos e apontamentos e de projetar recorrências futuras; o histórico permanece.
 3. Usuário pode reativá-la ou criar outra atividade independente a partir da anterior, com referência de origem para consolidação analítica.
-4. Efeito sobre compromissos individuais futuros e sobre eventual apontamento ainda ativo requer refinamento.
+4. Se houver apontamento ativo ou compromisso individual futuro não resolvido, impedir conclusão até resolução prévia.
 
 ## UF-08 — Consultar relatórios
 
