@@ -1,6 +1,6 @@
 # Documentação do My Hub
 
-Esta documentação descreve a aplicação **0.6.2**, a partir do código em `86256b2` e das decisões registradas no repositório. Revisão documental: **2**, consolidada em **2026-12-26**. A revisão acrescenta a visão de produto planejada do Time Tracker, sem alterar a aplicação descrita. A tag documental é independente da tag de publicação da aplicação: `docs-v0.6.2` identifica documentação referente à aplicação `v0.6.2`; revisões seguintes usam `docs-v0.6.2-r2`, `-r3` etc.
+Esta documentação descreve a aplicação **0.6.2**, a partir do código em `86256b2` e das decisões registradas no repositório. Revisão documental: **3**, consolidada em **2026-12-26**. A revisão complementa as decisões de refinamento do Time Tracker, sem alterar a aplicação descrita. A tag documental é independente da tag de publicação da aplicação: `docs-v0.6.2` identifica documentação referente à aplicação `v0.6.2`; revisões seguintes usam `docs-v0.6.2-r2`, `-r3` etc.
 
 | Documento | Conteúdo |
 | --- | --- |

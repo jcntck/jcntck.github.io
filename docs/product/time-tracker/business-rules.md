@@ -1,6 +1,6 @@
 # Time Tracker — regras de negócio
 
-**Estado:** regras funcionais gerais do MVP validadas no discovery; permanecem pendências de refinamento por feature e decisões técnicas. A visão pós-MVP tem escopo geral validado, sem versões aprovadas.
+**Estado:** regras funcionais gerais do MVP validadas no discovery e no refinamento das oito features de 1.0.0 a 1.7.0. Permanecem questões de design técnico e casos específicos a refinar em OpenSpec. A visão pós-MVP tem escopo geral validado, sem versões aprovadas.
 
 Referência: [visão do produto](README.md), [discovery #11](https://github.com/jcntck/jcntck.github.io/issues/11).
 
@@ -86,10 +86,10 @@ Exemplo: um apontamento iniciado às 23h e terminado à 01h do dia seguinte repr
 | BR-040 | Ao solicitar a troca de uma atividade ativa para outra, apresentar confirmação (double check) antes de executar a operação. Cancelar a confirmação não altera apontamentos nem dispara escritas de troca. Não usar undo como fluxo principal de prevenção de trocas acidentais. |
 | BR-041 | Após a confirmação, o check-out da atividade anterior e o check-in da nova usam o mesmo instante, preservando a regra de exclusividade e evitando intervalos artificiais. |
 | BR-042 | Ações rápidas reutilizam atividades cadastradas e permitem execução espontânea mesmo sem ocorrência planejada. |
-| BR-043 | A criação espontânea de uma atividade ainda não cadastrada usa formulário mínimo com nome, categoria e critério de acompanhamento. A modalidade inicial padrão é Daily Task; pode ser alterada antes de criar planejamentos futuros. |
+| BR-043 | A criação espontânea de uma atividade ainda não cadastrada usa formulário mínimo com nome, categoria e critério de acompanhamento. A modalidade inicial padrão é Daily Task, com opção Time Block antes de confirmar o cadastro. A modalidade é imutável após cadastro (BR-065). |
 | BR-044 | Ações rápidas devem estar disponíveis em computador e celular; formulários detalhados ficam reservados a cadastro e exceções. |
 
-A confirmação de troca evita persistências desnecessárias causadas por cliques acidentais. Estrutura dos favoritos, apresentação contextual, timestamp exato da confirmação, tratamento de falhas de sincronização e experiência visual serão refinados na feature #19.
+A confirmação de troca evita persistências desnecessárias causadas por cliques acidentais. Estrutura física dos favoritos, apresentação contextual, tratamento de falhas de sincronização e experiência visual serão refinados na feature #19. O instante comum da troca é o da confirmação (BR-087).
 
 ## 5. Time Analytics — MVP
 
@@ -122,7 +122,79 @@ Exemplo: previsão de 4h e realização de 5h, das quais 1h espontânea, resulta
 | BR-062 | O planejamento a partir do calendário utiliza uma atividade previamente cadastrada. Cadastro inline durante o planejamento pode ser avaliado se o fluxo se mostrar custoso. |
 | BR-063 | No MVP, Quick Actions estão disponíveis nas seções do Time Tracker, sem integração ao shell global dos demais módulos. |
 
-## 7. Visão funcional pós-MVP
+## 7. Regras complementares do refinamento de Activity Management
+
+| ID | Regra |
+| --- | --- |
+| BR-064 | Nome é obrigatório para categorias e atividades. Categorias equivalentes por nome são impedidas; duas atividades ativas com nome equivalente na mesma categoria são impedidas. Nomes iguais em categorias distintas ou entre atividade ativa e concluída são permitidos. Comparar desconsiderando caixa e espaços supérfluos. |
+| BR-065 | A modalidade de planejamento Time Block ou Daily Task é imutável após o cadastro, por representar naturezas distintas. Em caso de erro, excluir e cadastrar novamente quando permitido; se houver histórico, concluir e criar outra atividade relacionada. Fixed/Flexible pode ser alterado somente enquanto não existirem planejamentos associados. |
+| BR-066 | Impedir conclusão enquanto houver apontamento em execução ou compromisso individual futuro não resolvido. Encerrar apenas a projeção das recorrências futuras, preservando histórico e evitando descarte silencioso de compromissos individuais. |
+| BR-067 | O cadastro espontâneo via Quick Actions utiliza Daily Task como padrão e permite escolher Time Block antes da confirmação, sem permitir alteração posterior da modalidade. Para atividades que exigem planejamento, priorizar o fluxo padrão de cadastro e planejamento. |
+
+Referência: [#13 — Activity Management](https://github.com/jcntck/jcntck.github.io/issues/13).
+
+## 8. Regras complementares do refinamento de Activity Scheduling
+
+| ID | Regra |
+| --- | --- |
+| BR-068 | O MVP oferece planejamento eventual, recorrência diária, semanal, quinzenal e mensal. Recorrência anual não integra o MVP. |
+| BR-069 | Recorrência mensal usa o dia civil configurado, ou o último dia do mês se aquele dia não existir; mês seguinte retoma o dia originalmente configurado quando disponível. |
+| BR-070 | A data inicial de uma recorrência quinzenal ancora as semanas alternadas; remarcação individual não altera a sequência. |
+| BR-071 | Time Block pode atravessar a meia-noite. Término posterior ao início representa o mesmo dia; término anterior representa o dia seguinte e deve ser indicado explicitamente ao usuário; início e fim iguais são inválidos. O intervalo permanece único, distribuído entre períodos por interseção. |
+| BR-072 | Recorrências preservam horário/data civil e fuso de referência; instantes absolutos e instantes projetados utilizam UTC. Mudança de fuso do dispositivo não reescreve silenciosamente a recorrência. |
+| BR-073 | A área de gerenciamento de planejamentos e séries existe independentemente do calendário visual e permanece disponível após sua introdução. |
+
+Referência: [#16 — Activity Scheduling](https://github.com/jcntck/jcntck.github.io/issues/16).
+
+## 9. Regras complementares do refinamento de Calendar Interface
+
+| ID | Regra |
+| --- | --- |
+| BR-074 | A visão desktop é semanal, segunda a domingo, com grade de 24h e rolagem inicial próxima ao horário atual; no mobile, visão diária com seletor semanal. |
+| BR-075 | Daily Tasks aparecem em região própria acima da grade. A interface indica dia/hora atuais, posição do horário atual, próxima atividade prevista e permite navegar/retornar a Hoje. |
+| BR-076 | No desktop, seleção por arraste, movimento e redimensionamento trabalham com passos de 15 minutos. O formulário aceita horários em minutos sem essa restrição. |
+| BR-077 | Clicar no bloco permite consultar detalhes e ações; double click abre o formulário de edição. Arrastar/redimensionar abre formulário pré-preenchido, sem persistir a alteração antes da confirmação; cancelar não modifica o planejamento. |
+| BR-078 | No celular, tocar no bloco abre o formulário e o planejamento pode ser criado/editado por interações de toque apropriadas; arrastar e redimensionar não são requisitos do MVP mobile. |
+
+Referência: [#17 — Calendar Interface](https://github.com/jcntck/jcntck.github.io/issues/17).
+
+## 10. Regras complementares do refinamento de Time Tracking
+
+| ID | Regra |
+| --- | --- |
+| BR-079 | Check-in e check-out reais não podem representar instantes futuros; término deve ser estritamente posterior ao início. |
+| BR-080 | No fluxo padrão, novo check-in enquanto existir atividade ativa é impedido e informa a atividade a finalizar. Troca em operação única pertence a Quick Actions. |
+| BR-081 | Apontamento ativo permanece aberto e recuperável até check-out/correção explícita, inclusive ao atravessar dias, superar horário previsto ou recarregar. Não realizar check-out automático nem inferir término. |
+| BR-082 | A exclusão de apontamento exige dupla confirmação e deve impedir restauração indevida por uma cópia antiga; cancelamento da confirmação não altera dados. |
+| BR-083 | Pode-se corrigir ou excluir apontamentos já existentes de uma atividade concluída, sem reativação. Novos apontamentos continuam proibidos enquanto concluída. |
+
+Referência: [#18 — Time Tracking](https://github.com/jcntck/jcntck.github.io/issues/18).
+
+## 11. Regras complementares do refinamento de Quick Actions
+
+| ID | Regra |
+| --- | --- |
+| BR-084 | Ações contextuais mostram atividade em execução, prevista para o horário atual, próxima atividade e Daily Tasks do dia ainda não executadas. |
+| BR-085 | Daily Task executada deixa de ser sugerida como pendente; novas execuções permanecem possíveis por calendário/favoritas. |
+| BR-086 | Favoritas são referências configuráveis e ordenáveis manualmente, sem limite fixo no MVP. Remover favorita não altera atividade/histórico; renomear ou reclassificar preserva associação; atividade concluída não aparece como ação disponível. |
+| BR-087 | A troca usa o instante da confirmação para os dois apontamentos e é uma única operação local integral: ambas ações ocorrem ou nenhuma, preservando a anterior em caso de falha. A sincronização remota respeita a infraestrutura local-first, sem prometer transação distribuída. |
+| BR-088 | Selecionar a própria atividade ativa não cria novo apontamento. |
+
+Referência: [#19 — Quick Actions](https://github.com/jcntck/jcntck.github.io/issues/19).
+
+## 12. Regras complementares do refinamento de Time Analytics
+
+| ID | Regra |
+| --- | --- |
+| BR-089 | Em período em andamento, mostrar a previsão total e previsão até o instante da consulta; calcular a diferença principal considerando somente o intervalo transcorrido. Em período passado completo, usar toda a previsão vigente. |
+| BR-090 | Apenas apontamentos finalizados compõem indicadores históricos consolidados; duração parcial de apontamento aberto fica na interface de execução, sem inferir seu término. |
+| BR-091 | O total real agregado inclui atividades com e sem previsão; a diferença agrega apenas atividades com previsão aplicável. Exibir a base comparável explicitamente, sem tratar ausência de previsão como zero. |
+| BR-092 | Para Frequency, apresentar também dias distintos planejados quando houver previsão aplicável. Não criar metas, percentual de cumprimento ou pontuação de desempenho. |
+| BR-093 | Agregações por categoria ou continuidade de atividades não duplicam dias distintos. Médias utilizam numerador e denominador do mesmo conjunto de apontamentos; comportamento de amostra em fronteiras temporais, arredondamentos e períodos vazios será explicitado no refinamento técnico. |
+
+Referência: [#20 — Time Analytics](https://github.com/jcntck/jcntck.github.io/issues/20).
+
+## 13. Visão funcional pós-MVP
 
 As regras abaixo registram decisões do discovery, não requisitos de implementação do MVP nem autorização de versões futuras:
 
@@ -133,4 +205,4 @@ As regras abaixo registram decisões do discovery, não requisitos de implementa
 
 O tratamento de conflitos, pendências e exclusões externas envolvendo histórico de execução ainda exige refinamento específico.
 
-Pontos específicos ainda abertos incluem validações cadastrais, efeito sobre compromissos individuais já cadastrados ao concluir uma atividade e eventual alteração da modalidade de planejamento. Não antecipar decisões técnicas nesses pontos.
+Pontos específicos ainda abertos incluem limites e validações técnicas de campos, tratamento de vínculos sem apontamentos ao excluir uma atividade e casos excepcionais das integrações. Não antecipar decisões técnicas nesses pontos.

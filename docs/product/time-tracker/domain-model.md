@@ -46,7 +46,7 @@ As informações abaixo não são nomes de colunas nem requisitos de implementa�
 
 | Conceito | Informações necessárias |
 | --- | --- |
-| Category | Identidade e nome. |
+| Category | Identidade e nome obrigatório, com unicidade conforme BR-064. |
 | Activity | Identidade, nome, categoria, critério principal (Duration/Frequency), modalidade (Time Block/Daily Task), característica Fixed/Flexible quando aplicável, estado (Active/Completed), informação temporal necessária para encerrar a projeção sem perder o histórico, referência de origem quando houver. |
 | Schedule | Atividade, configuração eventual ou recorrente, dia(s), período de recorrência, horários de início/fim previstos quando Time Block, vigência da configuração. |
 | Schedule Exception | Identificação da ocorrência, alteração ou cancelamento individual, nova data/intervalo quando remarcada. |
@@ -65,14 +65,15 @@ As informações abaixo não são nomes de colunas nem requisitos de implementa�
 - Estados visuais do calendário são projeções funcionais; sua persistência e transições serão refinadas.
 - Renomear categorias é permitido; excluir categoria com atividades associadas (incluindo concluídas) não é permitido. Transferir atividade entre categorias reflete nos relatórios históricos.
 - Sobreposição de planejamento é permitida com aviso visual; sobreposição de intervalos reais é impedida.
+- Modalidade Time Block/Daily Task é imutável após cadastro; Fixed/Flexible é alterável apenas sem planejamentos associados.
+- A conclusão exige ausência de apontamento ativo e resolução prévia de compromissos individuais futuros. Nomes seguem as regras de unicidade BR-064.
+- Diretriz arquitetural aprovada em [#15](https://github.com/jcntck/jcntck.github.io/issues/15): arquitetura hexagonal com Repository, IndexedDB local-first e documento JSON próprio no Google Drive. O schema, interfaces dos ports e estratégias específicas de sincronização continuam para OpenSpec.
 
 ## 5. Pontos abertos
 
-- Validação de nomes e campos cadastrais.
-- Tratamento de compromissos individuais futuros na conclusão de uma atividade.
-- Alteração de modalidade de planejamento após existirem registros.
+- Limites e validações técnicas de campos cadastrais; tratamento de vínculos sem apontamentos em exclusão.
 - Identidade de ocorrências, snapshots, concorrência entre dispositivos, modelo físico e estratégia de sincronização.
-- Estrutura de favoritos e entidades próprias das integrações pós-MVP.
+- Estrutura física de favoritos (referência à atividade e ordem manual já aprovadas) e entidades próprias das integrações pós-MVP.
 
 Esses pontos permanecem para validação de produto ou refinamento técnico, sem inferir decisões definitivas.
 
