@@ -1,6 +1,6 @@
 # Time Tracker — regras de negócio
 
-**Estado:** regras funcionais gerais do MVP validadas no discovery; permanecem pendências de refinamento por feature e decisões técnicas. A visão pós-MVP tem escopo geral validado, sem versões aprovadas.
+**Estado:** regras funcionais gerais do MVP validadas no discovery e no refinamento das oito features de 1.0.0 a 1.7.0. Permanecem questões de design técnico e casos específicos a refinar em OpenSpec. A visão pós-MVP tem escopo geral validado, sem versões aprovadas.
 
 Referência: [visão do produto](README.md), [discovery #11](https://github.com/jcntck/jcntck.github.io/issues/11).
 
@@ -182,7 +182,19 @@ Referência: [#18 — Time Tracking](https://github.com/jcntck/jcntck.github.io/
 
 Referência: [#19 — Quick Actions](https://github.com/jcntck/jcntck.github.io/issues/19).
 
-## 12. Visão funcional pós-MVP
+## 12. Regras complementares do refinamento de Time Analytics
+
+| ID | Regra |
+| --- | --- |
+| BR-089 | Em período em andamento, mostrar a previsão total e previsão até o instante da consulta; calcular a diferença principal considerando somente o intervalo transcorrido. Em período passado completo, usar toda a previsão vigente. |
+| BR-090 | Apenas apontamentos finalizados compõem indicadores históricos consolidados; duração parcial de apontamento aberto fica na interface de execução, sem inferir seu término. |
+| BR-091 | O total real agregado inclui atividades com e sem previsão; a diferença agrega apenas atividades com previsão aplicável. Exibir a base comparável explicitamente, sem tratar ausência de previsão como zero. |
+| BR-092 | Para Frequency, apresentar também dias distintos planejados quando houver previsão aplicável. Não criar metas, percentual de cumprimento ou pontuação de desempenho. |
+| BR-093 | Agregações por categoria ou continuidade de atividades não duplicam dias distintos. Médias utilizam numerador e denominador do mesmo conjunto de apontamentos; comportamento de amostra em fronteiras temporais, arredondamentos e períodos vazios será explicitado no refinamento técnico. |
+
+Referência: [#20 — Time Analytics](https://github.com/jcntck/jcntck.github.io/issues/20).
+
+## 13. Visão funcional pós-MVP
 
 As regras abaixo registram decisões do discovery, não requisitos de implementação do MVP nem autorização de versões futuras:
 

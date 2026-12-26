@@ -46,7 +46,7 @@ As informações abaixo não são nomes de colunas nem requisitos de implementa�
 
 | Conceito | Informações necessárias |
 | --- | --- |
-| Category | Identidade e nome. |
+| Category | Identidade e nome obrigatório, com unicidade conforme BR-064. |
 | Activity | Identidade, nome, categoria, critério principal (Duration/Frequency), modalidade (Time Block/Daily Task), característica Fixed/Flexible quando aplicável, estado (Active/Completed), informação temporal necessária para encerrar a projeção sem perder o histórico, referência de origem quando houver. |
 | Schedule | Atividade, configuração eventual ou recorrente, dia(s), período de recorrência, horários de início/fim previstos quando Time Block, vigência da configuração. |
 | Schedule Exception | Identificação da ocorrência, alteração ou cancelamento individual, nova data/intervalo quando remarcada. |
@@ -73,7 +73,7 @@ As informações abaixo não são nomes de colunas nem requisitos de implementa�
 
 - Limites e validações técnicas de campos cadastrais; tratamento de vínculos sem apontamentos em exclusão.
 - Identidade de ocorrências, snapshots, concorrência entre dispositivos, modelo físico e estratégia de sincronização.
-- Estrutura de favoritos e entidades próprias das integrações pós-MVP.
+- Estrutura física de favoritos (referência à atividade e ordem manual já aprovadas) e entidades próprias das integrações pós-MVP.
 
 Esses pontos permanecem para validação de produto ou refinamento técnico, sem inferir decisões definitivas.
 
