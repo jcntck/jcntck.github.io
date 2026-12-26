@@ -27,6 +27,18 @@ Estas regras se aplicam a todo planejamento, desenvolvimento, documentação e e
 
 ## CI/CD
 
+### Entregas exclusivamente documentais
+
+- Concentrar a documentação em `docs/`, com índice em `docs/README.md`.
+- Documentação tem tag própria `docs-v<versão-da-aplicação-documentada>`; a primeira é `docs-v0.6.2`, conforme decisão do titular. A tag permite comparar a versão documentada à aplicação e identificar possível defasagem.
+- Novas revisões documentais da mesma aplicação usam `-r2`, `-r3` etc., com `revision` inteiro positivo em `docs/release.json`. A revisão 1 não leva sufixo. Incrementar a revisão ao preparar outra entrega documental dessa mesma versão; não mover a tag anterior nem incrementar a aplicação por esse motivo.
+- Essas entregas continuam em `dev`, por PR para `main` e merge exclusivo do titular, mas não incrementam `package.json`/lockfile, não criam tag `v<versão>` e não publicam o site.
+- Registrar versão documentada, revisão e commit de referência em `docs/release.json`. A alteração desse arquivo solicita a tag documental, criada após o merge pelo workflow. Não antecipar a tag nem mover tags existentes.
+- O pipeline classifica o diff completo do push. Documentação, planejamento, seleção de changes e ferramentas de entrega isolados não republicam a aplicação. Alterações de código, pacote, recursos ou caminhos desconhecidos mantêm a validação/publicação da aplicação. Recuperação manual continua sendo publicação explícita da aplicação.
+- O check documental confere a versão do código de referência e sinaliza defasagem; uma nova tag documental exige correspondência com a versão atual da aplicação. O fluxo de release da aplicação e as regras de versão de changes de produto permanecem aplicáveis às entregas da aplicação.
+
+### Entregas da aplicação
+
 - Workflow de desenvolvimento: executar ao abrir, atualizar ou reabrir PR para `main`; verificar origem `dev`, instalação pelo lockfile, lint, tipos, testes, build e coerência da versão da entrega. Não publicar neste workflow.
 - Configurar os checks de CI como obrigatórios para merge em `main`.
 - Workflow de produção: executar no `push` em `main` resultante do merge; validar o commit final, gerar o artefato, criar automaticamente a tag a partir da versão de `package.json`, publicar esse artefato no Pages e verificar o site real.
