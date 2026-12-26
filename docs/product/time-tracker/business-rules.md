@@ -1,0 +1,64 @@
+# Time Tracker — regras de negócio
+
+**Estado:** em refinamento. Os blocos de gerenciamento e planejamento abaixo foram validados no discovery; regras de execução, quick actions, análises e integrações ainda serão detalhadas.
+
+Referência: [visão do produto](README.md), [discovery #11](https://github.com/jcntck/jcntck.github.io/issues/11).
+
+## 1. Gerenciamento de atividades — MVP
+
+| ID | Regra |
+| --- | --- |
+| BR-001 | Uma atividade pertence a uma categoria; a categoria permite análise macro e a atividade, análise micro. |
+| BR-002 | Uma atividade possui um critério principal de acompanhamento: Duration ou Frequency. |
+| BR-003 | Toda execução preserva sua duração real independentemente do critério principal. |
+| BR-004 | Uma atividade pode ser reutilizada em múltiplos planejamentos e apontamentos. |
+| BR-005 | Critério de acompanhamento e modalidade de planejamento são características independentes, definidas no cadastro da atividade. A execução espontânea não altera essas características. |
+| BR-006 | Não há prazo obrigatório de validade da atividade nem tipo separado de atividade de escopo fechado ou contínuo. |
+| BR-007 | Uma atividade pode ser executada sem planejamento prévio. |
+| BR-008 | Remarcar uma ocorrência não duplica o cadastro da atividade. |
+| BR-009 | Múltiplos apontamentos no mesmo dia são válidos. A análise distingue número de apontamentos, dias distintos de execução e duração total, sem exigir uma entidade de interrupção ou realização separada. |
+| BR-021 | Se Duration e Frequency utilizarem a mesma estrutura de dados, o critério pode ser alterado e os dados históricos reinterpretados sem modificar os apontamentos originais. Se as estruturas divergirem, a alteração do critério após o primeiro apontamento será impedida. A confirmação da alternativa depende do refinamento técnico. |
+| BR-022 | Uma atividade pode estar ativa ou concluída. Atividade concluída não recebe novos apontamentos nem planejamentos, mas permanece disponível para histórico e relatórios. |
+| BR-023 | Uma atividade concluída pode ser reativada ou servir de base para criar uma nova atividade independente, preservando a possibilidade de análise histórica consolidada das atividades relacionadas. |
+| BR-024 | A exclusão de atividade é permitida apenas quando não há apontamentos associados. |
+
+### Critérios de acompanhamento e planejamento
+
+- **Duration:** o indicador principal é o tempo dedicado.
+- **Frequency:** os indicadores principais são quantidade de apontamentos e dias distintos com execução. A duração continua sendo registrada e analisável.
+- Modalidades de planejamento: **Time Block** (intervalo previsto, fixo ou flexível) e **Daily Task** (data sem intervalo reservado).
+- Uma execução sem planejamento é um contexto de execução, não uma terceira modalidade de cadastro.
+
+Exemplos ilustrativos: estudo pode usar Duration e Time Block; mercado, Frequency e Daily Task. Uma interrupção que gere dois apontamentos em um dia resulta em dois apontamentos, um dia distinto e a soma das durações.
+
+## 2. Planejamento — MVP
+
+| ID | Regra |
+| --- | --- |
+| BR-010 | Uma atividade pode possuir planejamento recorrente ou eventual. |
+| BR-011 | A edição de recorrência pode afetar somente a ocorrência selecionada, essa e as futuras ou todas as ocorrências planejadas, conforme a escolha do usuário. |
+| BR-012 | Alterações no planejamento não modificam apontamentos reais já registrados. |
+| BR-013 | Ocorrências canceladas individualmente são preservadas no histórico; a utilidade analítica será avaliada durante o uso. |
+| BR-014 | Durante o MVP os conflitos de planejamento são resolvidos manualmente, sem cancelamento ou realocação automática. |
+| BR-015 | O período de recorrência possui data inicial e pode ter data final opcional. A data final da recorrência não constitui meta ou prazo obrigatório da atividade. |
+| BR-016 | Um Time Block possui data, horário previsto de início e horário previsto de fim obrigatórios. Uma Daily Task possui data, sem duração prevista artificial. |
+| BR-017 | A característica Fixed/Flexible pertence à atividade. Compromissos fixos não são deslocados automaticamente; mudanças manuais são possíveis. |
+| BR-018 | Uma atividade concluída deixa de gerar novas ocorrências recorrentes após a conclusão, sem cancelar ocorrências futuras apenas virtuais. |
+| BR-019 | A conclusão preserva apontamentos e planejamento histórico. |
+| BR-020 | Alterações individuais de recorrência preservam o restante da série. |
+| BR-025 | O planejamento histórico deve poder ser reconstituído com as configurações vigentes em cada período, incluindo exceções, evitando que mudanças posteriores reescrevam indevidamente períodos anteriores. A análise inicial utiliza o planejamento vigente aplicável ao período. |
+
+### Diretriz para refinamento técnico
+
+**Aquilo que pode ser previsto ou reconstituído deterministamente a partir dos dados persistidos é virtual; os fatos, configurações e exceções necessários para essa reconstrução são persistidos.**
+
+A projeção de recorrências, fixas ou flexíveis, não deve exigir materializar indiscriminadamente todas as ocorrências futuras. Compromissos individuais, remarcações individuais, cancelamentos, apontamentos reais e configurações necessárias à projeção devem ser preservados. A estratégia de snapshots ou vigência, identidade das ocorrências, estrutura física e tratamento de referências do Calendar serão definidos nos refinamentos técnicos. Não se trata de uma escolha de banco de dados ou aprovação de schema.
+
+## 3. Próximos blocos
+
+- Execução, intervalos reais, integridade e correções.
+- Quick Actions e transições entre atividades.
+- Análise e agregação de indicadores.
+- Tratamento de pendências, conflitos assistidos e integração Google Calendar (pós-MVP).
+
+Pontos específicos ainda abertos incluem validações cadastrais, categorias com histórico, efeito sobre compromissos individuais já cadastrados ao concluir uma atividade, forma de associação das atividades relacionadas e eventual alteração da modalidade de planejamento. Não antecipar decisões técnicas nesses pontos.

@@ -87,7 +87,7 @@ As seguintes capacidades fazem parte da visão de produto, sem versão de entreg
 
 Serão refinados e registrados separadamente:
 
-- `business-rules.md`: regras de negócio.
+- [business-rules.md](business-rules.md): regras de negócio (em refinamento).
 - `domain-model.md`: conceitos e relações do domínio.
 - `user-flows.md`: jornadas principais e excepcionais.
 
