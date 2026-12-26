@@ -146,7 +146,19 @@ Referência: [#13 — Activity Management](https://github.com/jcntck/jcntck.gith
 
 Referência: [#16 — Activity Scheduling](https://github.com/jcntck/jcntck.github.io/issues/16).
 
-## 9. Visão funcional pós-MVP
+## 9. Regras complementares do refinamento de Calendar Interface
+
+| ID | Regra |
+| --- | --- |
+| BR-074 | A visão desktop é semanal, segunda a domingo, com grade de 24h e rolagem inicial próxima ao horário atual; no mobile, visão diária com seletor semanal. |
+| BR-075 | Daily Tasks aparecem em região própria acima da grade. A interface indica dia/hora atuais, posição do horário atual, próxima atividade prevista e permite navegar/retornar a Hoje. |
+| BR-076 | No desktop, seleção por arraste, movimento e redimensionamento trabalham com passos de 15 minutos. O formulário aceita horários em minutos sem essa restrição. |
+| BR-077 | Clicar no bloco permite consultar detalhes e ações; double click abre o formulário de edição. Arrastar/redimensionar abre formulário pré-preenchido, sem persistir a alteração antes da confirmação; cancelar não modifica o planejamento. |
+| BR-078 | No celular, tocar no bloco abre o formulário e o planejamento pode ser criado/editado por interações de toque apropriadas; arrastar e redimensionar não são requisitos do MVP mobile. |
+
+Referência: [#17 — Calendar Interface](https://github.com/jcntck/jcntck.github.io/issues/17).
+
+## 10. Visão funcional pós-MVP
 
 As regras abaixo registram decisões do discovery, não requisitos de implementação do MVP nem autorização de versões futuras:
 
