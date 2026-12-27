@@ -209,3 +209,7 @@ main:focus { outline:none; }
 .hub-notice-info { color:var(--muted-foreground); background:var(--muted); }
 .manga-sync-bar { padding:0; border:0; background:transparent; justify-content:flex-end; }.manga-sync-bar>.hub-notice { flex:1; }
 .mangas-page>.hub-notice { margin:20px 0; }
+
+.time-tracker-page fieldset { min-width: 0; margin: 1rem 0; border: 1px solid var(--border); border-radius: .75rem; padding: 1rem; }
+.time-tracker-page p { overflow-wrap: anywhere; }
+.time-tracker-page select { max-width: 100%; margin: .5rem; }

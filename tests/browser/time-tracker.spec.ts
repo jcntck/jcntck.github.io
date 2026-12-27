@@ -47,7 +47,7 @@ test('abre por Home e Sidebar, acompanha temas e mantém navegação acessível'
   await expect(page.getByRole('main')).toBeFocused()
 })
 
-test('abrir Time Tracker não opera Drive conectado ou desconectado', async ({ page }) => {
+test('abrir Time Tracker consulta documento próprio somente com Drive autorizado', async ({ page }) => {
   let operations = 0
   let consents = 0
   await page.route('https://accounts.google.com/gsi/client', route => route.fulfill({ contentType: 'application/javascript', body: `window.google={accounts:{oauth2:{initTokenClient:config=>({requestAccessToken:()=>{window.dispatchEvent(new Event('fixture-consent'));config.callback({access_token:'synthetic',expires_in:3600,scope:'https://www.googleapis.com/auth/drive.file openid'})}}),hasGrantedAllScopes:()=>true}}};` }))
@@ -72,5 +72,6 @@ test('abrir Time Tracker não opera Drive conectado ou desconectado', async ({ p
   await openMenu(page)
   await page.getByRole('link', { name: 'Time Tracker', exact: true }).click()
   await expect(page.getByRole('heading', { name: 'Time Tracker', exact: true })).toBeVisible()
-  expect(operations).toBe(baseline); expect(consents).toBe(1)
+  await expect(page.getByRole('button', { name: 'Ativar armazenamento do Time Tracker' })).toBeVisible()
+  expect(operations).toBeGreaterThan(baseline); expect(consents).toBe(1)
 })

@@ -17,3 +17,5 @@ Alternativas listadas vêm dos registros citados. Consequências e limites descr
 | [0009](0009-documentation-releases.md) | Tag documental vinculada à aplicação, sem publicação do site. | Aceita; implementada nesta entrega |
 
 Ao substituir uma decisão, criar um novo ADR, relacionar os dois registros e marcar o anterior como substituído, preservando o contexto histórico. A versão e a publicação dos documentos são tratadas separadamente da release da aplicação.
+
+- [ADR-0010 — Time Tracker local-first](0010-time-tracker-local-first.md): arquitetura da entrega 1.1.0, em revisão.

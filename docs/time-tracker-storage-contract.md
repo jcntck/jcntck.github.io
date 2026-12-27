@@ -1,0 +1,65 @@
+# Contrato de armazenamento do Time Tracker — 1.1.0
+
+Estado: implementação preparada na change [add-time-tracker-persistence-sync](../openspec/changes/add-time-tracker-persistence-sync/proposal.md), issue [#15](https://github.com/jcntck/jcntck.github.io/issues/15). Publicação e homologação são registradas no [relatório da entrega](releases/1.1.0.md). Este contrato não descreve a biblioteca de Mangás nem substitui sua política manual.
+
+## Fronteiras e uso
+
+O domínio em `src/modules/time-tracker/domain` valida fatos e reconcilia registros. A aplicação recebe `TimeTrackerRepository`, `TimeTrackerRemoteStore`, `DriveAccessPort` e `SyncRuntime`. Domínio/aplicação não importam IndexedDB, fetch, JSON, React ou integrações. Codecs e transporte ficam em `adapters`. Há testes que conferem essas dependências.
+
+O Repository lê um estado por proprietário e substitui integralmente esse estado somente quando `expectedRevision` coincide com a revisão persistida. O controlador prepara commits com pré-condições antes/depois; projeção e outbox são confirmadas juntas. A Promise resolve no evento `complete`, não no sucesso isolado de um `put`. Falha de transação mantém o estado anterior e não informa salvamento. Não existe fallback silencioso para memória ou localStorage.
+
+O controlador oferece assinaturas `getSnapshot`/`subscribe`, ativação/desativação, inicialização explícita, commit de contrato, sincronização, repetição e resolução de conflitos. Os commits de entidades são usados em fixtures e, futuramente, por casos de uso de negócio. Não há formulário ou gerador de dados de demonstração na página publicada desta entrega.
+
+## Estado local e identidade
+
+Banco IndexedDB exclusivo `my-hub-time-tracker`, versão física 1. Os stores `accounts`, `records`, `outbox`, `attempts`, `conflicts` e `recovery` particionam seus conteúdos pelo Google subject validado. `records` guarda o mapa de registros da conta em uma unidade de snapshot; as demais informações ficam nos stores correspondentes e participam da mesma transação.
+
+O estado inclui revisão local, documento projetado, base remota, operações, lote de envio, reserva de fileId, conflitos, cópias de recuperação, contagem de retentativas e última leitura/confirmação. Campos privados de credenciais não pertencem a esses tipos. Ausência de banco/cache não comprova ausência de documento remoto. Conteúdo incompleto, versão física futura, bloqueio de upgrade ou payload inválido não autoriza reset, downgrade ou `deleteDatabase`.
+
+Acesso pressupõe `AuthSession` válida e a mesma identidade Google. Logout/troca limpam a visão e os agendamentos, preservando os estados duráveis por conta. Tokens Drive são voláteis, gerenciados por `DriveAuthorization`, e não são restaurados no refresh. Uma requisição captura credencial e geração; não pode usar a credencial de uma conta posterior. Uma escrita já aceita pelo servidor pode terminar após logout, mas sua resposta não restaura a visão anterior na nova conta.
+
+As transações e revisões esperadas protegem alterações locais entre abas. Web Locks serializa os ciclos Drive da mesma conta na origem; sem suporte, o envio fica bloqueado, mantendo leitura e commit local. BroadcastChannel envia apenas um sinal de invalidação, sem dados ou identidade. Navegadores/perfis/origens diferentes têm armazenamentos distintos.
+
+## Documento e versões
+
+Nome: `my-hub-time-tracker.json`. MIME: `application/json`. Descoberta: `appProperties.myHubDocument = time-tracker-v1`, com `trashed=false`, paginação completa e exatamente um candidato. O nome não é identidade. `fileId` e link são metadados locais; `documentId` identifica a biblioteca no corpo.
+
+O envelope tem `schemaVersion: 1`, `documentType: my-hub-time-tracker`, `documentId`, `revision`, `records` e `receipts`. A versão do envelope é independente da versão física IndexedDB e da aplicação. Extensões compatíveis são preservadas. Tipo, schema ou payloadVersion desconhecido bloqueia escrita em vez de publicar uma versão incompleta.
+
+Cada registro tem `kind`, UUID estável `id`, UUID `revision`, `payloadVersion: 1` e payload. Exclusão acrescenta `deleted` e `previousRevision`; ausência simples não é exclusão. Os tipos estruturais atuais são categoria, atividade e apontamento. O apontamento registra UTC e término nulo para execução aberta, sem duração persistida nem check-out inferido. Duration/Frequency compartilham a mesma estrutura de execução. Referências de planejamento exigirão o codec da respectiva feature; atualmente uma referência não suportada bloqueia escrita.
+
+Configurações históricas, exceções e favoritos têm ponto de extensão por codecs versionados nas futuras features. O contrato transporta exemplos de histórico com codecs injetados exclusivamente nos testes. Não há mecanismo de projeção/materialização de recorrências nesta entrega.
+
+Somente consulta completa e bem-sucedida com ausência confirmada habilita “Ativar armazenamento do Time Tracker”. Essa ação cria um envelope vazio real, com intenção local e fileId pré-gerado persistidos antes do POST. Após perda de resposta/409, a aplicação confere o remoto e a mesma reserva; não cria outro arquivo automaticamente. Documento conhecido desaparecido, inacessível, duplicado ou trocado bloqueia substituição.
+
+Uploads têm limite técnico de 4 MiB UTF-8. Não há truncamento nem compactação automática de exclusões/recibos para caber; os dados locais permanecem disponíveis com indicação de limite. Imagens, tokens e dados de Mangás não são copiados para o documento.
+
+## Reconciliação e exclusões
+
+A mescla compara base confirmada, projeção local e remoto recém-lido por identidade/revisão. Mudanças independentes compatíveis são unidas. Mudanças divergentes na mesma identidade, revisão igual com conteúdo diferente, ausência de registro da base sem tombstone e divergência sem base conhecida ficam bloqueadas para conferência. Relógios e nomes não escolhem vencedores nem identificam automaticamente registros iguais.
+
+Após mesclar, validar o conjunto inteiro: referências, unicidade de nomes, no máximo um apontamento aberto, término posterior ao início e ausência de sobreposição real. Os intervalos são `[início, fim)`, permitindo adjacência; um aberto ocupa até infinito. Histórico válido de atividade concluída permanece. Blocos planejados sobrepostos de fixtures não são tratados como intervalos reais simultâneos.
+
+Tombstones impedem restauração por cópia antiga. Exclusão concorrente com edição exige decisão. Recibos e tombstones não são purgados nesta entrega. Cada operação conserva seu ID e transições de revisão; a confirmação verifica os recibos e o efeito atual, ou um caminho de transições até a revisão corrente quando houve uma publicação posterior. Mesma revisão com payload adulterado não comprova confirmação.
+
+Lotes capturam um conjunto finito de operações e são persistidos antes da rede, junto com base/candidato de recuperação. Uma edição durante envio fica em operação posterior. Releitura confirma apenas IDs comprovados; atualizar base, remover operações e reaplicar as posteriores é outra transação integral. Falha dessa confirmação local mantém a tentativa para reconhecimento no próximo ciclo, sem novo efeito lógico.
+
+Conflitos guardam base, local, remoto e motivo. A interface permite revisar uma seleção por identidade/conjunto afetado, cancelar/adiar ou confirmar uma combinação válida. Alterações independentes são preservadas. Exclusões são explícitas; apontamentos exigem dupla confirmação. A seleção passa novamente por validação e conferência remota antes de publicar. Seleção inválida mantém o bloqueio. Não há editor genérico de JSON nem botão para sobrescrever o documento inteiro com uma das cópias.
+
+## Automação e falhas
+
+Há debounce de 750 ms e ciclos finitos com módulo ativo, aba visível, rede disponível, login e autorização válidos. Ativação/retorno, foco/visibilidade após revalidar login, retorno da rede e commits podem retomar. Não há polling, popup automático ou sincronização com aplicação fechada. Conexão e Mangás preservam suas ações manuais e não compartilham a fila do Time Tracker.
+
+Rede, 429, 5xx e 403 com motivo de quota recebem backoff exponencial com jitter e `Retry-After` quando fornecido, até cinco retentativas por episódio; contador e próximo instante sobrevivem ao refresh. Depois é necessária ação explícita. 403 de permissão, documento conhecido ausente, formatos incompatíveis e conflitos não são classificados como falha transitória. Expiração exige reconexão explícita da mesma conta.
+
+A interface distingue salvo neste dispositivo, aguardando envio, sincronizando, confirmado remotamente, falha e conflito. Última leitura e última gravação confirmada são diferentes. Ler sem mudanças não cria operação ou arquivo. “Confirmado no Drive” é resultado de releitura, não de preparar ou enfileirar uma alteração.
+
+## Observabilidade e limites
+
+O adapter aceita callback de métricas com método, categoria de endpoint, status, bytes enviados e duração. Hub agrega somente contagens em memória por sessão; logout limpa o agregado. Sem URLs de arquivos, subject, token ou payload. Os testes de transporte verificam essas métricas; DevTools permite conferir as chamadas reais na homologação.
+
+Esta é uma solução para alternância sequencial. A leitura anterior e a releitura posterior não são locking distribuído ou compare-and-swap. Aguardar confirmação no dispositivo anterior e conferir no próximo. Corridas detectadas bloqueiam e preservam cópias; não há garantia de exclusividade global durante uso simultâneo/desconectado. IndexedDB não substitui backup e pode ser apagado/evicto pelo navegador.
+
+A configuração gratuita e as cotas efetivas do projeto Google são conferidas pelo titular na homologação, sem ativar billing ou ampliar plano. A estimativa de quota precisa acompanhar os métodos efetivamente observados; não confundir requisições com unidades de quota.
+
+Voltar ao [índice da documentação](README.md).

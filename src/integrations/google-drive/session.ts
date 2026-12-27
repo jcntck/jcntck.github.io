@@ -1,3 +1,4 @@
+import { DriveAuthorization } from './authorization'
 import { mergeMangas } from '../../modules/mangas/sync'
 import { canonical, updatedTime, LibraryError, type LibraryStorage, type Operation, type Snapshot } from '../../shared/storage/library'
 import { DriveStorage, type Account } from './drive'
@@ -13,8 +14,7 @@ export interface State {
 export interface AccountStorage extends LibraryStorage { account(): Promise<Account>; subject?(): Promise<string> }
 interface StagedOperation extends Operation { manual?: boolean; intent?: string }
 export class CloudSession {
-  private token = ''
-  private expires = 0
+  private get token() { return this.authorization.available() ? 'authorized' : '' }
   private generation = 0
   private busy = false
   private known = false
@@ -25,7 +25,6 @@ export class CloudSession {
   private account?: Account
   private pending?: StagedOperation
   private queue: StagedOperation[] = []
-  private timer?: ReturnType<typeof setTimeout>
   private automaticTimer?: ReturnType<typeof setTimeout>
   private automatic = false
   private syncPhase: State['syncPhase'] = 'idle'
@@ -33,7 +32,10 @@ export class CloudSession {
   private state: State = { phase: 'disconnected', message: 'Drive desconectado.', canWrite: false, canEdit: false, cached: false, automatic: false, syncPhase: 'idle' }
   private listeners = new Set<() => void>()
   private storage: AccountStorage
-  constructor(private factory: (token: () => string) => AccountStorage = token => new DriveStorage(token), private identity?: () => string | undefined, private cache: CachePort = new BrowserLibraryCache()) { this.storage = factory(() => this.accessToken()) }
+  constructor(private factory: (token: () => string) => AccountStorage = token => new DriveStorage(token), private identity?: () => string | undefined, private cache: CachePort = new BrowserLibraryCache(), readonly authorization = new DriveAuthorization(identity)) {
+    this.storage = factory(() => this.accessToken())
+    authorization.subscribe(() => { if (authorization.phase === 'expired') { this.known = false; clearTimeout(this.automaticTimer); this.update('expired', 'Autorização Drive expirada. Reconecte para sincronizar.') } })
+  }
   subscribe = (listener: () => void) => { this.listeners.add(listener); return () => { this.listeners.delete(listener) } }
   getSnapshot = () => this.state
   pendingSection(target: Operation['target'], key: string) {
@@ -45,8 +47,7 @@ export class CloudSession {
   }
   private accessToken() {
     if (this.identity && !this.identity()) throw new LibraryError('disconnected', 'Entre novamente no hub para continuar.')
-    if (!this.token || Date.now() >= this.expires) throw new LibraryError('expired', 'Autorização Drive expirada. Reconecte para sincronizar.')
-    return this.token
+    return this.authorization.access()
   }
   restoreCache() {
     const owner = this.identity?.()
@@ -76,7 +77,7 @@ export class CloudSession {
     this.disconnect(false)
   }
   disconnect(keepLocal = true) {
-    this.generation++; clearTimeout(this.timer); clearTimeout(this.automaticTimer); this.token = ''; this.expires = 0; this.known = false; this.account = undefined; this.busy = false; this.automatic = false
+    this.generation++; this.authorization.disconnect(); clearTimeout(this.automaticTimer); this.known = false; this.account = undefined; this.busy = false; this.automatic = false
     if (!keepLocal) { this.base = null; this.loaded = false; this.pending = undefined; this.queue = []; this.lastSynced = undefined }
     this.syncPhase = this.pending ? 'pending' : 'idle'
     this.update('disconnected', 'Drive desconectado. O login do hub permanece independente.')
@@ -113,30 +114,20 @@ export class CloudSession {
     this.known = false; clearTimeout(this.automaticTimer)
     this.syncPhase = error instanceof LibraryError && error.code === 'conflict' ? 'conflict' : 'error'
     if (error instanceof LibraryError && error.code === 'expired') {
-      this.token = ''; clearTimeout(this.timer); this.update('expired', error.message)
+      this.authorization.disconnect(); this.update('expired', error.message)
     } else this.update('error', error instanceof Error ? error.message : 'Operação não concluída.')
   }
   async connect(authorize: () => Promise<Grant>) {
     if (this.busy || (this.identity && !this.identity())) return
     this.restoreCache()
-    const expectedSubject = this.identity?.()
-    this.busy = true; this.known = false; this.token = ''; clearTimeout(this.timer); clearTimeout(this.automaticTimer)
+    this.busy = true; this.known = false; clearTimeout(this.automaticTimer)
     const generation = ++this.generation
     this.update('authorizing', 'Aguardando autorização Google Drive…')
     try {
-      const grant = await authorize()
-      if (generation !== this.generation) return
-      this.storage = this.factory(() => {
-        if (generation !== this.generation || (this.identity && this.identity() !== expectedSubject)) throw new LibraryError('disconnected', 'Sessão encerrada ou conta alterada.')
-        return this.accessToken()
-      })
-      this.token = grant.access_token; this.expires = Date.now() + Number(grant.expires_in) * 1000
-      if (expectedSubject) {
-        if (!this.storage.subject || await this.storage.subject() !== expectedSubject) throw new LibraryError('invalid', 'A conta do Drive é diferente do login. Conecte a mesma conta ou troque o login.')
-        if (generation !== this.generation) return
-      }
-      const account = await this.storage.account()
-      if (generation !== this.generation) return
+      const connection = await this.authorization.connect(authorize, this.factory)
+      if (!connection || generation !== this.generation) return
+      this.storage = connection.storage
+      const account = connection.account
       if (this.account && this.account.id !== account.id) { this.base = null; this.loaded = false; this.pending = undefined; this.queue = []; this.lastSynced = undefined; this.automatic = false }
       this.account = account
       this.update('loading', 'Conferindo documento da conta…')
@@ -144,11 +135,11 @@ export class CloudSession {
       if (generation !== this.generation) return
       this.accessToken()
       this.adoptRemote(remote)
-      this.timer = setTimeout(() => { this.token = ''; this.known = false; clearTimeout(this.automaticTimer); this.update('expired', 'Autorização Drive expirada. Reconecte para sincronizar.') }, Math.max(0, this.expires - Date.now()))
+
       this.busy = false; this.syncPhase = this.pending ? 'pending' : 'idle'
       this.update('ready', this.pending ? 'Conta conferida. A alteração está pendente de sincronização.' : 'Conta conectada e documento conferido.')
       // Reconnection does not automatically resend a failed operation.
-    } catch (error) { if (generation === this.generation) { this.token = ''; this.busy = false; this.failure(error) } }
+    } catch (error) { if (generation === this.generation) { this.busy = false; this.failure(error) } }
   }
   async reload() {
     if (this.busy || !this.token) return
