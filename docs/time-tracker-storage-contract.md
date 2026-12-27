@@ -1,4 +1,4 @@
-# Contrato de armazenamento do Time Tracker — 1.1.0
+# Contrato de armazenamento do Time Tracker — 1.2.2
 
 Estado: implementação publicada em 1.1.0; change arquivada com pendências documentadas em [add-time-tracker-persistence-sync](../openspec/changes/archive/2026-12-27-add-time-tracker-persistence-sync/proposal.md), issue [#15](https://github.com/jcntck/jcntck.github.io/issues/15). Publicação e homologação são registradas no [relatório da entrega](releases/1.1.0.md). Este contrato não descreve a biblioteca de Mangás nem substitui sua política manual.
 
@@ -8,7 +8,7 @@ O domínio em `src/modules/time-tracker/domain` valida fatos e reconcilia regist
 
 O Repository lê um estado por proprietário e substitui integralmente esse estado somente quando `expectedRevision` coincide com a revisão persistida. O controlador prepara commits com pré-condições antes/depois; projeção e outbox são confirmadas juntas. A Promise resolve no evento `complete`, não no sucesso isolado de um `put`. Falha de transação mantém o estado anterior e não informa salvamento. Não existe fallback silencioso para memória ou localStorage.
 
-O controlador oferece assinaturas `getSnapshot`/`subscribe`, ativação/desativação, inicialização explícita, commit de contrato, sincronização, repetição e resolução de conflitos. Os commits de entidades são usados em fixtures e, futuramente, por casos de uso de negócio. Não há formulário ou gerador de dados de demonstração na página publicada desta entrega.
+O controlador oferece assinaturas `getSnapshot`/`subscribe`, ativação/desativação, inicialização explícita, commit de contrato, sincronização, repetição e resolução de conflitos. Na entrega 1.1.0 os commits de entidades eram usados somente em fixtures. A 1.2.2 acrescenta os casos de uso e formulários cadastrais descritos abaixo, sem gerador de dados de demonstração.
 
 ## Estado local e identidade
 
@@ -63,3 +63,17 @@ Esta é uma solução para alternância sequencial. A leitura anterior e a relei
 A configuração gratuita e as cotas efetivas do projeto Google são conferidas pelo titular na homologação, sem ativar billing ou ampliar plano. A estimativa de quota precisa acompanhar os métodos efetivamente observados; não confundir requisições com unidades de quota.
 
 Voltar ao [índice da documentação](README.md).
+
+## Gerenciamento cadastral — 1.2.2
+
+Entrega em revisão no PR #27; homologação pendente. `ActivityService` executa comandos com revisão esperada e `TimeTrackerController` publica uma cópia do catálogo. A leitura valida a geração da sessão antes e após a Promise; a UI não lê IndexedDB nem monta mutações físicas. O catálogo da conta anterior e seus rascunhos são removidos na troca de identidade.
+
+Categorias e atividades continuam em payloadVersion 1 e no mesmo documento/banco. Nomes novos/alterados têm de 1 a 120 pontos de código Unicode após aparar e reduzir espaços; a comparação ignora caixa/espaços e preserva acentos. Nomes legados extensos não são truncados. Categoria atual e critério atual orientam interpretações históricas sem regravar apontamentos. Modalidade é imutável; campos adicionais compatíveis são preservados.
+
+`completionPeriods`, opcional, contém pares UTC `completedAt`/`reactivatedAt` fechados e ordenados. Completed mantém também `completedAt` aberto atual; reativar fecha esse período sem eliminar os anteriores. Ausência da lista equivale a lista vazia. Nenhum novo planejamento ou apontamento é implementado nesta etapa.
+
+Excluir categoria exige ausência de atividades, inclusive concluídas. Excluir atividade exige ausência de apontamentos não excluídos e referências de origem. A política `guardAction` recebe resumo de planejamentos/compromissos futuros/outros vínculos para testes de contrato; os tipos de planejamento continuam rejeitados pelo codec. #16 deve calcular esse resumo no mesmo snapshot ao introduzir suas entidades. `requireActive` é o contrato de admissão para novas operações; correção histórica não depende somente do estado atual. Não há cascata, restauração silenciosa ou exclusão física dos tombstones.
+
+Nenhuma mudança de versão física, novo documento ou migração destrutiva é necessária. Atualizar ambos os dispositivos antes do uso sequencial; rollback preserva campos e dados, mas oculta cadastros. A prova funcional de planejamento/check-in pertence a #16/#18.
+
+Na 1.2.2, metadados de envio podem avançar a revisão sem invalidar o formulário. O caso de uso e o commit comparam documento e mapa integral de registros com a base capturada. Somente igualdade completa permite usar a revisão física atual; registros/documento alterados, conflitos e mudança de identidade continuam bloqueando. A gravação mantém pré-condições e atomicidade de dados/outbox.

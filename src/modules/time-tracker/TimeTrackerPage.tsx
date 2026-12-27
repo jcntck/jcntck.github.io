@@ -1,6 +1,7 @@
+import { ActivityCatalog } from './ActivityCatalog'
 import { useEffect, useState, useSyncExternalStore } from 'react'
-import { Link } from 'react-router-dom'
-import { useHub } from '../../shared/session/hooks'
+import { Link, NavLink, Navigate, Route, Routes } from 'react-router-dom'
+import { useAuth, useHub } from '../../shared/session/hooks'
 import { DriveFileLink } from '../../shared/components/DriveFileLink'
 import type { Conflict } from './application/ports'
 import type { RecordVersion } from './domain/model'
@@ -35,9 +36,20 @@ function ConflictPanel({conflict}:{conflict:Conflict}) {
 }
 export function TimeTrackerPage() {
   const controller=useHub().timeTracker
+  const auth=useAuth()
   const state=useSyncExternalStore(controller.subscribe,controller.getSnapshot)
   useEffect(()=>{void controller.activate();return()=>controller.deactivate()},[controller])
-  return <section className="connection-page time-tracker-page"><div className="page-heading"><p className="eyebrow">SEU ESPAÇO PESSOAL</p><h1>Time Tracker</h1><p className="page-description">Este é o início do Time Tracker. As funcionalidades serão adicionadas gradualmente.</p></div>
+  return <section className="connection-page time-tracker-page"><div className="page-heading"><p className="eyebrow">SEU ESPAÇO PESSOAL</p><h1>Time Tracker</h1><p className="page-description">Organize suas categorias e atividades e acompanhe a sincronização dos seus dados.</p></div>
+    <nav className="tracker-submenu" aria-label="Seções do Time Tracker">
+      <NavLink to="/time-tracker/activities">Atividades</NavLink>
+      <NavLink to="/time-tracker/categories">Categorias</NavLink>
+      <NavLink to="/time-tracker/sync">Sincronização</NavLink>
+    </nav>
+    <Routes>
+      <Route index element={<Navigate to="/time-tracker/activities" replace/>}/>
+      <Route path="activities" element={<ActivityCatalog key={`activities-${auth.identity?.googleId}`} mode="activity"/>}/>
+      <Route path="categories" element={<ActivityCatalog key={`categories-${auth.identity?.googleId}`} mode="category"/>}/>
+      <Route path="sync" element={<><h2>Sincronização</h2>
     <section className="connection-card" aria-label="Armazenamento do Time Tracker"><h2>Seus dados de tempo</h2>
       <p role={state.phase==='error'||state.phase==='conflict'?'alert':'status'}>{state.message}</p>
       {state.local==='ready'&&<p>Salvo neste dispositivo.{state.pending>0?' Há alterações aguardando confirmação no Drive.':''}</p>}
@@ -51,6 +63,9 @@ export function TimeTrackerPage() {
       {state.lastConfirmedAt&&<p>Última gravação confirmada: <time dateTime={state.lastConfirmedAt}>{new Date(state.lastConfirmedAt).toLocaleString('pt-BR')}</time></p>}
     </section>
     {state.conflict&&<ConflictPanel key={state.conflict.remote.document.revision} conflict={state.conflict}/>}
-    <p className="page-description">Os dados são salvos neste navegador e sincronizados com autorização válida enquanto este módulo está aberto. Antes de trocar de dispositivo, aguarde a confirmação no Drive e confira a sincronização no próximo. Após recarregar, reconecte o Drive. Cadastros, planejamento e apontamentos serão adicionados nas próximas entregas.</p>
+    <p className="page-description">Os dados são salvos neste navegador e sincronizados com autorização válida enquanto este módulo está aberto. Antes de trocar de dispositivo, aguarde a confirmação no Drive e confira a sincronização no próximo. Após recarregar, reconecte o Drive. Planejamento e apontamentos serão adicionados nas próximas entregas.</p>
+      </>}/>
+      <Route path="*" element={<Navigate to="/time-tracker/activities" replace/>}/>
+    </Routes>
   </section>
 }

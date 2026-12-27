@@ -1,3 +1,4 @@
+import { validatePeriods } from './activities'
 export type Value = null | boolean | number | string | Value[] | { [key: string]: Value }
 export interface RecordVersion {
   kind: string
@@ -44,6 +45,7 @@ export const coreValidators: Readonly<Record<string, PayloadValidator>> = {
     if (p.modality === 'Time Block' && !['Fixed', 'Flexible'].includes(String(p.flexibility))) invalid('Flexibilidade inválida.')
     if (p.modality === 'Daily Task' && p.flexibility !== undefined) invalid('Tarefa diária não possui flexibilidade de bloco.')
     if (p.status === 'Completed' && !instant(p.completedAt)) invalid('Conclusão sem instante válido.')
+    validatePeriods(p)
     if (p.originActivityId !== undefined && !uuid(p.originActivityId)) invalid('Origem inválida.')
   },
   'time-entry': ({ payload: p }) => {
@@ -69,7 +71,8 @@ export function validateRecords(records: Readonly<Record<string, RecordVersion>>
     }
     if (record.kind === 'activity') {
       if (!exists('category', p.categoryId)) invalid('A categoria referenciada não está disponível.')
-      if (p.originActivityId !== undefined && (!exists('activity', p.originActivityId) || p.originActivityId === record.id)) invalid('A atividade de origem não está disponível.')
+      validatePeriods(p)
+    if (p.originActivityId !== undefined && (!exists('activity', p.originActivityId) || p.originActivityId === record.id)) invalid('A atividade de origem não está disponível.')
     }
     if (record.kind === 'time-entry') { if (!exists('activity', p.activityId)) invalid('A atividade do apontamento não está disponível.'); entries.push(record) }
   }
@@ -81,6 +84,7 @@ export function validateRecords(records: Readonly<Record<string, RecordVersion>>
       seen.add(origin);origin=records[`activity:${origin}`]?.payload.originActivityId
     }
   }
+  for (const entry of entries) if(entry.payload.endedAt === null && records[`activity:${entry.payload.activityId}`]?.payload.status === 'Completed') invalid('Atividade concluída possui execução aberta.')
   entries.sort((a,b) => Date.parse(String(a.payload.startedAt)) - Date.parse(String(b.payload.startedAt)))
   for (let i = 1; i < entries.length; i++) {
     const previous = entries[i-1].payload

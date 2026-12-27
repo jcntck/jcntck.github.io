@@ -36,7 +36,8 @@ function Shell({ modules = defaultModules }: { modules?: readonly HubModule[] })
   const location = useLocation()
   const navigate = useNavigate()
   const destination = useRef<string | null>(null)
-  const personal = modules.some(module => module.path === location.pathname && module.access !== 'public')
+  const matches = (module: HubModule, path: string) => module.path === path || (module.id === 'time-tracker' && path.startsWith(module.path + '/'))
+  const personal = modules.some(module => matches(module, location.pathname) && module.access !== 'public')
   const signedIn = auth.phase === 'signed-in' && hub.auth.isValid()
   const authorizedModules = modules.filter(module => module.access === 'public' || signedIn)
   const restoring = ['restoring', 'signing-in'].includes(auth.phase)
@@ -45,7 +46,7 @@ function Shell({ modules = defaultModules }: { modules?: readonly HubModule[] })
     if (signedIn && destination.current) {
       const next = destination.current
       destination.current = null
-      if (modules.some(module => module.path === next) && next.startsWith('/') && !next.startsWith('//') && !next.includes(':')) navigate(next, { replace: true })
+      if (modules.some(module => matches(module, next)) && next.startsWith('/') && !next.startsWith('//') && !next.includes(':')) navigate(next === '/time-tracker' ? '/time-tracker/activities' : next, { replace: true })
     }
   }, [personal, signedIn, location.pathname, navigate, modules])
 
@@ -69,10 +70,10 @@ function Shell({ modules = defaultModules }: { modules?: readonly HubModule[] })
         <p className="sidebar-note">Um lugar para<br />seus próximos passos.</p>
       </aside>
       <div className="workspace" inert={mobileMenu && menuOpen ? true : undefined}>
-        <header className="topbar"><button className="menu-toggle" ref={menuButton} aria-controls="hub-navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen(value => !value)}><Icon name="menu" /><span className="sr-only">Alternar navegação</span></button><div className="breadcrumb"><span>Meu espaço pessoal</span><span aria-hidden="true">/</span><strong>{location.pathname === '/' ? 'Início' : modules.find(module => module.path === location.pathname)?.label || 'My Hub'}</strong></div><ThemeToggle /><AccountMenu /></header>
+        <header className="topbar"><button className="menu-toggle" ref={menuButton} aria-controls="hub-navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen(value => !value)}><Icon name="menu" /><span className="sr-only">Alternar navegação</span></button><div className="breadcrumb"><span>Meu espaço pessoal</span><span aria-hidden="true">/</span><strong>{location.pathname === '/' ? 'Início' : modules.find(module => matches(module, location.pathname))?.label || 'My Hub'}</strong></div><ThemeToggle /><AccountMenu /></header>
         <main id="main-content" tabIndex={-1}>
           <div className="auth-status" role="status" aria-live="polite">{!signedIn && auth.message}{signedIn && !auth.persistent && 'Login temporário: o armazenamento do navegador está bloqueado. Recarregar encerra a sessão.'}</div>
-          <Routes><Route path="/" element={<HomePage modules={authorizedModules} />} />{modules.map((module) => <Route key={module.id} path={module.path} element={module.access === 'public' || signedIn ? module.element : restoring || auth.phase === 'error' ? <p className="page-description">{auth.message}</p> : <Navigate to="/" replace />} />)}<Route path="*" element={<NotFound />} /></Routes>
+          <Routes><Route path="/" element={<HomePage modules={authorizedModules} />} />{modules.map((module) => <Route key={module.id} path={module.id === 'time-tracker' ? `${module.path}/*` : module.path} element={module.access === 'public' || signedIn ? module.element : restoring || auth.phase === 'error' ? <p className="page-description">{auth.message}</p> : <Navigate to="/" replace />} />)}<Route path="*" element={<NotFound />} /></Routes>
         </main>
         <footer className="footer"><span>My Hub <span className="footer-dot" aria-hidden="true">·</span> Feito para o seu ritmo.</span><span className="release-info" aria-label="Versão da aplicação">v{__APP_VERSION__}<span aria-hidden="true"> / </span><span title={__COMMIT_SHA__}>{__COMMIT_SHA__ === 'development' ? 'desenvolvimento' : __COMMIT_SHA__.slice(0, 7)}</span></span></footer>
       </div>

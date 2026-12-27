@@ -72,6 +72,7 @@ test('abrir Time Tracker consulta documento próprio somente com Drive autorizad
   await openMenu(page)
   await page.getByRole('link', { name: 'Time Tracker', exact: true }).click()
   await expect(page.getByRole('heading', { name: 'Time Tracker', exact: true })).toBeVisible()
+  await page.getByRole('link', {name:'Sincronização',exact:true}).click()
   await expect(page.getByRole('button', { name: 'Ativar armazenamento do Time Tracker' })).toBeVisible()
   expect(operations).toBeGreaterThan(baseline); expect(consents).toBe(1)
 })
