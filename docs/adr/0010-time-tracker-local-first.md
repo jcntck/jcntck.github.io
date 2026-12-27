@@ -1,8 +1,8 @@
 # ADR-0010 — Persistência independente e local-first do Time Tracker
 
-- Status: implementada em `dev` para revisão da entrega 1.1.0; homologação pendente.
+- Status: implementada e publicada em 1.1.0; aceite geral de fechamento recebido. Evidências detalhadas de homologação real permanecem identificadas no relatório da entrega.
 - Data: 2026-12-27.
-- Referências: [issue #15](https://github.com/jcntck/jcntck.github.io/issues/15), [design](../../openspec/changes/add-time-tracker-persistence-sync/design.md), [contrato](../time-tracker-storage-contract.md).
+- Referências: [issue #15](https://github.com/jcntck/jcntck.github.io/issues/15), [design](../../openspec/changes/archive/2026-12-27-add-time-tracker-persistence-sync/design.md), [contrato](../time-tracker-storage-contract.md).
 
 ## Contexto
 

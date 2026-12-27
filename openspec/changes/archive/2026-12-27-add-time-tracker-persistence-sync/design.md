@@ -1,6 +1,6 @@
 ## Context
 
-Motivação e limites em [proposal.md](proposal.md). A aplicação está em 1.0.0, e [a entrega anterior](../../../docs/releases/1.0.0.md) registra publicação e aceite do titular. A direção de #15 já aprova arquitetura hexagonal, Repository, IndexedDB e documento Drive separado; este design detalha essas escolhas.
+Motivação e limites em [proposal.md](proposal.md). A aplicação está em 1.0.0, e [a entrega anterior](../../../../docs/releases/1.0.0.md) registra publicação e aceite do titular. A direção de #15 já aprova arquitetura hexagonal, Repository, IndexedDB e documento Drive separado; este design detalha essas escolhas.
 
 Constatações da implementação:
 
@@ -10,7 +10,7 @@ Constatações da implementação:
 - `useDriveActions` e `DrivePanel` gerenciam conexão explícita; `HubProvider` revalida login e retoma automação legada em foco/visibilidade. Os testes já injetam Auth/CloudSession e usam uma entrada Vite exclusiva de testes, ausente do bundle publicado.
 - `.release.json` seleciona somente a fundação arquivada. Node 22 e os checks existentes serão reutilizados. Documentação geral tem referência histórica 0.6.2; não atribuir a ela um contrato implementado de 1.1.0 durante o planejamento.
 
-As fontes de produto são os quatro arquivos em [docs/product/time-tracker](../../../docs/product/time-tracker/README.md). Em particular: persistir fatos/configurações/exceções; não materializar recorrências; BR-025 preserva história de planejamento, BR-072 distingue fuso civil de UTC, BR-081 mantém execução aberta e BR-082 impede restauração indevida de exclusão. As futuras ações compostas de BR-087 exigem transação local, sem prometer transação entre dispositivos.
+As fontes de produto são os quatro arquivos em [docs/product/time-tracker](../../../../docs/product/time-tracker/README.md). Em particular: persistir fatos/configurações/exceções; não materializar recorrências; BR-025 preserva história de planejamento, BR-072 distingue fuso civil de UTC, BR-081 mantém execução aberta e BR-082 impede restauração indevida de exclusão. As futuras ações compostas de BR-087 exigem transação local, sem prometer transação entre dispositivos.
 
 ## Goals / Non-Goals
 

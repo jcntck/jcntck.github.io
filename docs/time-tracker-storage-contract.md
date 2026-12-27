@@ -1,6 +1,6 @@
 # Contrato de armazenamento do Time Tracker — 1.1.0
 
-Estado: implementação preparada na change [add-time-tracker-persistence-sync](../openspec/changes/add-time-tracker-persistence-sync/proposal.md), issue [#15](https://github.com/jcntck/jcntck.github.io/issues/15). Publicação e homologação são registradas no [relatório da entrega](releases/1.1.0.md). Este contrato não descreve a biblioteca de Mangás nem substitui sua política manual.
+Estado: implementação publicada em 1.1.0; change arquivada com pendências documentadas em [add-time-tracker-persistence-sync](../openspec/changes/archive/2026-12-27-add-time-tracker-persistence-sync/proposal.md), issue [#15](https://github.com/jcntck/jcntck.github.io/issues/15). Publicação e homologação são registradas no [relatório da entrega](releases/1.1.0.md). Este contrato não descreve a biblioteca de Mangás nem substitui sua política manual.
 
 ## Fronteiras e uso
 
