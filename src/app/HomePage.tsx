@@ -2,9 +2,9 @@ import { Icon } from '../shared/components/Icon'
 import { NavLink } from 'react-router-dom'
 import { useAuth } from '../shared/session/hooks'
 
-export function HomePage({ mangasAvailable = true }: { mangasAvailable?: boolean }) {
+export function HomePage({ modules = [] }: { modules?: readonly import('./navigation').HubModule[] }) {
   const auth = useAuth()
-  const showMangas = mangasAvailable && auth.phase === 'signed-in'
+  const homeModules = modules.filter(module => module.home)
   return (
     <>
       <div className="page-heading"><p className="eyebrow">{auth.phase === 'signed-in' ? `${new Date().getHours() < 12 ? 'Bom dia' : new Date().getHours() < 18 ? 'Boa tarde' : 'Boa noite'}, ${auth.identity?.name.split(' ')[0] || 'leitor'}` : 'Seu espaço pessoal'}</p><h1>Seu espaço, aos poucos.</h1>
@@ -19,7 +19,7 @@ export function HomePage({ mangasAvailable = true }: { mangasAvailable?: boolean
       </section>
       <section className="modules-section" aria-labelledby="modules-title">
         <div className="section-heading"><h2 id="modules-title">Seus módulos</h2><span>Um passo de cada vez</span></div>
-        <div className="module-grid">{showMangas ? <NavLink className="module-card" to="/mangas"><div className="module-card-heading"><span className="module-icon"><Icon name="book" /></span><Icon name="arrow" /></div><h3>Mangás</h3><p>Seu último capítulo, a data da leitura e o tempo para decidir quando retomar.</p><span>Abrir biblioteca <Icon name="arrow" /></span></NavLink> : <div className="empty-state">
+        <div className="module-grid">{homeModules.length ? homeModules.map(module => <NavLink key={module.id} className="module-card" to={module.path}><div className="module-card-heading"><span className="module-icon"><Icon name={module.icon ?? 'cloud'} /></span><Icon name="arrow" /></div><h3>{module.label}</h3><p>{module.home!.description}</p><span>{module.home!.action} <Icon name="arrow" /></span></NavLink>) : <div className="empty-state">
           <Icon name="plus" />
           <h3>O próximo espaço ainda está por vir.</h3>
           <p>Conforme novas ferramentas chegarem, você poderá acessá-las por aqui e pelo menu.</p>

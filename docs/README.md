@@ -13,6 +13,7 @@ Esta documentação descreve a aplicação **0.6.2**, a partir do código em `86
 | [Configuração Firebase](firebase-setup.md) | Configuração e avaliação manual da autenticação. |
 | [Configuração Google Drive](google-drive-setup.md) | Configuração e avaliação manual da autorização e armazenamento. |
 | [Evidências da aplicação 0.6.2](releases/0.6.2.md) | Publicação e homologação registradas da versão documentada. |
+| [Entrega 1.0.0 — Time Tracker](releases/1.0.0.md) | Evidências da nova entrega; publicação e homologação pendentes. |
 
 ## Documentação de produto
 
