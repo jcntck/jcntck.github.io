@@ -1,5 +1,8 @@
 {
   "changes": [
     "add-time-tracker-persistence-sync"
-  ]
+  ],
+  "archivedChanges": {
+    "add-time-tracker-persistence-sync": "2026-12-27-add-time-tracker-persistence-sync"
+  }
 }

@@ -2,7 +2,7 @@
 
 A issue [#15 — Data Persistence & Synchronization](https://github.com/jcntck/jcntck.github.io/issues/15) estabelece a base para preservar os dados privados do Time Tracker e alternar sequencialmente entre computador e celular. A fundação 1.0.0 já foi publicada e homologada; as próximas features precisam de persistência local durável, confirmação remota e reconciliação que não descarte alterações silenciosamente.
 
-Fontes de produto: [visão](../../../docs/product/time-tracker/README.md), [regras de negócio](../../../docs/product/time-tracker/business-rules.md), [modelo conceitual](../../../docs/product/time-tracker/domain-model.md) e [fluxos](../../../docs/product/time-tracker/user-flows.md). O [contrato atual](../../../docs/storage-contract.md), os ADRs 0002–0006 e a implementação existente orientam a compatibilidade com Mangás, sem estender sua política de mescla ao novo módulo.
+Fontes de produto: [visão](../../../../docs/product/time-tracker/README.md), [regras de negócio](../../../../docs/product/time-tracker/business-rules.md), [modelo conceitual](../../../../docs/product/time-tracker/domain-model.md) e [fluxos](../../../../docs/product/time-tracker/user-flows.md). O [contrato atual](../../../../docs/storage-contract.md), os ADRs 0002–0006 e a implementação existente orientam a compatibilidade com Mangás, sem estender sua política de mescla ao novo módulo.
 
 ## Version
 

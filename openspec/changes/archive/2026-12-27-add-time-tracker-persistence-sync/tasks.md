@@ -68,8 +68,8 @@
 - [x] 9.1 Instrumentar contagem por endpoint/status, bytes e duração sem payload/identidade/token; verificar debounce, ciclos sem alteração e retries e registrar medição/estimativa por método no relatório da entrega.
 - [x] 9.2 Executar em Node 22 `npm ci`, lint, typecheck, testes, check:release, build, test:browser e `openspec validate add-time-tracker-persistence-sync --strict`; verificar regressão completa, fronteiras, artefato sem fixtures e coerência pacote/lockfile/change/identificação pública.
 - [x] 9.3 Após implementação e checks locais, abrir imediatamente PR `dev` → `main` referente à #15, com instruções `npm ci`, `npm run dev -- --host 127.0.0.1`, roteiro e resultados AC-01 a AC-12; verificar URL/origem/base e registrar a entrega para teste antes de aguardar avaliação.
-- [ ] 9.4 Acompanhar revisão do titular e corrigir no mesmo PR: cada fix solicitado incrementa patch em pacote/lockfile/alvo e atualiza evidências; verificar versões coerentes e repetir os checks afetados antes de novos commits.
-- [ ] 9.5 Aguardar merge exclusivo do titular e acompanhar validação/publicação do commit final pelo workflow existente; verificar criação da tag `v<versão-final>` no mesmo fluxo, sem antecipar/mover tags ou gravar commits em main.
+- [x] 9.4 Acompanhar revisão do titular e corrigir no mesmo PR: cada fix solicitado incrementa patch em pacote/lockfile/alvo e atualiza evidências; verificar versões coerentes e repetir os checks afetados antes de novos commits.
+- [x] 9.5 Aguardar merge exclusivo do titular e acompanhar validação/publicação do commit final pelo workflow existente; verificar criação da tag `v<versão-final>` no mesmo fluxo, sem antecipar/mover tags ou gravar commits em main.
 - [ ] 9.6 Conferir versão publicada, pacote/lockfile/alvo, rodapé/version.json, tag, SHA, execução e URL; registrar evidências e consumo observado sem dados privados em `docs/releases/`, verificando com o titular plano gratuito/cotas efetivas sem habilitar cobrança.
 - [ ] 9.7 Obter homologação explícita após inicialização/leitura reais em computador/celular e regressão de Mangás/Conexão; registrar aceite e limitações das provas com fixtures antes de iniciar #13.
 
@@ -77,3 +77,7 @@
 
 - Sincronizar specs e arquivar a change somente no fechamento solicitado após entrega e homologação.
 - Atualizar referências da entrega caso o patch homologado substitua 1.1.0, sem atribuir retrospectivamente os novos contratos à documentação histórica.
+
+## Registro de arquivamento
+
+Arquivada em 2026-12-27 por autorização explícita do titular (“sync e arquivar”), com specs sincronizadas e 45/48 tarefas marcadas. As tarefas 8.5, 9.6 e 9.7 permanecem abertas no histórico por ausência de evidência detalhada das verificações reais entre dispositivos, cotas/consumo e homologação completa. O aceite geral, merge, publicação, tag e SHA foram registrados no relatório 1.1.0; não se declarou execução de login real pelo agente.
