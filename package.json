@@ -1,7 +1,7 @@
 {
   "name": "my-hub",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "module",
   "engines": {
     "node": ">=22.15.0 <23"
@@ -36,6 +36,7 @@
     "eslint": "10.14.0",
     "eslint-plugin-react-hooks": "7.1.1",
     "eslint-plugin-react-refresh": "0.5.7",
+    "fake-indexeddb": "^6.2.9",
     "globals": "17.14.0",
     "jsdom": "29.1.1",
     "typescript": "6.0.3",
