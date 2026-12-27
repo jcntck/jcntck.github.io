@@ -66,7 +66,7 @@ Voltar ao [índice da documentação](README.md).
 
 ## Gerenciamento cadastral — 1.2.2
 
-Entrega em revisão no PR #27; homologação pendente. `ActivityService` executa comandos com revisão esperada e `TimeTrackerController` publica uma cópia do catálogo. A leitura valida a geração da sessão antes e após a Promise; a UI não lê IndexedDB nem monta mutações físicas. O catálogo da conta anterior e seus rascunhos são removidos na troca de identidade.
+Entrega publicada em 1.2.2 pelo PR #27, com aceite geral de fechamento registrado no [relatório](releases/1.2.2.md). `ActivityService` executa comandos com revisão esperada e `TimeTrackerController` publica uma cópia do catálogo. A leitura valida a geração da sessão antes e após a Promise; a UI não lê IndexedDB nem monta mutações físicas. O catálogo da conta anterior e seus rascunhos são removidos na troca de identidade.
 
 Categorias e atividades continuam em payloadVersion 1 e no mesmo documento/banco. Nomes novos/alterados têm de 1 a 120 pontos de código Unicode após aparar e reduzir espaços; a comparação ignora caixa/espaços e preserva acentos. Nomes legados extensos não são truncados. Categoria atual e critério atual orientam interpretações históricas sem regravar apontamentos. Modalidade é imutável; campos adicionais compatíveis são preservados.
 
