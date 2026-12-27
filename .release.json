@@ -1,5 +1,8 @@
 {
   "changes": [
     "add-time-tracker-foundation"
-  ]
+  ],
+  "archivedChanges": {
+    "add-time-tracker-foundation": "2026-12-27-add-time-tracker-foundation"
+  }
 }

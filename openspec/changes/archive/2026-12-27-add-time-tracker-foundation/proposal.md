@@ -2,7 +2,7 @@
 
 A issue [#14 — Module Foundation](https://github.com/jcntck/jcntck.github.io/issues/14) aprova a entrada privada do Time Tracker no My Hub. Esta entrega estabelece acesso e apresentação reais antes das funcionalidades de persistência, atividades e execução do tempo.
 
-Referências de produto: [visão e sequência de entregas](../../../docs/product/time-tracker/README.md), [regras de negócio](../../../docs/product/time-tracker/business-rules.md), [modelo conceitual](../../../docs/product/time-tracker/domain-model.md) e [fluxos de usuário](../../../docs/product/time-tracker/user-flows.md). Os fluxos UF-01 a UF-08 pertencem às próximas features; esta change disponibiliza somente a entrada e a página inicial do módulo.
+Referências de produto: [visão e sequência de entregas](../../../../docs/product/time-tracker/README.md), [regras de negócio](../../../../docs/product/time-tracker/business-rules.md), [modelo conceitual](../../../../docs/product/time-tracker/domain-model.md) e [fluxos de usuário](../../../../docs/product/time-tracker/user-flows.md). Os fluxos UF-01 a UF-08 pertencem às próximas features; esta change disponibiliza somente a entrada e a página inicial do módulo.
 
 ## Version
 
