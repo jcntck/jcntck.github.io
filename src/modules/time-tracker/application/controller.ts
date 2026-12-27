@@ -1,9 +1,11 @@
+import { nameInput, validateTransition } from '../domain/activities'
 import { copy, emptyDocument, validateDocument } from '../domain/document'
 import { equal, keyOf, mergeRecords, StorageError, validateRecords, type Document, type Receipt } from '../domain/model'
 import { type Conflict, type DriveAccessPort, type LocalState, type Mutation, type Operation, type RemoteSnapshot, type SyncRuntime, type TimeTrackerRemoteStore, type TimeTrackerRepository } from './ports'
 export interface TrackerState {
   local: 'uninitialized'|'ready'|'error'
   phase: 'idle'|'pending'|'syncing'|'synced'|'error'|'conflict'
+  errorCode?: string
   message: string
   connected: boolean
   pending: number
@@ -35,6 +37,7 @@ export function acknowledged(operation:Operation, document:Document): boolean {
 }
 export class TimeTrackerController {
   private state=initial()
+  getCatalog=()=>this.local?.document ? {revision:this.local.revision,records:copy(this.local.document.records)} : undefined
   private listeners=new Set<()=>void>()
   private owner?:string
   private generation=0
@@ -115,6 +118,8 @@ export class TimeTrackerController {
         if(m.key!==keyOf(m.after)||!equal(records[m.key]??null,m.before)) throw new StorageError('conflict','O registro mudou desde a leitura.')
         if(m.after.revision===m.before?.revision) throw new StorageError('invalid','Uma edição precisa de uma nova revisão.')
         if(m.before?.deleted&&!m.after.deleted) throw new StorageError('conflict','Um registro excluído não pode ser restaurado silenciosamente.')
+        if(!m.before&&!m.after.deleted&&['category','activity'].includes(m.after.kind)) nameInput(m.after.payload.name)
+        validateTransition(m.before??undefined,m.after)
         records[m.key]=copy(m.after)
       }
       validateRecords(records)
@@ -128,7 +133,7 @@ export class TimeTrackerController {
   }
   private failure(error:unknown) {
     const code=error instanceof StorageError?error.code:undefined
-    this.publish({phase:code==='conflict'?'conflict':'error',local:code==='local'?'error':this.state.local,message:error instanceof Error?error.message:'A sincronização não foi concluída. Os dados locais foram preservados.'})
+    this.publish({errorCode:code,phase:code==='conflict'?'conflict':'error',local:code==='local'?'error':this.state.local,message:error instanceof Error?error.message:'A sincronização não foi concluída. Os dados locais foram preservados.'})
   }
   private async preserveConflict(owner:string,generation:number,state:LocalState,remote:RemoteSnapshot,keys:string[],message:string) {
     if(!state.document) throw new StorageError('invalid',message)
@@ -146,6 +151,7 @@ export class TimeTrackerController {
         if(!equal(records[m.key]??null,m.before)&&!equal(records[m.key],m.after)) throw new StorageError('conflict','Uma edição posterior precisa ser conferida antes da confirmação.')
         records[m.key]=m.after
       }
+      for(const [key,row] of Object.entries(records)) validateTransition(s.base?.document.records[key],row)
       validateRecords(records)
       return {...s,document:{...copy(remote.document),records},base:copy(remote),outbox:remaining,attempt:undefined,conflict:undefined,retries:0,nextAttemptAt:undefined,lastRemoteReadAt:new Date(this.runtime.now()).toISOString(),lastConfirmedAt:confirmedIds.length?new Date(this.runtime.now()).toISOString():s.lastConfirmedAt}
     })
@@ -191,7 +197,7 @@ export class TimeTrackerController {
           else candidate.receipts[id]=receipt
         }
         if(!remote) {candidate=copy(current);conflictKeys=[]}
-        try {validateRecords(candidate.records)} catch(error) {conflictKeys=[...new Set([...Object.keys(current.records),...Object.keys(remote?.document.records??{})])];if(remote) {await this.preserveConflict(owner,generation,state,remote,conflictKeys,error instanceof Error?error.message:'Conflito de integridade.');return}throw error}
+        try {for(const [key,row] of Object.entries(candidate.records)) validateTransition(state.base?.document.records[key],row);validateRecords(candidate.records)} catch(error) {conflictKeys=[...new Set([...Object.keys(current.records),...Object.keys(remote?.document.records??{})])];if(remote) {await this.preserveConflict(owner,generation,state,remote,conflictKeys,error instanceof Error?error.message:'Conflito de integridade.');return}throw error}
         if(conflictKeys.length&&remote) {await this.preserveConflict(owner,generation,state,remote,conflictKeys,'Há versões incompatíveis. Nenhuma foi descartada.');return}
         const operations=copy(state.outbox), ids=operations.map(op=>op.id)
         let batchId=this.runtime.id()
@@ -251,6 +257,7 @@ export class TimeTrackerController {
         records[key]={...previous,deleted:true,previousRevision:previous.revision,revision:this.runtime.id()}
       } else records[key]={...chosen,revision:this.runtime.id()}
     }
+    for(const [key,row] of Object.entries(records)) validateTransition(conflict.base?.document.records[key],row)
     validateRecords(records)
     await this.change(owner,generation,s=>{
       if(!equal(s.conflict,conflict)) throw new StorageError('conflict','O conflito mudou. Revise novamente.')
@@ -259,5 +266,12 @@ export class TimeTrackerController {
     })
     this.publish({phase:'pending',message:'Decisão salva neste dispositivo. Aguardando nova conferência do Drive.'});this.resume()
   }
-  async readLocal() {if(!this.owner||this.identity()!==this.owner) throw new StorageError('expired','Entre para acessar seus dados.');return this.repository.read(this.owner)}
+  async readLocal() {
+    const owner=this.owner,generation=this.generation
+    if(!owner) throw new StorageError('expired','Entre para acessar seus dados.')
+    this.assert(owner,generation)
+    const state=await this.repository.read(owner)
+    this.assert(owner,generation)
+    return state
+  }
 }

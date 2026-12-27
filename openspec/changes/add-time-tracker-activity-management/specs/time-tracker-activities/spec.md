@@ -190,3 +190,16 @@ O sistema SHALL oferecer listagem de atividades por estado e categoria, gerencia
 - **WHEN** uma alteração cadastral foi confirmada localmente mas a sincronização falha
 - **THEN** o cadastro continua na listagem com indicação de pendência e recuperação aplicável
 - **AND** a interface não solicita cadastrar novamente nem afirma confirmação remota
+
+### Requirement: Paginar tabelas cadastrais em páginas próprias
+O sistema SHALL separar Atividades, Categorias e Sincronização em páginas privadas acessíveis por submenu. Categorias e Atividades SHALL oferecer tabela, busca por nome, ações e paginação de 20 registros após filtrar. SHALL exibir total e limites de página; filtros SHALL retornar à primeira página. A disposição mobile MUST manter rótulos e ações sem overflow da página.
+
+#### Scenario: Paginar e filtrar catálogo
+- **WHEN** existem 21 registros compatíveis com os filtros
+- **THEN** a primeira página mostra 20 e a segunda mostra um, com navegação limitada e total 21
+- **AND** aplicar busca retorna à primeira página com total filtrado
+
+#### Scenario: Acessar página específica
+- **WHEN** o usuário autenticado abre ou recarrega uma página cadastral ou Sincronização
+- **THEN** a página preserva sua função e submenu ativo sem exibir os painéis das outras páginas
+- **AND** acesso sem sessão válida segue a proteção das rotas privadas

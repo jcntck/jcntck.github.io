@@ -1,3 +1,4 @@
+import { ActivityService } from '../../modules/time-tracker/application/activities'
 import { TimeTrackerController } from '../../modules/time-tracker/application/controller'
 import { IndexedDbRepository } from '../../modules/time-tracker/adapters/indexeddb'
 import { TimeTrackerDriveStore, DriveRequestMetrics } from '../../modules/time-tracker/adapters/drive'
@@ -12,6 +13,7 @@ export class Hub {
   readonly auth: AuthSession
   get drive() { return this.cloud.authorization }
   readonly timeTrackerMetrics = new DriveRequestMetrics()
+  readonly activities: ActivityService
   readonly timeTracker: TimeTrackerController
   readonly cloud: CloudSession
   constructor(port: AuthPort, cloud?: CloudSession) {
@@ -19,6 +21,7 @@ export class Hub {
     this.auth = new AuthSession(port, () => { this.cloud.clearLocalSession(); this.timeTracker?.clear(); this.timeTrackerMetrics.clear() })
     const identity = () => this.auth.isValid() ? this.auth.getSnapshot().identity?.googleId : undefined
     this.timeTracker = new TimeTrackerController(new IndexedDbRepository(), this.cloud.authorization, owner => new TimeTrackerDriveStore(this.cloud.authorization.request(owner), undefined, this.timeTrackerMetrics.record), browserRuntime, identity)
+    this.activities = new ActivityService(this.timeTracker, browserRuntime.id, browserRuntime.now)
     this.auth.subscribe(() => { if (this.auth.isValid()) this.cloud.restoreCache() })
   }
 }

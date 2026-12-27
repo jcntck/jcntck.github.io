@@ -42,11 +42,19 @@ describe('fundação Time Tracker', () => {
     expect(screen.queryByRole('link', { name: /Time Tracker/ })).not.toBeInTheDocument()
     await login(f.hub)
     expect(await screen.findByRole('heading', { name: 'Time Tracker' })).toBeVisible()
-    expect(window.location.hash).toBe('#/time-tracker')
-    expect(screen.getByRole('main').querySelectorAll('button,input,form,table')).toHaveLength(0)
+    await waitFor(()=>expect(window.location.hash).toBe('#/time-tracker/activities'))
+    expect(screen.getByRole('region', {name:'Gerenciamento de atividades'})).toBeVisible()
     await act(() => f.hub.auth.logout())
     expect(heading()).not.toBeInTheDocument()
     expect(screen.queryByRole('link', { name: /Time Tracker/ })).not.toBeInTheDocument()
+  })
+
+  it.each(['categories','activities','sync'])('protege e restaura subrota %s', async section => {
+    const f=fixture(`/time-tracker/${section}`)
+    await waitFor(()=>expect(window.location.hash).toBe('#/'))
+    await login(f.hub)
+    await waitFor(()=>expect(window.location.hash).toBe(`#/time-tracker/${section}`))
+    expect(screen.getByRole('navigation',{name:'Seções do Time Tracker'})).toBeVisible()
   })
 
   it('mantém endereço direto durante restauração sem montar conteúdo privado', async () => {

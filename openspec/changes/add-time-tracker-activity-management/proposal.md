@@ -6,9 +6,9 @@ Fontes: [visão](../../../docs/product/time-tracker/README.md), [regras de negó
 
 ## Version
 
-`1.2.0`
+`1.2.1`
 
-Versão aprovada pelo titular na issue #13. Esta proposta não altera a versão 1.1.0 da aplicação. Pacote, lockfile e seleção da release serão alinhados a 1.2.0 durante a implementação.
+Versão inicial 1.2.0 aprovada pelo titular na issue #13, com patch 1.2.1 pelo ajuste visual solicitado após a abertura do PR #27. Esta proposta não altera a versão 1.1.0 da aplicação. Pacote, lockfile e seleção da release serão alinhados a 1.2.1 durante a implementação.
 
 ## What Changes
 
@@ -18,7 +18,7 @@ Versão aprovada pelo titular na issue #13. Esta proposta não altera a versão 
 - Editar nome, categoria e critério preservando identidade e apontamentos. O modelo existente compartilha os mesmos intervalos para Duration/Frequency, permitindo reinterpretação histórica sem conversão de fatos.
 - Tornar modalidade imutável; permitir alteração de flexibilidade somente sem planejamentos. Concluir, reativar e criar uma atividade independente a partir de concluída, com origem explícita e preservação dos períodos de conclusão.
 - Impedir conclusão com execução aberta ou compromisso individual futuro não resolvido. Impedir exclusão com apontamentos ou outros vínculos que seriam perdidos; não fazer cascata silenciosa.
-- Oferecer gerenciamento privado e responsivo em Time Tracker, com listagem de ativas/concluídas, filtro por categoria, formulários acessíveis e estado real da persistência existente.
+- Oferecer submenus e páginas privadas próprias de Atividades, Categorias e Sincronização. Cadastros usam tabelas responsivas com filtros, ações por registro e paginação fixa de 20 itens.
 - Reutilizar IndexedDB, outbox, documento próprio e sincronização automática da #15. Expor leitura consistente e comandos de aplicação sem acesso físico pela UI, com validação e revisão antes de persistir.
 - Preparar e testar contratos para as regras dependentes de planejamento/apontamentos; manter a implementação dessas jornadas nas issues próprias.
 
