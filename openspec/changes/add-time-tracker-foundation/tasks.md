@@ -24,7 +24,7 @@
 
 ## 5. Entrega e homologação
 
-- [ ] 5.1 Após implementação e checks locais, abrir imediatamente PR `dev` → `main` referenciando #14; fornecer instruções `npm ci` e `npm run dev -- --host 127.0.0.1` e roteiro AC-01 a AC-08 para revisão local.
+- [x] 5.1 Após implementação e checks locais, abrir imediatamente PR `dev` → `main` referenciando #14; fornecer instruções `npm ci` e `npm run dev -- --host 127.0.0.1` e roteiro AC-01 a AC-08 para revisão local.
 - [ ] 5.2 Acompanhar avaliação e corrigir problemas no mesmo PR; cada fix solicitado incrementa patch de pacote, lockfile e alvo da change, mantém evidências coerentes e repete verificações afetadas.
 - [ ] 5.3 Aguardar merge exclusivo do titular e acompanhar o workflow de produção: validação do commit final, tag `v<versão-final>` e publicação; não antecipar tag, mover tags ou realizar merge.
 - [ ] 5.4 Conferir versão alvo/pacote/lockfile, rodapé/version.json, SHA, tag, execução e URL publicada; registrar evidências em `docs/releases/` sem dados privados e obter homologação explícita, incluindo login real, acesso ao Time Tracker sem Drive e regressão em produção. Iniciar #15 somente após essa homologação.
