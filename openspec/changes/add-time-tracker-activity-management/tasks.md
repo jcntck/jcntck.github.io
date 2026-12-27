@@ -1,6 +1,6 @@
 ## 1. Preparar a implementação autorizada
 
-- [x] 1.1 Conferir branch `dev`, alvo aprovado 1.2.1 e novo pedido para aplicar esta change; verificar `git status`, `proposal.md` e registro de publicação/aceite da 1.1.0, preservando suas pendências reais e arquivos alheios à entrega.
+- [x] 1.1 Conferir branch `dev`, alvo aprovado 1.2.2 e novo pedido para aplicar esta change; verificar `git status`, `proposal.md` e registro de publicação/aceite da 1.1.0, preservando suas pendências reais e arquivos alheios à entrega.
 - [x] 1.2 Alinhar `package.json`, campos correspondentes do lockfile e `.release.json` exclusivamente à change atual em `dev`; verificar `npm run check:release` sem criar tag ou alterar a change arquivada da 1.1.0.
 
 ## 2. Modelar categorias, atividades e ciclo de vida
@@ -28,7 +28,7 @@
 - [x] 4.4 Implementar confirmação de conclusão/exclusão, reativação e formulário derivado de concluída; testar impedimentos, estado/origem resultantes, nenhum histórico copiado e cancelamentos sem efeito.
 - [x] 4.5 Manter armazenamento/conflitos visíveis e distinguir confirmação local de remota; testar Drive desconectado após inicialização, falha local com rascunho preservado, obsolescência, submissão repetida, bloqueio em conflito e recuperação sem cadastro duplicado.
 - [x] 4.6 Atualizar expectativas de fundação em `src/app/time-tracker.test.tsx` e componentes afetados; verificar proteção de rota, restauração, logout, Mangás/Conexão e ausência de consentimento automático sem remover garantias ainda vigentes.
-- [x] 4.7 Acrescentar roteiro e estados da interface em `docs/releases/1.2.1.md`, com links no índice; conferir que o roteiro usa apenas ações disponíveis e separa testes de contrato de planejamento/apontamento da homologação real.
+- [x] 4.7 Acrescentar roteiro e estados da interface em `docs/releases/1.2.2.md`, com links no índice; conferir que o roteiro usa apenas ações disponíveis e separa testes de contrato de planejamento/apontamento da homologação real.
 
 ## 5. Verificar fluxos integrados
 
@@ -48,4 +48,4 @@
 ## Workflow follow-up
 
 - Sincronizar deltas e arquivar esta change somente quando solicitado, após os requisitos de revisão/homologação do projeto; conferir que as specs principais preservam os requisitos privados e de armazenamento.
-- Retomar em #16/#18 os contratos de planejamento e execução, incluindo projeção nos períodos de conclusão, impedimentos reais e correções históricas, sem atribuir sua homologação à versão 1.2.1.
+- Retomar em #16/#18 os contratos de planejamento e execução, incluindo projeção nos períodos de conclusão, impedimentos reais e correções históricas, sem atribuir sua homologação à versão 1.2.2.

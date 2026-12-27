@@ -39,7 +39,9 @@ ADRs descrevem decisões; mudanças futuras devem registrar a substituição da 
 
 ## Contratos das novas entregas
 
-- [Armazenamento Time Tracker — 1.2.1](time-tracker-storage-contract.md): contrato cadastral em revisão, separado da referência histórica 0.6.2.
+- [Armazenamento Time Tracker — 1.2.2](time-tracker-storage-contract.md): contrato cadastral em revisão, separado da referência histórica 0.6.2.
 - [Entrega Time Tracker 1.1.0](releases/1.1.0.md): publicação, arquivamento e verificações reais pendentes.
 
 - [Entrega Time Tracker 1.2.1](releases/1.2.1.md): roteiro de teste de categorias e atividades.
+
+- [Correção Time Tracker 1.2.2](releases/1.2.2.md): concorrência entre confirmação remota e formulário cadastral.

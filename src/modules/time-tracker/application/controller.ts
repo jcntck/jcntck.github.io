@@ -37,7 +37,7 @@ export function acknowledged(operation:Operation, document:Document): boolean {
 }
 export class TimeTrackerController {
   private state=initial()
-  getCatalog=()=>this.local?.document ? {revision:this.local.revision,records:copy(this.local.document.records)} : undefined
+  getCatalog=()=>this.local?.document ? {revision:this.local.revision,records:copy(this.local.document.records),documentId:this.local.document.documentId} : undefined
   private listeners=new Set<()=>void>()
   private owner?:string
   private generation=0
@@ -106,12 +106,13 @@ export class TimeTrackerController {
     } catch(error) {if(this.valid(owner,generation)) this.failure(error)}
   }
   /** Infrastructure entry for future use cases; no production UI creates business data in 1.1.0. */
-  async commit(expectedRevision:number, mutations:Mutation[]) {
+  async commit(expectedRevision:number, mutations:Mutation[], expectedCatalog?:Pick<Document,'documentId'|'records'>) {
+    const baseline=expectedCatalog?copy(expectedCatalog):undefined
     const owner=this.owner,generation=this.generation
     if(!owner||!this.local?.document) throw new StorageError('local','Ative o armazenamento antes de salvar.')
     const operation:Operation={id:this.runtime.id(),mutations:copy(mutations)}
     const saved=await this.change(owner,generation,s=>{
-      if(s.revision!==expectedRevision||!s.document) throw new StorageError('conflict','Os dados locais mudaram. Releia antes de salvar.')
+      if(!s.document||(baseline ? s.document.documentId!==baseline.documentId||!equal(s.document.records,baseline.records) : s.revision!==expectedRevision)) throw new StorageError('conflict','Os dados locais mudaram. Releia antes de salvar.')
       if(s.conflict) throw new StorageError('conflict','Resolva o conflito antes de editar.')
       const records={...s.document.records}
       for(const m of mutations) {

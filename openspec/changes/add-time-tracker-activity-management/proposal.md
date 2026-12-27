@@ -6,9 +6,9 @@ Fontes: [visão](../../../docs/product/time-tracker/README.md), [regras de negó
 
 ## Version
 
-`1.2.1`
+`1.2.2`
 
-Versão inicial 1.2.0 aprovada pelo titular na issue #13, com patch 1.2.1 pelo ajuste visual solicitado após a abertura do PR #27. Esta proposta não altera a versão 1.1.0 da aplicação. Pacote, lockfile e seleção da release serão alinhados a 1.2.1 durante a implementação.
+Versão inicial 1.2.0 aprovada pelo titular na issue #13, com patch 1.2.1 pelo ajuste visual e patch 1.2.2 pela corrida entre sincronização e cadastro relatada no CI do PR #27. Pacote, lockfile e seleção da release desta entrega estão alinhados ao alvo 1.2.2.
 
 ## What Changes
 

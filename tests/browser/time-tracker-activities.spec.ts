@@ -4,10 +4,15 @@ test('gerencia catálogo, histórico e pendências locais pelo formulário',asyn
  await page.route('https://accounts.google.com/gsi/client',route=>route.fulfill({contentType:'application/javascript',body:`window.google={accounts:{oauth2:{initTokenClient:c=>({requestAccessToken:()=>c.callback({access_token:'synthetic',expires_in:3600,scope:'https://www.googleapis.com/auth/drive.file openid'})}),hasGrantedAllScopes:()=>true}}}`}))
  await page.route('https://openidconnect.googleapis.com/v1/userinfo',route=>route.fulfill({json:{sub:'test-google-A'}}))
  let remoteDocument:unknown=null
- await page.route('https://www.googleapis.com/**',route=>{
+ let releaseUpdate:()=>void=()=>{}
+ let updateStarted:()=>void=()=>{}
+ const firstUpdate=new Promise<void>(resolve=>{updateStarted=resolve})
+ let holdFirstUpdate=true
+ await page.route('https://www.googleapis.com/**',async route=>{
   const request=route.request(),url=new URL(request.url())
   if(url.pathname.endsWith('/about')) return route.fulfill({json:{user:{permissionId:'test-google-A',displayName:'Teste'}}})
   if(url.pathname.endsWith('/generateIds')) return route.fulfill({json:{ids:['tracker-file']}})
+  if(request.method()==='PATCH'&&holdFirstUpdate) {holdFirstUpdate=false;updateStarted();await new Promise<void>(resolve=>{releaseUpdate=resolve})}
   if(request.method()==='POST'||request.method()==='PATCH') {const body=request.postData()!;remoteDocument=JSON.parse(request.method()==='POST'?body.split('\r\n\r\n').at(-1)!.split('\r\n--')[0]:body);return route.fulfill({json:{id:'tracker-file'}})}
   if(url.searchParams.get('alt')==='media') return route.fulfill({json:remoteDocument})
   return route.fulfill({json:{files:remoteDocument&&(url.searchParams.get('q')?.includes('time-tracker-v1'))?[{id:'tracker-file'}]:[]}})
@@ -22,7 +27,11 @@ test('gerencia catálogo, histórico e pendências locais pelo formulário',asyn
  await page.getByRole('link',{name:'Categorias',exact:true}).click();await page.getByRole('button',{name:'Nova categoria',exact:true}).click()
  await page.getByLabel('Nome',{exact:true}).fill('Pessoal');await page.getByRole('button',{name:'Salvar',exact:true}).click()
  await page.getByRole('link',{name:'Atividades',exact:true}).click();await page.getByRole('button',{name:'Nova atividade',exact:true}).click()
- await page.getByLabel('Nome',{exact:true}).fill('Estudar');await page.getByRole('button',{name:'Salvar',exact:true}).click()
+ await page.getByLabel('Nome',{exact:true}).fill('Estudar')
+ // Complete the category upload after opening the activity form: only sync metadata changes.
+ await firstUpdate;releaseUpdate()
+ await expect.poll(()=>page.evaluate(async()=>((await (window as unknown as {trackerTest:{local():Promise<{outbox:unknown[]}>}}).trackerTest.local()).outbox.length))).toBe(0)
+ await page.getByRole('button',{name:'Salvar',exact:true}).click()
  await expect(page.locator('tbody strong').filter({hasText:/^Estudar$/})).toBeVisible()
  await page.getByRole('button',{name:'Concluir Estudar',exact:true}).click();await page.getByRole('button',{name:'Confirmar',exact:true}).click()
  await page.getByRole('combobox',{name:'Estado',exact:true}).selectOption('Completed')

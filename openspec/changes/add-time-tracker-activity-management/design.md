@@ -80,7 +80,7 @@ Calcular os impedimentos sobre o **mesmo snapshot/revisão** usado no comando; n
 
 Para vínculos sem apontamento, a decisão desta proposta é bloquear exclusão e informar dependências; não remover configurações, exceções ou origem em cascata. Sem vínculos protegidos, excluir Active ou Completed mediante confirmação e criar tombstone com revisão anterior. A UI pode orientar concluir em vez de excluir quando existe histórico.
 
-O módulo atual calcula referências de categoria, origem e `time-entry`. A política pura de elegibilidade recebe também um resumo tipado de dependências de planejamento (`hasSchedules`, `hasUnresolvedFutureCommitments`, `hasOtherProtectedLinks`), validado por fixtures de contrato. A implementação de produção 1.2.1 fornece ausência dessas dependências somente porque o codec atual rejeita seus tipos; não deve tratar tipos desconhecidos como ausência. Em #16, o resumo será calculado das entidades daquela entrega no mesmo snapshot, incluindo regras temporais civis próprias. Não criar adapter, schema de Schedule ou dados falsos agora.
+O módulo atual calcula referências de categoria, origem e `time-entry`. A política pura de elegibilidade recebe também um resumo tipado de dependências de planejamento (`hasSchedules`, `hasUnresolvedFutureCommitments`, `hasOtherProtectedLinks`), validado por fixtures de contrato. A implementação de produção 1.2.2 fornece ausência dessas dependências somente porque o codec atual rejeita seus tipos; não deve tratar tipos desconhecidos como ausência. Em #16, o resumo será calculado das entidades daquela entrega no mesmo snapshot, incluindo regras temporais civis próprias. Não criar adapter, schema de Schedule ou dados falsos agora.
 
 Uma mescla que une criações equivalentes, categoria excluída com atividade nova, origem excluída com derivação ou Completed com execução aberta deve preservar versões e bloquear publicação inválida. Verificações de integridade alcançam commit, recepção, reconciliação e resolução; a UI não oferece bypass de validação. Testar essas combinações complementa a política existente da #15.
 
@@ -127,11 +127,17 @@ A homologação real poderá usar categorias/atividades escolhidas pelo titular 
 
 ## Migration Plan
 
-1. Em novo pedido de implementação, conferir `dev`, alvo 1.2.1 e entrega/aceite anterior registrado. Preservar as pendências reais em vez de marcá-las como executadas.
+1. Em novo pedido de implementação, conferir `dev`, alvo 1.2.2 e entrega/aceite anterior registrado. Preservar as pendências reais em vez de marcá-las como executadas.
 2. Implementar tipos, políticas, casos de uso e projeções; manter documento/banco existentes e campos opcionais sem regravação apenas por leitura. Testar dados vazios e payloads de 1.1.0 antes da UI.
-3. Integrar a interface, atualizar documentação do contrato/índice e registrar roteiro/evidências da 1.2.1. Não alterar retrospectivamente relatórios da 1.1.0 nem iniciar outra feature.
+3. Integrar a interface, atualizar documentação do contrato/índice e registrar roteiro/evidências da 1.2.2. Não alterar retrospectivamente relatórios da 1.1.0 nem iniciar outra feature.
 4. Alinhar `package.json`, versões do lockfile e `.release.json` exclusivamente à change desta entrega; remover seleção da change 1.1.0 da entrega atual sem alterar seu arquivo histórico. Executar lint, tipos, testes, build, Playwright, release e OpenSpec estrito em Node 22.
 5. Abrir imediatamente o PR `dev` → `main` com resultado e instruções `npm ci` e `npm run dev -- --host 127.0.0.1`, versão esperada e roteiro de categorias/atividades, inclusive refresh e Drive desconectado após inicialização. Fixes relatados da aplicação incrementam patch em pacote/lockfile/alvo no mesmo PR.
 6. Aguardar merge exclusivo do titular. CI roda no PR; produção valida commit final, cria tag `v<versão-final>` e publica no mesmo workflow, sem incrementar versão ou criar commits em `main`. Conferir versão publicada, tag/SHA, execução e URL, e registrar homologação antes da próxima implementação.
 
-A proposta em si altera somente OpenSpec, mantendo pacote/lockfile, `.release.json` e `docs/release.json` intactos. Seu PR de planejamento não entrega aplicação 1.2.1 nem solicita tag documental. Rollback da implementação preserva banco/documento e campos desconhecidos; não mover tag nem fazer downgrade destrutivo de schema.
+A proposta em si altera somente OpenSpec, mantendo pacote/lockfile, `.release.json` e `docs/release.json` intactos. Seu PR de planejamento não entrega aplicação 1.2.2 nem solicita tag documental. Rollback da implementação preserva banco/documento e campos desconhecidos; não mover tag nem fazer downgrade destrutivo de schema.
+
+## Correção de revisão — 1.2.2
+
+A execução Dev 52174045745 reproduziu falha no cadastro: a sincronização de categoria avançou a revisão local entre leitura e commit da nova atividade, apesar de não modificar os registros. O formulário agora captura identidade do documento e cópia completa dos registros. Uma revisão diferente só é tolerada quando ambos permanecem iguais, em duas conferências: caso de uso e commit transacional. Alteração real de qualquer registro ou de documento continua exigindo revisão manual. A transação ainda compara a revisão física mais recente e reavalia a base em cada tentativa; não ignora conflitos nem descarta metadados/outbox.
+
+Regressões determinísticas cobrem metadados antes da leitura e antes do commit, alterações reais e identidade de documento diferente. O Playwright segura a resposta da primeira atualização remota, abre o formulário e libera a confirmação antes de salvar, sem sleeps ou retries para mascarar a falha.

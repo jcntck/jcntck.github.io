@@ -89,3 +89,28 @@ it('preserva leitura de nomes legados extensos sem permitir novos nomes extensos
  expect(()=>validateTransition(row,{...row,revision:id(3)})).not.toThrow()
  expect(()=>nameInput(row.payload.name)).toThrow()
 })
+it('aceita metadados de sincronização entre abrir formulário, ler e confirmar',async()=>{
+ const f=await fixture(),catalog=f.controller.getCatalog()!
+ f.state().revision++
+ const original=f.controller.commit.bind(f.controller)
+ f.controller.commit=async(...args)=>{f.state().revision++;return original(...args)}
+ await f.service.execute({action:'save',kind:'activity',fields:{name:'Estudar',categoryId:f.category.id,criterion:'Duration',modality:'Daily Task'}},catalog.revision,catalog)
+ expect(Object.values(f.state().document!.records).some(r=>r.payload.name==='Estudar')).toBe(true)
+})
+it('rejeita mudança cadastral ou documento diferente apesar de aceitar somente metadados',async()=>{
+ const f=await fixture(),catalog=f.controller.getCatalog()!
+ await f.execute({action:'save',kind:'category',fields:{name:'Nova categoria'}})
+ const command={action:'save' as const,kind:'category' as const,fields:{name:'Outra'}}
+ await expect(f.service.execute(command,catalog.revision,catalog)).rejects.toThrow(/mudaram/)
+ const current=f.controller.getCatalog()!
+ f.state().revision++
+ await expect(f.service.execute(command,current.revision,{...current,documentId:id(999)})).rejects.toThrow(/mudaram/)
+ const original=f.controller.commit.bind(f.controller)
+ f.controller.commit=async(...args)=>{
+   f.state().document!.records[`category:${f.category.id}`].payload.name='Alterada durante commit'
+   f.state().revision++
+   return original(...args)
+ }
+ await expect(f.service.execute(command,f.state().revision)).rejects.toThrow(/mudaram/)
+ expect(Object.values(f.state().document!.records).some(r=>r.payload.name==='Outra')).toBe(false)
+})

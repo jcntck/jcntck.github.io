@@ -19,7 +19,7 @@ O sistema SHALL apresentar título Time Tracker, gerenciamento de categorias/ati
 - **AND** dispõe das ações aplicáveis para ativar armazenamento após ausência remota confirmada, conferir ou repetir sincronização, reconectar e tratar conflitos
 - **AND** nenhuma categoria, atividade ou execução fictícia é inserida na aplicação para demonstrar a entrega
 
-#### Scenario: Gerenciar categorias e atividades na entrega 1.2.1
+#### Scenario: Gerenciar categorias e atividades na entrega 1.2.2
 - **WHEN** o usuário autorizado abre o módulo na entrega de Activity Management
 - **THEN** encontra submenus com páginas próprias para Atividades, Categorias e Sincronização; os cadastros usam tabelas, filtros, ações e paginação de 20 itens
 - **AND** pode usar o catálogo local inicializado mesmo sem Drive, mantendo pendências e recuperação existentes

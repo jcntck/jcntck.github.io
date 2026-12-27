@@ -3,14 +3,14 @@ import { useRef, useState, useSyncExternalStore } from 'react'
 import { useHub } from '../../shared/session/hooks'
 import type { CatalogCommand } from './application/activities'
 import type { ActivityFields } from './domain/activities'
-import type { RecordVersion } from './domain/model'
+import type { RecordVersion, Document } from './domain/model'
 export function ActivityCatalog({mode}:{mode:'activity'|'category'}) {
   const hub=useHub(), controller=hub.timeTracker
   const status=useSyncExternalStore(controller.subscribe,controller.getSnapshot)
   const catalog=controller.getCatalog()
   const [search,setSearch]=useState(''),[page,setPage]=useState(1)
   const [filter,setFilter]=useState('Active'),[category,setCategory]=useState('')
-  const [form,setForm]=useState<{kind:'activity'|'category';row?:RecordVersion;originId?:string;revision:number;action:'save'|'delete'|'complete'|'reactivate'}>()
+  const [form,setForm]=useState<{kind:'activity'|'category';row?:RecordVersion;originId?:string;revision:number;baseline:Pick<Document,'documentId'|'records'>;action:'save'|'delete'|'complete'|'reactivate'}>()
   const [name,setName]=useState(''),[categoryId,setCategoryId]=useState(''),[criterion,setCriterion]=useState<'Duration'|'Frequency'>('Duration')
   const [modality,setModality]=useState<'Daily Task'|'Time Block'>('Daily Task'),[flexibility,setFlexibility]=useState<'Fixed'|'Flexible'>('Flexible')
   const [error,setError]=useState(''),[busy,setBusy]=useState(false)
@@ -25,7 +25,7 @@ export function ActivityCatalog({mode}:{mode:'activity'|'category'}) {
   function open(kind:'activity'|'category',action:'save'|'delete'|'complete'|'reactivate',row?:RecordVersion,derived=false) {
     if(!catalog) return
     opener.current=document.activeElement as HTMLElement
-    setForm({kind,action,row:derived?undefined:row,originId:derived?row?.id:undefined,revision:catalog.revision})
+    setForm({kind,action,row:derived?undefined:row,originId:derived?row?.id:undefined,revision:catalog.revision,baseline:{documentId:catalog.documentId,records:catalog.records}})
     setName(String(row?.payload.name??''));setCategoryId(String(row?.payload.categoryId??categories[0]?.id??''));setCriterion(row?.payload.criterion==='Frequency'?'Frequency':'Duration');setModality(row?.payload.modality==='Time Block'?'Time Block':'Daily Task');setFlexibility(row?.payload.flexibility==='Fixed'?'Fixed':'Flexible');setError('')
   }
   function close(){setForm(undefined);setError('');opener.current?.focus()}
@@ -35,7 +35,7 @@ export function ActivityCatalog({mode}:{mode:'activity'|'category'}) {
     try {
       const fields:ActivityFields={name,categoryId,criterion,...(modality==='Time Block'?{modality,flexibility}:{modality})}
       const command:CatalogCommand=form.action==='save'?{action:'save',kind:form.kind,id:form.row?.id,originId:form.originId,fields:form.kind==='category'?{name}:fields}:{action:form.action,kind:form.kind,id:form.row!.id}
-      await hub.activities.execute(command,form.revision);close()
+      await hub.activities.execute(command,form.revision,form.baseline);close()
     }catch(cause){setError(cause instanceof Error?cause.message:'Não foi possível salvar.');nameRef.current?.focus()}finally{setBusy(false)}
   }
   return <section className="connection-card" aria-label="Gerenciamento de atividades">
@@ -53,7 +53,7 @@ export function ActivityCatalog({mode}:{mode:'activity'|'category'}) {
     <nav className="catalog-pagination" aria-label="Paginação"><span>{filtered.length?`${(currentPage-1)*20+1}–${Math.min(currentPage*20,filtered.length)} de ${filtered.length}`:'0 registros'} · 20 por página</span><div><button disabled={currentPage===1} onClick={()=>setPage(currentPage-1)}>Anterior</button><span aria-live="polite"> Página {currentPage} de {pages} </span><button disabled={currentPage===pages} onClick={()=>setPage(currentPage+1)}>Próxima</button></div></nav>
     {form&&<form className="catalog-form" aria-label="Formulário de cadastro" onSubmit={e=>{e.preventDefault();void submit()}}><h3>{form.action==='save'?(form.originId?'Criar atividade relacionada':form.row?'Editar cadastro':'Novo cadastro'):'Confirmar ação'}</h3>
       {form.action==='save'?<><label>Nome <input ref={node=>{nameRef.current=node; if(node&&document.activeElement===opener.current) node.focus()}} value={name} onChange={e=>setName(e.target.value)} aria-describedby="catalog-help catalog-error"/></label><p id="catalog-help">Nome obrigatório, até 120 caracteres. Espaços extras serão removidos.</p>{form.kind==='activity'&&<><label>Categoria da atividade <select value={categoryId} onChange={e=>setCategoryId(e.target.value)}>{categories.map(c=><option key={c.id} value={c.id}>{String(c.payload.name)}</option>)}</select></label><label>Critério principal <select value={criterion} onChange={e=>setCriterion(e.target.value as 'Duration'|'Frequency')}><option value="Duration">Duração</option><option value="Frequency">Frequência</option></select></label><p>Duração destaca o tempo dedicado; frequência destaca apontamentos e dias de execução.</p><label>Modalidade <select disabled={!!form.row} value={modality} onChange={e=>setModality(e.target.value as 'Daily Task'|'Time Block')}><option value="Daily Task">Tarefa diária</option><option value="Time Block">Bloco de horário</option></select></label><p>A modalidade não pode mudar após o cadastro. Para corrigir, recrie quando permitido ou conclua e crie uma atividade relacionada.</p>{modality==='Time Block'&&<label>Flexibilidade <select value={flexibility} onChange={e=>setFlexibility(e.target.value as 'Fixed'|'Flexible')}><option value="Fixed">Fixo</option><option value="Flexible">Flexível</option></select></label>}</>}</>:<p>{form.action==='delete'?`Excluir ${form.row?.payload.name}? A exclusão só é permitida sem vínculos e será sincronizada.`:form.action==='complete'?`Concluir ${form.row?.payload.name}? O histórico será preservado e novos planejamentos e apontamentos exigirão reativação.`:`Reativar ${form.row?.payload.name}? A identidade e o histórico serão preservados.`}</p>}
-      <p id="catalog-error" role={error?'alert':undefined}>{error}</p><div className="connection-actions"><button disabled={busy||disabled} type="submit">{busy?'Salvando…':form.action==='save'?'Salvar':'Confirmar'}</button><button disabled={busy} type="button" onClick={close}>Cancelar</button>{error&&catalog?.revision!==form.revision&&<button type="button" onClick={()=>setForm({...form,revision:catalog!.revision})}>Revisar com os dados atuais</button>}</div>
+      <p id="catalog-error" role={error?'alert':undefined}>{error}</p><div className="connection-actions"><button disabled={busy||disabled} type="submit">{busy?'Salvando…':form.action==='save'?'Salvar':'Confirmar'}</button><button disabled={busy} type="button" onClick={close}>Cancelar</button>{error&&catalog?.revision!==form.revision&&<button type="button" onClick={()=>setForm({...form,revision:catalog!.revision,baseline:{documentId:catalog!.documentId,records:catalog!.records}})}>Revisar com os dados atuais</button>}</div>
     </form>}
   </section>
 }

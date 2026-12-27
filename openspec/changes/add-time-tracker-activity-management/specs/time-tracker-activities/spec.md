@@ -143,7 +143,7 @@ O sistema SHALL impedir exclusão de atividade com apontamentos ou outros víncu
 - **AND** não remove os registros vinculados
 
 ### Requirement: Persistir comandos válidos com revisão e isolamento
-O sistema SHALL executar cada comando cadastral sobre leitura consistente da conta validada, preservando campos não alterados e dados/fila na mesma transação. Revisão obsoleta, falha local, incompatibilidade ou conflito MUST NOT confirmar a edição. Sem Drive, dados locais inicializados SHALL continuar utilizáveis; pendências SHALL sobreviver ao refresh.
+O sistema SHALL executar cada comando cadastral sobre leitura consistente da conta validada, preservando campos não alterados e dados/fila na mesma transação. Revisão obsoleta dos dados, falha local, incompatibilidade ou conflito MUST NOT confirmar a edição. Sem Drive, dados locais inicializados SHALL continuar utilizáveis; pendências SHALL sobreviver ao refresh.
 
 #### Scenario: Salvar sem autorização Drive
 - **WHEN** a conta válida possui armazenamento local inicializado e salva categoria ou atividade sem Drive disponível
@@ -172,6 +172,11 @@ O sistema SHALL executar cada comando cadastral sobre leitura consistente da con
 - **WHEN** não existe documento local inicializado ou sua compatibilidade não pode ser verificada
 - **THEN** a interface informa como ativar ou recuperar o armazenamento e impede comandos sem base utilizável
 - **AND** não cria documento ou autorização silenciosamente
+
+#### Scenario: Confirmar envio anterior com formulário aberto
+- **WHEN** a revisão local avança somente para confirmar sincronização, sem mudar documento ou registros da base do formulário
+- **THEN** o cadastro pode ser salvo sem falsa rejeição por obsolescência
+- **AND** a comparação transacional continua rejeitando mudanças reais nos registros ou no documento
 
 ### Requirement: Oferecer gerenciamento acessível no módulo privado
 O sistema SHALL oferecer listagem de atividades por estado e categoria, gerenciamento de categorias e formulários com erros e confirmações acessíveis em computador e celular. SHALL mostrar categorias pelos nomes, critérios e modalidade em linguagem compreensível. Cancelar um formulário MUST NOT persistir. A UI MUST distinguir falha local de espera ou falha remota.
