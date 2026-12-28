@@ -47,7 +47,7 @@ O sistema SHALL permitir abrir Time Tracker com identidade válida sem exigir au
 - **AND** o módulo informa que sincronizar exige reconexão por ação explícita, sem restaurar token Drive persistido
 
 ### Requirement: Apresentar capacidades disponíveis do Time Tracker
-O sistema SHALL apresentar título Time Tracker, gerenciamento de categorias/atividades conforme `time-tracker-activities` e estado real de armazenamento. SHALL preservar inicialização vazia explícita, acompanhamento e recuperação da sincronização. MUST NOT apresentar registros fictícios nem controles de calendário, planejamento, execução, ações rápidas ou relatórios ainda indisponíveis.
+O sistema SHALL apresentar título Time Tracker, gerenciamento de categorias/atividades conforme `time-tracker-activities`, planejamentos conforme `time-tracker-scheduling` e estado real de armazenamento. SHALL preservar inicialização vazia explícita, acompanhamento e recuperação da sincronização. MUST NOT apresentar registros fictícios nem controles de calendário, execução, ações rápidas ou relatórios ainda indisponíveis.
 
 #### Scenario: Consultar a primeira entrega
 - **WHEN** o usuário autorizado abre o módulo na entrega 1.0.0
@@ -65,6 +65,16 @@ O sistema SHALL apresentar título Time Tracker, gerenciamento de categorias/ati
 - **THEN** encontra submenus com páginas próprias para Atividades, Categorias e Sincronização; os cadastros usam tabelas, filtros, ações e paginação de 20 itens
 - **AND** pode usar o catálogo local inicializado mesmo sem Drive, mantendo pendências e recuperação existentes
 - **AND** não encontra controles de features futuras nem cadastros demonstrativos
+
+#### Scenario: Gerenciar planejamentos na entrega 1.3.0
+- **WHEN** o usuário autorizado abre Time Tracker com Activity Scheduling disponível
+- **THEN** encontra Planejamentos em `/#/time-tracker/schedules`, ao lado de Atividades, Categorias e Sincronização, com gerenciamento independente do calendário
+- **AND** pode consultar configurações, séries, ocorrências e cancelamentos e gravar operações válidas na base local inicializada, inclusive sem Drive
+- **AND** não encontra controles de calendário interativo, apontamentos, ações rápidas ou relatórios ainda não entregues
+
+#### Scenario: Proteger o acesso direto ao planejamento
+- **WHEN** o usuário abre ou recarrega `/#/time-tracker/schedules` durante restauração de sessão, sem sessão válida ou após logout
+- **THEN** a rota segue a proteção privada existente, sem exibir dados antecipadamente, e remove dados e formulários da identidade anterior
 
 ### Requirement: Integrar a apresentação ao shell existente
 O sistema SHALL apresentar Time Tracker com os temas, hierarquia visual e comportamento responsivo do hub, mantendo navegação por teclado, foco visível e controles utilizáveis em computador e celular.

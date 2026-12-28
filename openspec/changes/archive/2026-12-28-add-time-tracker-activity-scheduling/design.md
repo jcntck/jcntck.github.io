@@ -2,7 +2,7 @@
 
 ## Context
 
-Motivação e versão: [proposal.md](proposal.md), issue [#16](https://github.com/jcntck/jcntck.github.io/issues/16), alvo `1.3.0`. Fontes funcionais: [visão](../../../docs/product/time-tracker/README.md), [regras](../../../docs/product/time-tracker/business-rules.md), [modelo](../../../docs/product/time-tracker/domain-model.md) e [fluxos](../../../docs/product/time-tracker/user-flows.md).
+Motivação e versão: [proposal.md](proposal.md), issue [#16](https://github.com/jcntck/jcntck.github.io/issues/16), alvo `1.3.0`. Fontes funcionais: [visão](../../../../docs/product/time-tracker/README.md), [regras](../../../../docs/product/time-tracker/business-rules.md), [modelo](../../../../docs/product/time-tracker/domain-model.md) e [fluxos](../../../../docs/product/time-tracker/user-flows.md).
 
 Estado observado em dev, commit `fe0140a`: aplicação 1.2.2, nenhuma change ativa antes deste planejamento. `docs/releases/1.2.2.md` registra publicação, SHA/tag e aceite geral de fechamento da #13, distinguindo-o de testes manuais detalhados de Drive/login. Não declarar testes reais adicionais como executados.
 

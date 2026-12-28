@@ -33,16 +33,18 @@ O titular confirmou nesta revisão que a escolha do Drive decorre de custo, reap
 
 ## Manutenção
 
+Para preparar uma nova issue ou orientar o trabalho do agente, usar o [template de issue e prompts por etapa](templates/issue-workflow.md). Ele separa planejamento, implementação e arquivamento e explicita status, vínculo com PR e critérios de encerramento.
+
 Ao alterar autenticação, armazenamento, sincronização, implantação ou fronteiras de confiança, revisar os documentos correspondentes e os ADRs afetados. Atualizar a versão da aplicação descrita e a referência do código; comparar a tag `docs-v<versão>` com a versão da aplicação para identificar uma documentação potencialmente defasada. A correspondência de versão é um indicador; não substitui revisar o conteúdo.
 
 ADRs descrevem decisões; mudanças futuras devem registrar a substituição da decisão anterior, preservando o histórico. Uma entrega exclusivamente documental não incrementa a versão da aplicação nem publica o site. Veja o [fluxo documental](documentation-releases.md). As regras operacionais do repositório continuam em [AGENTS.md](../AGENTS.md).
 
 ## Contratos das novas entregas
 
-- [Planejamentos Time Tracker — 1.3.0](time-tracker-scheduling-contract.md): regras temporais, identidade, histórico e gerenciamento em revisão.
-- [Entrega Time Tracker 1.3.0](releases/1.3.0.md): evidências e roteiro de teste de planejamentos.
+- [Planejamentos Time Tracker — 1.3.0](time-tracker-scheduling-contract.md): regras temporais, identidade, histórico e gerenciamento publicados.
+- [Entrega Time Tracker 1.3.0](releases/1.3.0.md): publicação, evidências e arquivamento de planejamentos.
 
-- [Armazenamento Time Tracker — 1.2.2](time-tracker-storage-contract.md): contrato cadastral em revisão, separado da referência histórica 0.6.2.
+- [Armazenamento Time Tracker — 1.3.0](time-tracker-storage-contract.md): contratos publicados de persistência, cadastros e planejamentos, separados da referência histórica 0.6.2.
 - [Entrega Time Tracker 1.1.0](releases/1.1.0.md): publicação, arquivamento e verificações reais pendentes.
 
 - [Entrega Time Tracker 1.2.1](releases/1.2.1.md): roteiro de teste de categorias e atividades.

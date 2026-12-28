@@ -1,4 +1,4 @@
-# Contrato de armazenamento do Time Tracker — 1.2.2
+# Contrato de armazenamento do Time Tracker — 1.3.0
 
 Estado: implementação publicada em 1.1.0; change arquivada com pendências documentadas em [add-time-tracker-persistence-sync](../openspec/changes/archive/2026-12-27-add-time-tracker-persistence-sync/proposal.md), issue [#15](https://github.com/jcntck/jcntck.github.io/issues/15). Publicação e homologação são registradas no [relatório da entrega](releases/1.1.0.md). Este contrato não descreve a biblioteca de Mangás nem substitui sua política manual.
 
@@ -78,7 +78,7 @@ Nenhuma mudança de versão física, novo documento ou migração destrutiva é 
 
 Na 1.2.2, metadados de envio podem avançar a revisão sem invalidar o formulário. O caso de uso e o commit comparam documento e mapa integral de registros com a base capturada. Somente igualdade completa permite usar a revisão física atual; registros/documento alterados, conflitos e mudança de identidade continuam bloqueando. A gravação mantém pré-condições e atomicidade de dados/outbox.
 
-## Planejamentos — 1.3.0 em revisão
+## Planejamentos — 1.3.0 publicada
 
 A nova espécie `schedule` usa o envelope v1 existente e contém snapshots de configurações, segmentos e exceções. A referência de ocorrência é `{scheduleId, ruleId, nominalDate}`, validada contra o histórico da mesma atividade. Instantes de eventuais/exceções são UTC; regras recorrentes guardam data/hora civil e fuso IANA. Tarefas diárias continuam sem duração prevista. Detalhes e uso: [contrato de planejamento](time-tracker-scheduling-contract.md).
 

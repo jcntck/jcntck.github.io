@@ -1,6 +1,6 @@
 # Planejamentos do Time Tracker — 1.3.0
 
-Contrato da implementação em revisão da [issue #16](https://github.com/jcntck/jcntck.github.io/issues/16). Fontes de produto: [visão e regras](product/time-tracker/README.md). A publicação e homologação são registradas no relatório da entrega, sem equiparar fixtures a login/Drive reais.
+Contrato publicado na 1.3.0, com [change arquivada](../openspec/changes/archive/2026-12-28-add-time-tracker-activity-scheduling/proposal.md), da [issue #16](https://github.com/jcntck/jcntck.github.io/issues/16). Fontes de produto: [visão e regras](product/time-tracker/README.md). A publicação e homologação são registradas no relatório da entrega, sem equiparar fixtures a login/Drive reais.
 
 ## Uso
 

@@ -53,16 +53,16 @@ Implementação autorizada pelo titular em 2026-12-28. As caixas marcadas têm i
 - [x] 6.2 Atualizar `package.json`, campos de versão correspondentes do lockfile e `.release.json` somente para esta change 1.3.0 em dev; verificar `npm run check:release`, sem tag antecipada nem alteração de `docs/release.json` para solicitar release documental.
 - [x] 6.3 Executar `npm ci`, `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`, `npm run test:browser` e `openspec validate add-time-tracker-activity-scheduling --strict`; registrar resultados e regressões de Atividades, Conexão e Mangás.
 - [x] 6.4 Preparar `docs/releases/1.3.0.md` com matriz AC, limitações, consumo observado do Drive e roteiro `npm run dev -- --host 127.0.0.1`; verificar versão esperada, rota, escopos, refresh e comparação entre dispositivos sem credenciais registradas.
-- [ ] 6.5 Abrir imediatamente PR `dev` → `main` após verificações, informar instruções locais e atualizar a issue #16 para implementação entregue/em revisão; verificar URL do PR e execução dos checks, sem fechar a feature antes da homologação.
-- [ ] 6.6 Acompanhar revisão; para cada fix da aplicação relatado após entrega, incrementar patch em pacote/lockfile/alvo e atualizar evidências no mesmo PR, repetir verificações pertinentes e conferir versão coerente antes do novo commit.
-- [ ] 6.7 Acompanhar o merge exclusivo do titular e a execução Prod; verificar pacote, alvo final, `version.json`, tag imutável `v<versão-final>`, SHA, URL e execução do Pages, sem merge/auto-merge ou commit de incremento na main pelo agente.
-- [ ] 6.8 Registrar testes reais do titular e homologação explícita ou pendências na issue e relatório; verificar que o aceite da #16 antecede iniciar implementação de #17, sem equiparar mocks a login/Drive reais.
+- [x] 6.5 Abrir imediatamente PR `dev` → `main` após verificações, informar instruções locais e atualizar a issue #16 para implementação entregue/em revisão; verificar URL do PR e execução dos checks, sem fechar a feature antes da homologação.
+- [x] 6.6 Acompanhar revisão; para cada fix da aplicação relatado após entrega, incrementar patch em pacote/lockfile/alvo e atualizar evidências no mesmo PR, repetir verificações pertinentes e conferir versão coerente antes do novo commit.
+- [x] 6.7 Acompanhar o merge exclusivo do titular e a execução Prod; verificar pacote, alvo final, `version.json`, tag imutável `v<versão-final>`, SHA, URL e execução do Pages, sem merge/auto-merge ou commit de incremento na main pelo agente.
+- [x] 6.8 Registrar testes reais do titular e homologação explícita ou pendências na issue e relatório; verificar que o aceite da #16 antecede iniciar implementação de #17, sem equiparar mocks a login/Drive reais.
 
 ## Workflow follow-up
 
 - Após entrega e homologação, sincronizar specs e arquivar esta change pelo fluxo próprio, quando solicitado; verificar o resultado em dev e entregar o fechamento por PR para main.
 - Atualizar status final da issue somente conforme resultado efetivo; preservar histórico de evidências, sem mover tags nem publicar aplicação por mudança isolada de planejamento.
 
-## Estado da entrega para revisão
+## Acompanhamento da entrega
 
-Implementação e verificações locais concluídas. A tarefa 6.5 permanece aberta quanto ao status do quadro: o PR está disponível e o quadro foi conferido como In progress por atualização externa, mas a transição para revisão não pôde ser feita pela integração desta sessão, que não oferece mutação de GitHub Projects; a API direta não está autenticada. Revisão, merge/produção e homologação (6.6–6.8) dependem do titular; não foram marcadas como concluídas.
+PR #28 integrado pelo titular no commit `c8eef02589a3795a46ad6e103e39db70c89e2ae5`, após CI Dev 52400995611 aprovado. O vínculo `Closes #16`, solicitado pelo titular, fechou a issue no merge. O pedido posterior é aguardar o CI de produção e arquivar a tarefa. A execução Prod 52402063628 terminou com sucesso. Tag v1.3.0 e version.json publicados foram conferidos no mesmo SHA do merge; a issue está closed/completed e o status nativo é Done. O pedido de arquivamento autoriza o fechamento administrativo após CI; a ausência de comprovação manual detalhada de Google/Drive permanece registrada em docs/releases/1.3.0.md, sem declarar testes não realizados ou iniciar a #17. Não houve pedido de fix da aplicação nesse ciclo; associação da issue foi alteração de metadados.
