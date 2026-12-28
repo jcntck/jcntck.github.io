@@ -46,8 +46,8 @@ O sistema SHALL permitir abrir Time Tracker com identidade válida sem exigir au
 - **THEN** dados e pendências locais retornam somente para a mesma conta
 - **AND** o módulo informa que sincronizar exige reconexão por ação explícita, sem restaurar token Drive persistido
 
-### Requirement: Apresentar somente a fundação disponível
-O sistema SHALL apresentar título Time Tracker, explicação da evolução gradual e estado real do armazenamento disponível. SHALL oferecer inicialização vazia explícita, acompanhamento e recuperação da sincronização. MUST NOT apresentar registros fictícios, calendários simulados, métricas ou controles de features de negócio indisponíveis.
+### Requirement: Apresentar capacidades disponíveis do Time Tracker
+O sistema SHALL apresentar título Time Tracker, gerenciamento de categorias/atividades conforme `time-tracker-activities` e estado real de armazenamento. SHALL preservar inicialização vazia explícita, acompanhamento e recuperação da sincronização. MUST NOT apresentar registros fictícios nem controles de calendário, planejamento, execução, ações rápidas ou relatórios ainda indisponíveis.
 
 #### Scenario: Consultar a primeira entrega
 - **WHEN** o usuário autorizado abre o módulo na entrega 1.0.0
@@ -59,6 +59,12 @@ O sistema SHALL apresentar título Time Tracker, explicação da evolução grad
 - **THEN** encontra indicação de estado local, pendência, confirmação remota ou falha conforme a situação real
 - **AND** dispõe das ações aplicáveis para ativar armazenamento após ausência remota confirmada, conferir ou repetir sincronização, reconectar e tratar conflitos
 - **AND** nenhuma categoria, atividade ou execução fictícia é inserida na aplicação para demonstrar a entrega
+
+#### Scenario: Gerenciar categorias e atividades na entrega 1.2.2
+- **WHEN** o usuário autorizado abre o módulo na entrega de Activity Management
+- **THEN** encontra submenus com páginas próprias para Atividades, Categorias e Sincronização; os cadastros usam tabelas, filtros, ações e paginação de 20 itens
+- **AND** pode usar o catálogo local inicializado mesmo sem Drive, mantendo pendências e recuperação existentes
+- **AND** não encontra controles de features futuras nem cadastros demonstrativos
 
 ### Requirement: Integrar a apresentação ao shell existente
 O sistema SHALL apresentar Time Tracker com os temas, hierarquia visual e comportamento responsivo do hub, mantendo navegação por teclado, foco visível e controles utilizáveis em computador e celular.

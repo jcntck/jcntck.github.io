@@ -32,16 +32,29 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      - name: Detect documentation-only changes
+        id: scope
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if git diff --quiet --no-renames "$BASE_SHA" HEAD -- . ':(exclude)docs/**' ':(exclude)openspec/**' ':(exclude).release.json' ':(exclude,glob)*.md'; then
+            echo "docs_only=true" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version-file: .nvmrc
-          cache: npm
-      - run: npm ci
-      - run: npm run lint
-      - run: npm run typecheck
-      - run: npm test
+          cache: ${{ steps.scope.outputs.docs_only != 'true' && 'npm' || '' }}
       - run: node scripts/docs-release.mjs check
+      - run: npm ci
+        if: steps.scope.outputs.docs_only != 'true'
+      - run: npm run lint
+        if: steps.scope.outputs.docs_only != 'true'
+      - run: npm run typecheck
+        if: steps.scope.outputs.docs_only != 'true'
+      - run: npm test
+        if: steps.scope.outputs.docs_only != 'true'
       - run: npm run build
+        if: steps.scope.outputs.docs_only != 'true'
         env:
           VITE_GOOGLE_CLIENT_ID: ${{ vars.VITE_GOOGLE_CLIENT_ID }}
           VITE_FIREBASE_API_KEY: ${{ vars.VITE_FIREBASE_API_KEY }}
@@ -49,9 +62,11 @@ jobs:
           VITE_FIREBASE_PROJECT_ID: ${{ vars.VITE_FIREBASE_PROJECT_ID }}
           VITE_FIREBASE_APP_ID: ${{ vars.VITE_FIREBASE_APP_ID }}
       - run: npx playwright install --with-deps chromium
+        if: steps.scope.outputs.docs_only != 'true'
       - run: npm run test:browser
+        if: steps.scope.outputs.docs_only != 'true'
       - name: Browser test report
-        if: always()
+        if: always() && steps.scope.outputs.docs_only != 'true'
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: dev-browser-report

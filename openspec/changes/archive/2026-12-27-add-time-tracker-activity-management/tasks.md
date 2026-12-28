@@ -41,11 +41,13 @@
 ## 6. Entregar para teste e acompanhar publicação
 
 - [x] 6.1 Ao concluir implementação e checks locais, abrir imediatamente PR `dev` → `main` e entregar instruções `npm ci` / `npm run dev -- --host 127.0.0.1`, versão esperada e roteiro real; verificar link do PR e evidências, sem aguardar feedback para abri-lo.
-- [ ] 6.2 Acompanhar revisão e corrigir problemas relatados no mesmo PR; cada fix da aplicação incrementa patch em pacote, lockfile e alvo, com checks pertinentes e referências de entrega coerentes antes dos novos commits.
-- [ ] 6.3 Aguardar o merge feito exclusivamente pelo titular e acompanhar produção; conferir mesma versão/SHA em pacote da entrega, tag imutável, workflow e `version.json` de `https://jcntck.github.io/`, sem realizar merge, auto-merge ou criar tag antecipada.
-- [ ] 6.4 Registrar URL, versão final, commit, execução, resultados e homologação explícita no relatório; distinguir prova real de categorias/atividades entre dispositivos dos contratos futuros e não iniciar a próxima feature sem aceite.
+- [x] 6.2 Acompanhar revisão e corrigir problemas relatados no mesmo PR; cada fix da aplicação incrementa patch em pacote, lockfile e alvo, com checks pertinentes e referências de entrega coerentes antes dos novos commits.
+- [x] 6.3 Aguardar o merge feito exclusivamente pelo titular e acompanhar produção; conferir mesma versão/SHA em pacote da entrega, tag imutável, workflow e `version.json` de `https://jcntck.github.io/`, sem realizar merge, auto-merge ou criar tag antecipada.
+- [x] 6.4 Registrar URL, versão final, commit, execução, resultados e homologação explícita no relatório; distinguir prova real de categorias/atividades entre dispositivos dos contratos futuros e não iniciar a próxima feature sem aceite.
 
 ## Workflow follow-up
 
 - Sincronizar deltas e arquivar esta change somente quando solicitado, após os requisitos de revisão/homologação do projeto; conferir que as specs principais preservam os requisitos privados e de armazenamento.
 - Retomar em #16/#18 os contratos de planejamento e execução, incluindo projeção nos períodos de conclusão, impedimentos reais e correções históricas, sem atribuir sua homologação à versão 1.2.2.
+
+Fechamento: PR #27 integrado pelo titular, produção 52176285207 aprovada, versão/tag/SHA publicados conferidos. O pedido de arquivamento após o job é o aceite geral registrado em docs/releases/1.2.2.md; não se atribuiu ao agente homologação manual com dados Google privados.

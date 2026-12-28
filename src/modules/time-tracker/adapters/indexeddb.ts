@@ -1,6 +1,6 @@
 import { emptyLocal, type LocalState, type TimeTrackerRepository } from '../application/ports'
 import { validateDocument } from '../domain/document'
-import { equal, uuid, StorageError } from '../domain/model'
+import { equal, uuid, StorageError, coreValidators, type PayloadValidator } from '../domain/model'
 const stores = ['accounts','records','outbox','attempts','conflicts','recovery'] as const
 export class IndexedDbRepository implements TimeTrackerRepository {
   private opening?: Promise<IDBDatabase>
@@ -13,7 +13,7 @@ export class IndexedDbRepository implements TimeTrackerRepository {
     }
     this.listeners.add(listener); return () => { this.listeners.delete(listener) }
   }
-  constructor(private factory: IDBFactory | undefined = globalThis.indexedDB, private name = 'my-hub-time-tracker') {}
+  constructor(private factory: IDBFactory | undefined = globalThis.indexedDB, private name = 'my-hub-time-tracker', private validators:Readonly<Record<string,PayloadValidator>> = coreValidators) {}
   private open(): Promise<IDBDatabase> {
     return this.opening ??= new Promise<IDBDatabase>((resolve,reject)=>{
       if(!this.factory) {reject(new StorageError('local','Este navegador não disponibiliza armazenamento local.'));return}
@@ -38,10 +38,10 @@ export class IndexedDbRepository implements TimeTrackerRepository {
         if(!reads.records.result || !Array.isArray(reads.outbox.result) || !Array.isArray(reads.recovery.result)) {reject(new StorageError('local','Armazenamento incompleto. Nenhum dado foi descartado.'));return}
         const state={...account.result,document:account.result.document ? {...account.result.document,records:reads.records.result ?? {}} : null,outbox:reads.outbox.result ?? [],attempt:reads.attempts.result,conflict:reads.conflicts.result,recovery:reads.recovery.result ?? []} as LocalState
         try {
-          if(state.document) validateDocument(state.document,undefined,false)
-          if(state.base) {if(typeof state.base.fileId !== 'string') throw new StorageError('local','Referência remota inválida.');validateDocument(state.base.document)}
-          if(state.attempt) {validateDocument(state.attempt.candidate);if(!uuid(state.attempt.id)||!Array.isArray(state.attempt.operationIds)||!state.attempt.operationIds.every(uuid)) throw new StorageError('local','Tentativa local inválida.')}
-          if(state.conflict) {validateDocument(state.conflict.local,undefined,false);validateDocument(state.conflict.remote.document);if(!Array.isArray(state.conflict.keys)) throw new StorageError('local','Conflito local inválido.')}
+          if(state.document) validateDocument(state.document,this.validators,false)
+          if(state.base) {if(typeof state.base.fileId !== 'string') throw new StorageError('local','Referência remota inválida.');validateDocument(state.base.document,this.validators)}
+          if(state.attempt) {validateDocument(state.attempt.candidate,this.validators);if(!uuid(state.attempt.id)||!Array.isArray(state.attempt.operationIds)||!state.attempt.operationIds.every(uuid)) throw new StorageError('local','Tentativa local inválida.')}
+          if(state.conflict) {validateDocument(state.conflict.local,this.validators,false);validateDocument(state.conflict.remote.document,this.validators);if(!Array.isArray(state.conflict.keys)) throw new StorageError('local','Conflito local inválido.')}
           for(const op of state.outbox) if(!uuid(op.id)||!Array.isArray(op.mutations)||op.mutations.some(m=>!m||typeof m.key!=='string'||!m.after||!uuid(m.after.revision)||!(m.before===null||uuid(m.before?.revision)))) throw new StorageError('local','Fila local inválida.')
           if(!state.document&&state.outbox.length) throw new StorageError('local','Fila sem documento local.')
         } catch(error) {reject(error);return}

@@ -1,3 +1,7 @@
+import { SchedulingService } from '../../modules/time-tracker/application/scheduling'
+import { civilTime } from '../../modules/time-tracker/adapters/civil-time'
+import { schedulingRules } from '../../modules/time-tracker/domain/scheduling-validation'
+import { DocumentCodec } from '../../modules/time-tracker/adapters/codec'
 import { ActivityService } from '../../modules/time-tracker/application/activities'
 import { TimeTrackerController } from '../../modules/time-tracker/application/controller'
 import { IndexedDbRepository } from '../../modules/time-tracker/adapters/indexeddb'
@@ -13,6 +17,8 @@ export class Hub {
   readonly auth: AuthSession
   get drive() { return this.cloud.authorization }
   readonly timeTrackerMetrics = new DriveRequestMetrics()
+  readonly schedules: SchedulingService
+  readonly civilTime = civilTime
   readonly activities: ActivityService
   readonly timeTracker: TimeTrackerController
   readonly cloud: CloudSession
@@ -20,7 +26,9 @@ export class Hub {
     this.cloud = cloud ?? new CloudSession(undefined, () => this.auth.isValid() ? this.auth.getSnapshot().identity?.googleId : undefined)
     this.auth = new AuthSession(port, () => { this.cloud.clearLocalSession(); this.timeTracker?.clear(); this.timeTrackerMetrics.clear() })
     const identity = () => this.auth.isValid() ? this.auth.getSnapshot().identity?.googleId : undefined
-    this.timeTracker = new TimeTrackerController(new IndexedDbRepository(), this.cloud.authorization, owner => new TimeTrackerDriveStore(this.cloud.authorization.request(owner), undefined, this.timeTrackerMetrics.record), browserRuntime, identity)
+    const rules = schedulingRules(civilTime)
+    this.timeTracker = new TimeTrackerController(new IndexedDbRepository(undefined, undefined, rules.validators), this.cloud.authorization, owner => new TimeTrackerDriveStore(this.cloud.authorization.request(owner), new DocumentCodec(rules.validators), this.timeTrackerMetrics.record), browserRuntime, identity, rules)
+    this.schedules = new SchedulingService(this.timeTracker, civilTime, browserRuntime.id, browserRuntime.now)
     this.activities = new ActivityService(this.timeTracker, browserRuntime.id, browserRuntime.now)
     this.auth.subscribe(() => { if (this.auth.isValid()) this.cloud.restoreCache() })
   }

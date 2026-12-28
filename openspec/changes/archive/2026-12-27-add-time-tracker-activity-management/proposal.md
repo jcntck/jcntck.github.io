@@ -2,7 +2,7 @@
 
 A issue [#13 — Activity Management](https://github.com/jcntck/jcntck.github.io/issues/13) introduz categorias e atividades reutilizáveis para organizar o tempo e sustentar planejamento, execução e análise. A infraestrutura 1.1.0 já está publicada e arquivada; faltam casos de uso e interface de cadastro, edição e ciclo de vida sobre seus contratos.
 
-Fontes: [visão](../../../docs/product/time-tracker/README.md), [regras de negócio](../../../docs/product/time-tracker/business-rules.md), [modelo conceitual](../../../docs/product/time-tracker/domain-model.md) e [fluxos](../../../docs/product/time-tracker/user-flows.md), especialmente BR-001–009, BR-021–024, BR-055, BR-057–058, BR-064–067 e UF-01/UF-07. A infraestrutura da issue #15 é dependência desta entrega.
+Fontes: [visão](../../../../docs/product/time-tracker/README.md), [regras de negócio](../../../../docs/product/time-tracker/business-rules.md), [modelo conceitual](../../../../docs/product/time-tracker/domain-model.md) e [fluxos](../../../../docs/product/time-tracker/user-flows.md), especialmente BR-001–009, BR-021–024, BR-055, BR-057–058, BR-064–067 e UF-01/UF-07. A infraestrutura da issue #15 é dependência desta entrega.
 
 ## Version
 

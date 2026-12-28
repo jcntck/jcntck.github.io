@@ -33,7 +33,11 @@ export function equal(a: unknown, b: unknown): boolean {
   const keys = Object.keys(x)
   return keys.length === Object.keys(y).length && keys.every(key => Object.hasOwn(y, key) && equal(x[key], y[key]))
 }
-export type PayloadValidator = (record: RecordVersion) => void
+export type PayloadValidator = (record: RecordVersion, records: Readonly<Record<string, RecordVersion>>) => void
+export interface RecordRules {
+  validators: Readonly<Record<string, PayloadValidator>>
+  transition?(before: RecordVersion | undefined, after: RecordVersion, records: Readonly<Record<string, RecordVersion>>, now: string, local: boolean): void
+}
 const invalid = (message: string): never => { throw new StorageError('invalid', message) }
 const text = (value: Value | undefined) => typeof value === 'string' && !!value.trim()
 const instant = (value: Value | undefined) => typeof value === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,3})?Z$/.test(value) && Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0,19) === value.slice(0,19)
@@ -62,7 +66,7 @@ export function validateRecords(records: Readonly<Record<string, RecordVersion>>
     if (key !== keyOf(record) || !uuid(record.id) || !uuid(record.revision) || record.payloadVersion !== 1) invalid('Identidade ou versão de registro inválida.')
     if (!Object.hasOwn(validators, record.kind)) throw new StorageError('unsupported', 'Tipo de registro não suportado; gravação bloqueada.')
     if (record.deleted) { if (!uuid(record.previousRevision)) invalid('Exclusão sem revisão anterior.'); continue }
-    validators[record.kind](record)
+    validators[record.kind](record, records)
     const p = record.payload
     if (record.kind === 'category' || (record.kind === 'activity' && p.status === 'Active')) {
       const name = `${record.kind}:${record.kind === 'activity' ? p.categoryId : ''}:${normalizeName(String(p.name))}`

@@ -1,6 +1,6 @@
 ## Context
 
-Ver motivação e fontes em [proposal.md](proposal.md). A aplicação está em 1.1.0; [a entrega da #15](../../../docs/releases/1.1.0.md) registra publicação, aceite geral e arquivamento autorizado, além de pendências de comprovação real entre dispositivos e cotas. Essas pendências não são testes executados; o pedido atual autoriza planejar #13, e sua implementação exige novo pedido.
+Ver motivação e fontes em [proposal.md](proposal.md). A aplicação está em 1.1.0; [a entrega da #15](../../../../docs/releases/1.1.0.md) registra publicação, aceite geral e arquivamento autorizado, além de pendências de comprovação real entre dispositivos e cotas. Essas pendências não são testes executados; o pedido atual autoriza planejar #13, e sua implementação exige novo pedido.
 
 Constatações do código:
 

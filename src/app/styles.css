@@ -244,3 +244,17 @@ main:focus { outline:none; }
  .catalog-table td[colspan] { display:block; }
  .catalog-table-wrap { min-width:0; }
 }
+
+.schedule-period { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; margin: 1rem 0; }
+.schedule-period label, .schedule-form > fieldset > label { display: flex; flex-direction: column; gap: .35rem; }
+.schedule-period p { flex-basis: 100%; margin: .25rem 0; }
+.schedule-form > fieldset { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: .75rem; }
+.schedule-form > fieldset > p, .schedule-form > fieldset > fieldset { grid-column: 1 / -1; }
+.schedule-form input, .schedule-form select, .schedule-period input { max-width: 100%; min-width: 0; width: 100%; box-sizing: border-box; }
+.schedule-form input[type="checkbox"] { width: auto; margin-right: .5rem; }
+.schedule-form fieldset fieldset { display: flex; flex-wrap: wrap; gap: 1rem; }
+.schedule-form h3:focus { outline: 2px solid var(--accent); outline-offset: .3rem; }
+.schedule-manager .catalog-toolbar select, .schedule-manager .catalog-filters input, .schedule-period input, .schedule-period select { padding: .65rem; border: 1px solid var(--border); border-radius: .5rem; background: var(--card); color: var(--foreground); font: inherit; min-width: 0; }
+.schedule-manager .catalog-filters { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; }
+.schedule-manager .catalog-pagination > div { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
+@media (max-width: 700px) { .schedule-manager .catalog-filters { grid-template-columns: 1fr; } }
