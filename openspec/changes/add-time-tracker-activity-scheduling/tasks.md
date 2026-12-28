@@ -65,4 +65,4 @@ Implementação autorizada pelo titular em 2026-12-28. As caixas marcadas têm i
 
 ## Estado da entrega para revisão
 
-Implementação e verificações locais concluídas. A tarefa 6.5 permanece aberta quanto ao status do quadro: o PR está disponível, mas a integração desta sessão não oferece mutação de GitHub Projects e a API direta não está autenticada. Revisão, merge/produção e homologação (6.6–6.8) dependem do titular; não foram marcadas como concluídas.
+Implementação e verificações locais concluídas. A tarefa 6.5 permanece aberta quanto ao status do quadro: o PR está disponível e o quadro foi conferido como In progress por atualização externa, mas a transição para revisão não pôde ser feita pela integração desta sessão, que não oferece mutação de GitHub Projects; a API direta não está autenticada. Revisão, merge/produção e homologação (6.6–6.8) dependem do titular; não foram marcadas como concluídas.
