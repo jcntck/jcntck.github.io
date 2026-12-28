@@ -32,7 +32,7 @@ Os requisitos existentes de `time-tracker-storage` e `time-tracker-activities` j
 
 ## Impact
 
-- Fontes funcionais: os quatro documentos em [docs/product/time-tracker](../../../docs/product/time-tracker/README.md), especialmente BR-010–025, BR-054, BR-059, BR-064–073 e UF-02/UF-07, e AC-01–12 da #16. Os caminhos relativos desta change são detalhados no design.
+- Fontes funcionais: os quatro documentos em [docs/product/time-tracker](../../../../docs/product/time-tracker/README.md), especialmente BR-010–025, BR-054, BR-059, BR-064–073 e UF-02/UF-07, e AC-01–12 da #16. Os caminhos relativos desta change são detalhados no design.
 - Código futuro: domínio/projeção/validação, serviço de aplicação, integração cadastral e codec em `src/modules/time-tracker/`; composição em `src/shared/session/hub.ts`; submenu, página, formulários e estilos do shell.
 - Uma biblioteca de calendário civil/fuso isolada por port será acrescentada na implementação; não será contratado serviço nem alterado o plano gratuito. Não haverá acesso ao Google Calendar.
 - Testes de domínio, contratos, transação, codec/mescla e navegador em desktop/celular cobrirão os doze critérios; apontamentos e relatórios serão exercitados apenas por fixtures de contrato quando necessário.
