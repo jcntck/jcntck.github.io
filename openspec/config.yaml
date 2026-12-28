@@ -4,22 +4,27 @@ context: |
   Projeto pessoal sem contratação de infraestrutura paga.
   Todo trabalho, inclusive planejamento e documentação, ocorre na branch dev.
   A main recebe alterações exclusivamente por PR de dev; não criar commits nem fazer push direto nela.
-  Ao concluir o plano inicial e as verificações locais, abrir imediatamente o PR e liberar para teste; toda mudança solicitada a partir dessa entrega é patch fix com pacote, lockfile e alvo sincronizados, sem nova confirmação de versão.
-  Após abrir cada PR, fornecer instruções para o usuário testar localmente e aguardar sua revisão. Nas próximas entregas o usuário faz o merge pelo GitHub; não executar merge ou auto-merge por ele.
+  Pedidos somente de planejamento produzem artefatos e PR documental, sem iniciar implementação ou alterar a versão da aplicação.
+  Após implementar o plano inicial e concluir as verificações locais, abrir imediatamente o PR e liberar para teste; correções da aplicação solicitadas a partir dessa entrega são patch fixes com pacote, lockfile e alvo sincronizados, sem nova confirmação de versão.
+  Alterações isoladas de metadados, status, vínculo PR-issue, documentação, governança, planejamento e arquivamento não incrementam a aplicação.
+  Após abrir o PR da aplicação, fornecer instruções de teste local e aguardar revisão; em PR documental ou de planejamento, orientar a revisão e validação dos artefatos. O usuário faz o merge pelo GitHub; não executar merge ou auto-merge por ele.
   Exceção explícita somente para o PR #1: o agente pode integrar e publicar v0.1.0 e testar a republicação da mesma tag.
   Cada change exige versão alvo SemVer definida pelo usuário. Se ausente, perguntar antes de concluir o planejamento ou implementar.
   Na implementação, alinhar package.json e lockfile à versão aprovada no mesmo PR da entrega.
-  Cada correção apontada pelo usuário após a abertura do PR incrementa a patch version; atualizar pacote, lockfile e versão alvo da change no mesmo PR, sem solicitar nova versão para cada fix.
+  Cada correção da aplicação apontada pelo usuário após a abertura do PR para teste incrementa a patch version; atualizar pacote, lockfile e versão alvo da change no mesmo PR, sem solicitar nova versão para cada fix.
   Changes futuras podem ter versões diferentes; comparar o pacote apenas com as changes incluídas na entrega atual.
   O CI valida PRs para main. Após o merge, o workflow de produção cria a tag da versão do pacote e publica via Actions.
   Versão é alterada em dev; produção não cria commits de incremento na main.
   As etapas shell, cloud-library, google-sign-in e manga-reading exigem publicação, testes reais e homologação antes da seguinte.
+  Status significa o campo real do GitHub, não o texto de comentários; conferir opções, capacidade de alteração e valor final. Informar limitações cedo.
+  PR de implementação exige vínculo formal com a issue. Closes fecha a issue no merge; respeitar exceção explícita de fechamento posterior. Planejamento não encerra a issue da implementação.
+  Conferir CI no SHA atual e produção após merge. O pedido de arquivar após CI autoriza sincronizar specs e arquivar; manter evidências e limitações reais, sem presumir testes manuais nem liberar a próxima feature.
 
 rules:
   proposal:
     - Incluir seção "## Version" com a versão alvo SemVer informada pelo usuário; perguntar se não foi fornecida, sem inferir incremento.
     - Preservar a regra de desenvolvimento em dev e entrega por PR para main.
-    - Prever validação local do usuário após abrir o PR, incremento patch para cada fix relatado e merge realizado pelo usuário nas entregas futuras.
+    - Prever validação local do usuário após abrir o PR da aplicação, incremento patch para cada fix da aplicação relatado e merge realizado pelo usuário nas entregas futuras.
   design:
     - Descrever como a versão aprovada será refletida no pacote, tag e entrega, reutilizando o CI/CD existente quando aplicável.
     - O CI executa em PR para main; produção executa após merge, valida o commit final, cria tag e publica no mesmo workflow.
@@ -28,4 +33,5 @@ rules:
     - Incluir verificação de branch dev e versão alvo definida antes da implementação.
     - Incluir tarefa para criar ou atualizar package.json e o lockfile com a versão da change na entrega em dev.
     - Incluir verificação de coerência entre versão alvo, pacote, lockfile, tag e versão publicada, além da homologação da etapa.
-    - Incluir entrega do PR para teste local do usuário e acompanhamento do merge feito por ele; cada fix de revisão incrementa o patch e mantém as versões sincronizadas.
+    - Incluir entrega do PR para teste local do usuário e acompanhamento do merge feito por ele; cada fix da aplicação relatado na revisão incrementa o patch e mantém as versões sincronizadas.
+    - Separar implementação, checks e entrega das tarefas posteriores de revisão, produção e registro de homologação ou pendências; exigir evidência para cada conclusão.
