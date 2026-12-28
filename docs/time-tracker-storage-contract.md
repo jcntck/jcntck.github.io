@@ -77,3 +77,11 @@ Excluir categoria exige ausência de atividades, inclusive concluídas. Excluir 
 Nenhuma mudança de versão física, novo documento ou migração destrutiva é necessária. Atualizar ambos os dispositivos antes do uso sequencial; rollback preserva campos e dados, mas oculta cadastros. A prova funcional de planejamento/check-in pertence a #16/#18.
 
 Na 1.2.2, metadados de envio podem avançar a revisão sem invalidar o formulário. O caso de uso e o commit comparam documento e mapa integral de registros com a base capturada. Somente igualdade completa permite usar a revisão física atual; registros/documento alterados, conflitos e mudança de identidade continuam bloqueando. A gravação mantém pré-condições e atomicidade de dados/outbox.
+
+## Planejamentos — 1.3.0 em revisão
+
+A nova espécie `schedule` usa o envelope v1 existente e contém snapshots de configurações, segmentos e exceções. A referência de ocorrência é `{scheduleId, ruleId, nominalDate}`, validada contra o histórico da mesma atividade. Instantes de eventuais/exceções são UTC; regras recorrentes guardam data/hora civil e fuso IANA. Tarefas diárias continuam sem duração prevista. Detalhes e uso: [contrato de planejamento](time-tracker-scheduling-contract.md).
+
+O composition root fornece o mesmo contexto temporal aos codecs e ao controller. Cliente antigo rejeita o tipo desconhecido e bloqueia escrita; não há migração por leitura, novo banco ou novo documento. Snapshots, cancelamentos, outbox, tentativas e recuperação mantêm o limite existente de 4 MiB UTF-8 por upload, sem truncamento automático. Dados locais permanecem recuperáveis quando o limite impede envio.
+
+As dependências de planejamento agora são calculadas sobre o estado transacional: configurações históricas protegem exclusão/flexibilidade; compromissos individuais ainda aplicáveis bloqueiam conclusão. Períodos de conclusão suprimem projeção futura, preservando configurações, fatos e referências anteriores. A edição grava snapshot e intenção na mesma transação. Séries independentes mesclam; divergência na mesma série exige resolução explícita, com versões preservadas.

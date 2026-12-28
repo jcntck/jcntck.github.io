@@ -1,6 +1,6 @@
 import { nameInput, validateTransition } from '../domain/activities'
 import { copy, emptyDocument, validateDocument } from '../domain/document'
-import { equal, keyOf, mergeRecords, StorageError, validateRecords, type Document, type Receipt } from '../domain/model'
+import { equal, keyOf, mergeRecords, StorageError, validateRecords, type Document, type Receipt, type RecordRules, type RecordVersion, coreValidators } from '../domain/model'
 import { type Conflict, type DriveAccessPort, type LocalState, type Mutation, type Operation, type RemoteSnapshot, type SyncRuntime, type TimeTrackerRemoteStore, type TimeTrackerRepository } from './ports'
 export interface TrackerState {
   local: 'uninitialized'|'ready'|'error'
@@ -46,7 +46,7 @@ export class TimeTrackerController {
   private cancel?:()=>void
   private local?:LocalState
   private absent=false
-  constructor(private repository:TimeTrackerRepository, private access:DriveAccessPort, private remote:(owner:string)=>TimeTrackerRemoteStore, private runtime:SyncRuntime, private identity:()=>string|undefined) {
+  constructor(private repository:TimeTrackerRepository, private access:DriveAccessPort, private remote:(owner:string)=>TimeTrackerRemoteStore, private runtime:SyncRuntime, private identity:()=>string|undefined, private rules:RecordRules={validators:coreValidators}) {
     access.subscribe(()=>{ this.publish(); this.resume() })
     repository.subscribe?.(()=>{ if(this.enabled&&!this.busy) void this.activate() })
   }
@@ -68,7 +68,7 @@ export class TimeTrackerController {
     const generation=this.generation
     try {
       const local=await this.repository.read(owner);this.assert(owner,generation)
-      if(local.document) validateDocument(local.document,undefined,false)
+      if(local.document) validateDocument(local.document,this.rules.validators,false)
       this.local=local
       this.publish({phase:local.conflict?'conflict':local.outbox.length?'pending':'idle',message:local.conflict?'Há versões em conflito. Revise antes de sincronizar.':local.document?'Salvo neste dispositivo. Conecte o Drive para conferir.':'Conecte o Drive para conferir o armazenamento do Time Tracker.'})
       this.resume()
@@ -120,10 +120,10 @@ export class TimeTrackerController {
         if(m.after.revision===m.before?.revision) throw new StorageError('invalid','Uma edição precisa de uma nova revisão.')
         if(m.before?.deleted&&!m.after.deleted) throw new StorageError('conflict','Um registro excluído não pode ser restaurado silenciosamente.')
         if(!m.before&&!m.after.deleted&&['category','activity'].includes(m.after.kind)) nameInput(m.after.payload.name)
-        validateTransition(m.before??undefined,m.after)
+        this.checkTransition(m.before??undefined,m.after,{...records,[m.key]:m.after},true)
         records[m.key]=copy(m.after)
       }
-      validateRecords(records)
+      this.validateRecords(records)
       s.document={...s.document,records};s.outbox.push(operation);return s
     })
     this.publish({phase:'pending',message:'Salvo neste dispositivo. Aguardando envio ao Drive.'});this.resume();return saved
@@ -152,8 +152,8 @@ export class TimeTrackerController {
         if(!equal(records[m.key]??null,m.before)&&!equal(records[m.key],m.after)) throw new StorageError('conflict','Uma edição posterior precisa ser conferida antes da confirmação.')
         records[m.key]=m.after
       }
-      for(const [key,row] of Object.entries(records)) validateTransition(s.base?.document.records[key],row)
-      validateRecords(records)
+      for(const [key,row] of Object.entries(records)) this.checkTransition(s.base?.document.records[key],row,records)
+      this.validateRecords(records)
       return {...s,document:{...copy(remote.document),records},base:copy(remote),outbox:remaining,attempt:undefined,conflict:undefined,retries:0,nextAttemptAt:undefined,lastRemoteReadAt:new Date(this.runtime.now()).toISOString(),lastConfirmedAt:confirmedIds.length?new Date(this.runtime.now()).toISOString():s.lastConfirmedAt}
     })
     this.publish({phase:this.local?.outbox.length?'pending':'synced',message:this.local?.outbox.length?'Envio confirmado. Há uma alteração posterior pendente.':confirmedIds.length?'Confirmado no Drive.':'Leitura do Drive conferida. Nenhuma alteração pendente.'})
@@ -198,14 +198,14 @@ export class TimeTrackerController {
           else candidate.receipts[id]=receipt
         }
         if(!remote) {candidate=copy(current);conflictKeys=[]}
-        try {for(const [key,row] of Object.entries(candidate.records)) validateTransition(state.base?.document.records[key],row);validateRecords(candidate.records)} catch(error) {conflictKeys=[...new Set([...Object.keys(current.records),...Object.keys(remote?.document.records??{})])];if(remote) {await this.preserveConflict(owner,generation,state,remote,conflictKeys,error instanceof Error?error.message:'Conflito de integridade.');return}throw error}
+        try {for(const [key,row] of Object.entries(candidate.records)) this.checkTransition(state.base?.document.records[key],row,candidate.records);this.validateRecords(candidate.records)} catch(error) {conflictKeys=[...new Set([...Object.keys(current.records),...Object.keys(remote?.document.records??{})])];if(remote) {await this.preserveConflict(owner,generation,state,remote,conflictKeys,error instanceof Error?error.message:'Conflito de integridade.');return}throw error}
         if(conflictKeys.length&&remote) {await this.preserveConflict(owner,generation,state,remote,conflictKeys,'Há versões incompatíveis. Nenhuma foi descartada.');return}
         const operations=copy(state.outbox), ids=operations.map(op=>op.id)
         let batchId=this.runtime.id()
         for(const op of operations) candidate.receipts[op.id]={batchId,transitions:transitions(op)} satisfies Receipt
         candidate.revision=batchId
         if(state.attempt&&equal({...candidate,revision:state.attempt.candidate.revision,receipts:state.attempt.candidate.receipts},state.attempt.candidate)&&equal(ids,state.attempt.operationIds)&&equal(remote,state.attempt.base)) {candidate=state.attempt.candidate;batchId=state.attempt.id}
-        validateDocument(candidate)
+        validateDocument(candidate,this.rules.validators)
         if(!remote&&!state.reservedFileId) {const reserved=await store.reserveId();this.assert(owner,generation);await this.change(owner,generation,s=>({...s,reservedFileId:reserved}));state=this.local!}
         const fileId=remote?.fileId??state.reservedFileId
         if(!fileId) throw new StorageError('invalid','A identidade do arquivo não foi reservada.')
@@ -256,16 +256,21 @@ export class TimeTrackerController {
       if(!chosen||chosen.deleted) {
         if(previous.kind==='time-entry'&&!deleteConfirmed) throw new StorageError('conflict','Confirme novamente a exclusão do apontamento.')
         records[key]={...previous,deleted:true,previousRevision:previous.revision,revision:this.runtime.id()}
-      } else records[key]={...chosen,revision:this.runtime.id()}
+      } else records[key]={...chosen,revision:this.runtime.id(),...(chosen.kind==='schedule'?{resolvedRevisions:[...new Set([...(Array.isArray(chosen.resolvedRevisions)?chosen.resolvedRevisions as string[]:[]),...([conflict.local.records[key]?.revision,conflict.remote.document.records[key]?.revision].filter(Boolean) as string[])])]}:{})}
     }
-    for(const [key,row] of Object.entries(records)) validateTransition(conflict.base?.document.records[key],row)
-    validateRecords(records)
+    for(const [key,row] of Object.entries(records)) this.checkTransition(conflict.base?.document.records[key],row,records)
+    this.validateRecords(records)
     await this.change(owner,generation,s=>{
       if(!equal(s.conflict,conflict)) throw new StorageError('conflict','O conflito mudou. Revise novamente.')
       const mutations=Object.keys(records).filter(key=>!equal(records[key],conflict.remote.document.records[key])).map(key=>({key,before:conflict.remote.document.records[key]??null,after:records[key]}))
       return {...s,document:{...copy(conflict.remote.document),records,receipts:{...conflict.local.receipts,...conflict.remote.document.receipts}},base:copy(conflict.remote),outbox:[{id:this.runtime.id(),mutations}],attempt:undefined,conflict:undefined,retries:0,nextAttemptAt:undefined,recovery:[...s.recovery,{resolved:copy(conflict),choices:copy(choices)}]}
     })
     this.publish({phase:'pending',message:'Decisão salva neste dispositivo. Aguardando nova conferência do Drive.'});this.resume()
+  }
+  validateRecords(records:Record<string,RecordVersion>) { validateRecords(records,this.rules.validators) }
+  private checkTransition(before:RecordVersion|undefined,after:RecordVersion,records:Record<string,RecordVersion>,local=false) {
+    validateTransition(before,after)
+    this.rules.transition?.(before,after,records,new Date(this.runtime.now()).toISOString(),local)
   }
   async readLocal() {
     const owner=this.owner,generation=this.generation

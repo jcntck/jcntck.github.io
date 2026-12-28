@@ -110,6 +110,8 @@ A validação estrutural continua síncrona. Compor o port temporal com os valid
 
 Dois snapshots divergentes na mesma revisão/série não são unidos por data; mostrar conflito existente com descrições legíveis de atividade, regra, corte e exceções. A resolução seleciona um agregado íntegro, preserva as versões de recuperação e as séries independentes. Exclusão de atividade em conflito com novo planejamento e reativação/conclusão concorrentes passam pela validação integral. Não remover cancelamentos porque uma cópia antiga não os conhece.
 
+Na seleção explícita, o envelope do registro conserva `resolvedRevisions` com as revisões local/remota resolvidas. Essa evidência permite reconhecer a troca de ramo escolhida sem exigir que o ramo selecionado contenha os snapshots do ramo descartado, que continuam na recuperação. Uma edição local comum não pode criar ou alterar esse marcador; permanece sujeita à regra de acrescentar snapshots imutáveis. O teste de resolução deve conferir o envio subsequente, além de remover o painel de conflito.
+
 ### 7. Área de gerenciamento e experiência
 
 Acrescentar `/#/time-tracker/schedules` e submenu Planejamentos sem mudar o destino inicial Atividades. Manter controlador ativo na navegação interna. A página possui seleção **Configurações e séries / Ocorrências**; a primeira lista definições inclusive sem ocorrência na janela, a segunda exibe projeção por período. Na segunda, iniciar na semana atual de segunda a domingo, com anterior/próxima/Hoje e seleção de datas limitada a 366 dias. Isso é lista/tabela, sem grade, drag ou resize.

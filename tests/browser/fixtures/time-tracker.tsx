@@ -12,7 +12,7 @@ const emit=()=>{const raw=localStorage.getItem(key);const identity:Identity|null
 const port:AuthPort={configured:true,initialize:async()=>true,observe(fn){listener=fn;emit();window.addEventListener('storage',emit);return()=>window.removeEventListener('storage',emit)},async login(){const now=Date.now();localStorage.setItem(key,JSON.stringify({uid:'fixture-A',googleId:'test-google-A',name:'Conta de teste',authTime:now,issuedAt:now}));emit()},async logout(){localStorage.removeItem(key);emit()}}
 const hub=new Hub(port)
 Object.assign(window,{trackerTest:{
-  async save(records:RecordVersion[]){const state=await hub.timeTracker.readLocal();await hub.timeTracker.commit(state.revision,records.map(after=>({key:keyOf(after),before:state.document?.records[keyOf(after)]??null,after})))},
+  async save(records:RecordVersion[]){const state=await hub.timeTracker.readLocal();await hub.timeTracker.commit(state.revision,records.map(after=>({key:keyOf(after),before:state.document?.records[keyOf(after)]??null,after})),state.document?{documentId:state.document.documentId,records:state.document.records}:undefined)},
   local:()=>hub.timeTracker.readLocal(),disconnect:()=>hub.cloud.disconnect(),
 }})
 createRoot(document.getElementById('root')!).render(<HashRouter><App hub={hub}/></HashRouter>)

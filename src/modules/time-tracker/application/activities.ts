@@ -1,5 +1,5 @@
 import { copy } from '../domain/document'
-import { equal, keyOf, StorageError, validateRecords, type RecordVersion, type Document } from '../domain/model'
+import { equal, keyOf, StorageError, type RecordVersion, type Document } from '../domain/model'
 import { fail, guardAction, nameInput, type ActivityFields } from '../domain/activities'
 import type { TimeTrackerController } from './controller'
 export type CatalogCommand = {action:'save';kind:'category'|'activity';id?:string;fields:{name:string}|ActivityFields;originId?:string}|{action:'delete'|'complete'|'reactivate';kind:'category'|'activity';id:string}
@@ -41,7 +41,7 @@ export class ActivityService {
     }
     if(before&&equal(before.payload,after.payload)&&before.deleted===after.deleted) return
     after.revision=this.id()
-    validateRecords({...records,[keyOf(after)]:after})
+    this.controller.validateRecords({...records,[keyOf(after)]:after})
     await this.controller.commit(state.revision,[{key:keyOf(after),before:before??null,after}],{documentId:state.document.documentId,records})
   }
 }

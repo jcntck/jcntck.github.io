@@ -39,6 +39,9 @@ ADRs descrevem decisões; mudanças futuras devem registrar a substituição da 
 
 ## Contratos das novas entregas
 
+- [Planejamentos Time Tracker — 1.3.0](time-tracker-scheduling-contract.md): regras temporais, identidade, histórico e gerenciamento em revisão.
+- [Entrega Time Tracker 1.3.0](releases/1.3.0.md): evidências e roteiro de teste de planejamentos.
+
 - [Armazenamento Time Tracker — 1.2.2](time-tracker-storage-contract.md): contrato cadastral em revisão, separado da referência histórica 0.6.2.
 - [Entrega Time Tracker 1.1.0](releases/1.1.0.md): publicação, arquivamento e verificações reais pendentes.
 

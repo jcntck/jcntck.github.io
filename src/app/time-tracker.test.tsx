@@ -49,7 +49,7 @@ describe('fundação Time Tracker', () => {
     expect(screen.queryByRole('link', { name: /Time Tracker/ })).not.toBeInTheDocument()
   })
 
-  it.each(['categories','activities','sync'])('protege e restaura subrota %s', async section => {
+  it.each(['categories','activities','schedules','sync'])('protege e restaura subrota %s', async section => {
     const f=fixture(`/time-tracker/${section}`)
     await waitFor(()=>expect(window.location.hash).toBe('#/'))
     await login(f.hub)
