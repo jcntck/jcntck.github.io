@@ -32,4 +32,19 @@ export const civilTime: CivilTime = {
     return { instant: zoned.toInstant().toString({ fractionalSecondDigits: 3 }), adjusted: !earlier.equals(later) }
   }),
   dateAt: (instant, zone) => checked(() => Temporal.Instant.from(instant).toZonedDateTimeISO(zone).toPlainDate().toString()),
+  at: (instant, zone) => checked(() => {
+    const value = Temporal.Instant.from(instant).toZonedDateTimeISO(zone)
+    return { date: value.toPlainDate().toString(), time: value.toPlainTime().toString({ smallestUnit: 'minute' }), minute: value.hour * 60 + value.minute, offset: value.offset }
+  }),
+  transitions: (value, zone) => checked(() => {
+    const from = date(value).toZonedDateTime(zone), until = date(value).add({ days: 1 }).toZonedDateTime(zone)
+    const result = []
+    let next = from.offsetNanoseconds !== from.subtract({ milliseconds: 1 }).offsetNanoseconds ? from : from.getTimeZoneTransition('next')
+    while (next && next.epochMilliseconds < until.epochMilliseconds) {
+      const before = next.subtract({ milliseconds: 1 })
+      result.push({ instant: next.toInstant().toString({ fractionalSecondDigits: 3 }), beforeMinute: next.hour * 60 + next.minute - (next.offsetNanoseconds - before.offsetNanoseconds) / 60e9, afterMinute: next.hour * 60 + next.minute, deltaMinutes: (next.offsetNanoseconds - before.offsetNanoseconds) / 60e9 })
+      next = next.getTimeZoneTransition('next')
+    }
+    return result
+  }),
 }

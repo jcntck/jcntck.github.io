@@ -1,0 +1,7 @@
+{
+  "environment": "Chromium desktop 1440x1000; synthetic local IndexedDB; controlled clock",
+  "openRules": 1000,
+  "visibleWeeklyBlocks": 200,
+  "loadAndProjectionMs": 2014,
+  "gestureAndFormMs": 562
+}

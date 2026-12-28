@@ -6,7 +6,7 @@ O Time Tracker 1.3.0 já permite planejar atividades por formulários, mas ainda
 
 ## Version
 
-`1.4.0` — versão alvo aprovada pelo titular na issue #17, sem comentários adicionais na consulta de 2026-12-28. Este planejamento mantém aplicação/lockfile em `1.3.0`; não seleciona a change em `.release.json`, não solicita tag nem publicação.
+`1.4.0` — versão alvo aprovada pelo titular na issue #17, sem comentários adicionais na consulta de 2026-12-28. A entrega documental de planejamento manteve aplicação/lockfile em `1.3.0`. Na implementação autorizada, pacote/lockfile e seleção de release passam a `1.4.0`; tag e publicação permanecem para o workflow após merge do titular.
 
 ## What Changes
 
@@ -32,7 +32,7 @@ O Time Tracker 1.3.0 já permite planejar atividades por formulários, mas ainda
 
 Afeta futuramente `TimeTrackerPage.tsx`, o retorno ao módulo em `src/app/App.tsx`, testes de rotas, `ScheduleManager.tsx`, novos componentes e projeções de apresentação dentro de `src/modules/time-tracker/`, e estilos do shell. Reutiliza `projectSchedule`, `overlapKeys`, `SchedulingService.prepare/execute`, `CivilTime`, Repository/IndexedDB e Drive (#13/#15/#16). Sem alteração esperada do schema persistido ou nova biblioteca de calendário; justificativa e limites no [design](design.md).
 
-Fontes: [visão](../../../docs/product/time-tracker/README.md), [regras](../../../docs/product/time-tracker/business-rules.md) (BR-010–020, BR-025, BR-059–062, BR-068–078), [domínio](../../../docs/product/time-tracker/domain-model.md), [fluxos](../../../docs/product/time-tracker/user-flows.md) (UF-02/03), specs vigentes e [contrato da #16](../../../docs/time-tracker-scheduling-contract.md). O [relatório 1.3.0](../../../docs/releases/1.3.0.md) comprova publicação; não comprova homologação funcional explícita. Essa homologação e um novo pedido para aplicar são pré-condições da implementação.
+Fontes: [visão](../../../docs/product/time-tracker/README.md), [regras](../../../docs/product/time-tracker/business-rules.md) (BR-010–020, BR-025, BR-059–062, BR-068–078), [domínio](../../../docs/product/time-tracker/domain-model.md), [fluxos](../../../docs/product/time-tracker/user-flows.md) (UF-02/03), specs vigentes e [contrato da #16](../../../docs/time-tracker-scheduling-contract.md). O [relatório 1.3.0](../../../docs/releases/1.3.0.md) registra publicação e homologação posterior: o titular respondeu “Sim, tudo certo” nesta sessão, em 2026-12-28, à pergunta explícita sobre testes em produção e liberação da 1.4.0. O pedido para aplicar e essa homologação satisfazem as pré-condições da implementação.
 
 Fora do escopo: #18–20, Google Calendar, relatórios, apontamentos faltantes, realocação automática/cascata, modo mensal/anual, drag/resize obrigatório no celular e cópia visual de terceiros. Não cria serviços pagos.
 

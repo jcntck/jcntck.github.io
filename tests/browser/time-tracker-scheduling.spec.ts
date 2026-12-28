@@ -73,6 +73,7 @@ test('planeja, revisa, remarca e cancela com histórico e refresh offline', asyn
   await page.getByLabel('De', { exact: true }).fill('2027-01-01'); await page.getByLabel('Até', { exact: true }).fill('2027-01-07')
   await page.getByRole('button', { name: 'Editar ocorrência', exact: true }).first().click()
   form = page.getByRole('form', { name: 'Formulário de planejamento' })
+  await form.getByLabel('Escopo', { exact: true }).selectOption('single')
   await form.getByLabel('Data', { exact: true }).fill('2027-01-03')
   await form.getByLabel('Início previsto').fill('12:00'); await form.getByLabel('Fim previsto').fill('13:00')
   await form.getByRole('button', { name: 'Revisar alteração', exact: true }).click(); await form.getByRole('button', { name: 'Confirmar alteração', exact: true }).click()

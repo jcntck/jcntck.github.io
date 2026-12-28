@@ -46,7 +46,7 @@ function Shell({ modules = defaultModules }: { modules?: readonly HubModule[] })
     if (signedIn && destination.current) {
       const next = destination.current
       destination.current = null
-      if (modules.some(module => matches(module, next)) && next.startsWith('/') && !next.startsWith('//') && !next.includes(':')) navigate(next === '/time-tracker' ? '/time-tracker/activities' : next, { replace: true })
+      if (modules.some(module => matches(module, next)) && next.startsWith('/') && !next.startsWith('//') && !next.includes(':')) navigate(next === '/time-tracker' ? '/time-tracker/calendar' : next, { replace: true })
     }
   }, [personal, signedIn, location.pathname, navigate, modules])
 
