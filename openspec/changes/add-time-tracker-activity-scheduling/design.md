@@ -35,6 +35,8 @@ Não copiar nome/categoria/critério/flexibilidade como fonte de verdade no plan
 
 Snapshots armazenam apenas configurações e fatos explícitos, não listas de ocorrências projetadas. O custo cresce por edição, não por dia de uma série aberta. Não compactar histórico nesta entrega. A unidade única torna criação de exceção e alteração de regra indivisíveis e permite reutilizar a mescla por registro. Duas edições concorrentes do mesmo planejamento, mesmo em datas distintas, exigirão resolução explícita; planejamentos independentes continuam mescláveis.
 
+Preservar o limite de upload de **4 MiB UTF-8** já documentado em `docs/time-tracker-storage-contract.md`. Medir o efeito de snapshots no documento e testar a falha por limite com dados locais/outbox preservados; não aumentar a cota técnica, truncar histórico ou remover recibos para acomodar a feature.
+
 Alternativa: registros independentes de versão e exceção diminuiriam conflitos entre datas, mas exigiriam novas políticas de mescla entre segmentos, cortes e exceções. O agregado reduz esse risco na infraestrutura atual. Uma tabela por ocorrência futura viola a projeção dinâmica aprovada.
 
 ### 2. Identidade de ocorrência e contrato de consulta
@@ -151,7 +153,7 @@ Complementar com falha atômica, no-op, baseline alterada somente por sync, alte
 ## Migration Plan
 
 1. Quando o usuário pedir aplicação da proposta, confirmar `dev`, alvo aprovado e evidência do aceite anterior. Implementar primeiro contratos/port/projetor e depois comandos, codec/dependências e UI. Não adicionar uma feature de versão diferente.
-2. Aceitar documentos 1.1/1.2 sem `schedule`, sem regravar apenas por abrir. Fazer round-trip de extras, outbox, base e recuperação. Atualizar o contrato de armazenamento em `docs/architecture/` e índice `docs/README.md` na implementação, sem antecipar tag documental.
+2. Aceitar documentos 1.1/1.2 sem `schedule`, sem regravar apenas por abrir. Fazer round-trip de extras, outbox, base e recuperação. Atualizar `docs/time-tracker-storage-contract.md`, acrescentar `docs/time-tracker-scheduling-contract.md` e seus links em `docs/README.md` na implementação, sem antecipar tag documental.
 3. Em dev, alinhar `package.json`, campos correspondentes do lockfile e seleção `.release.json` somente à change 1.3.0. Preparar relatório `docs/releases/1.3.0.md` com roteiro, resultados e limitações reais.
 4. Executar em Node 22 `npm ci`, lint, tipos, testes, check de release, build, Playwright e OpenSpec estrito. Abrir imediatamente PR dev → main e fornecer teste local com `npm run dev -- --host 127.0.0.1`, rota Planejamentos, exemplos de recorrência/escopos, refresh e sincronização. Nenhum teste exige credenciais no repositório.
 5. Cada fix relatado da aplicação após essa entrega incrementa patch em pacote, lockfile e `## Version` da change e atualiza as evidências no mesmo PR. Aguardar merge exclusivo do titular; não criar tag antecipada, não habilitar auto-merge.

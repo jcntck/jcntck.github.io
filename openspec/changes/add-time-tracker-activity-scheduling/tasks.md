@@ -7,7 +7,7 @@ Todas as caixas abaixo pertencem à implementação futura. Nenhuma foi executad
 - [ ] 1.1 Confirmar pedido de aplicação, branch `dev`, alvo `1.3.0` e aceite anterior em `docs/releases/1.2.2.md`; verificar com `git status`, `git branch --show-current` e leitura das evidências, preservando arquivos locais alheios à change.
 - [ ] 1.2 Definir tipos do agregado `schedule`, snapshots, segmentos, exceções e chave `{scheduleId, ruleId, nominalDate}` conforme design; verificar fixtures tipadas de eventual, série dividida e exceção sem materializar ocorrências.
 - [ ] 1.3 Criar o port CivilTime e adapter com `@js-temporal/polyfill` fixado no lockfile, composto em `hub.ts`; verificar instalação em Node 22, typecheck e teste de arquitetura sem import de adapter no domínio/aplicação.
-- [ ] 1.4 Documentar contrato temporal e de identidade em `docs/architecture/`, com link no índice `docs/README.md`; conferir exemplos de Daily Task sem duração, fuso persistido e instantes UTC contra as fixtures.
+- [ ] 1.4 Documentar contrato temporal e de identidade em `docs/time-tracker-scheduling-contract.md`, com link no índice `docs/README.md`; conferir exemplos de Daily Task sem duração, fuso persistido e instantes UTC contra as fixtures.
 
 ## 2. Projetar recorrências e intervalos
 
@@ -27,7 +27,7 @@ Todas as caixas abaixo pertencem à implementação futura. Nenhuma foi executad
 - [ ] 3.5 Aplicar validações estruturais e temporais em todos os caminhos de commit, recepção, mescla e resolução usando a mesma composição de dependências; testar regra/segmento/referência inválidos sem gravação ou publicação parcial.
 - [ ] 3.6 Exercitar transação real no IndexedDB com snapshots e outbox, falha local e baseline que mudou somente por metadados versus alteração real; verificar atomicidade, rascunho recuperável na mesma conta, refresh e regressão do fix 1.2.2.
 - [ ] 3.7 Exercitar adapters de teste de Drive e conflito: séries independentes mesclam, divergência da mesma série bloqueia, cópia antiga não elimina cancelamento e resolução conserva recuperação; verificar reenvio após resposta perdida sem duplicação.
-- [ ] 3.8 Atualizar documentação do armazenamento com formato, compatibilidade de clientes, limites de consulta e comportamento de conflito; conferir os exemplos com os testes de codec/transação do grupo.
+- [ ] 3.8 Atualizar `docs/time-tracker-storage-contract.md` com formato, compatibilidade de clientes e comportamento de conflito; conferir exemplos com testes de codec/transação e medir crescimento por edição, preservando o limite de 4 MiB com erro recuperável sem truncamento.
 
 ## 4. Conectar proteções de atividades
 
