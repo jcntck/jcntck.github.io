@@ -1,0 +1,12 @@
+{
+  "runId": 52615854852,
+  "attempt": 1,
+  "sha": "7575553f7584548f3fb85a696188b9c49cdfa36c",
+  "url": "https://github.com/jcntck/jcntck.github.io/actions/runs/52615854852/attempts/1",
+  "jobId": 162817728160,
+  "conclusion": "cancelled",
+  "startedAt": "2026-12-29T21:18:24Z",
+  "completedAt": "2026-12-29T21:33:39Z",
+  "observation": "Slow APT downloads of system dependencies/fonts continued until cancellation, around the configured 15-minute job limit. Browser tests did not execute; release tag and deployment jobs were skipped.",
+  "recovery": "Re-run of the cancelled validation job on the same SHA, preserving every validation and deployment gate; no workflow or application modification."
+}
