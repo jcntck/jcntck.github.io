@@ -1,3 +1,4 @@
+import { formatDate } from '../../../shared/presentation/date-time'
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 import type { CivilTime } from '../domain/civil-time'
 import type { Occurrence } from '../domain/scheduling'
@@ -89,7 +90,7 @@ export function TimeGrid({ days, zone, time, now, wide, disabled, scroll, onScro
       <div className="calendar-grid-head" style={{ gridTemplateColumns: `52px repeat(${days.length}, minmax(0, 1fr))` }}><span>Hora</span>{days.map(day => <span key={day.date} aria-current={day.date === dayToday ? 'date' : undefined}>{new Date(`${day.date}T12:00:00Z`).toLocaleDateString('pt-BR', { timeZone: 'UTC', weekday: 'short', day: '2-digit', month: '2-digit' })}</span>)}</div>
       <div className="calendar-grid-body"><div className="calendar-ruler" aria-hidden="true">{Array.from({ length: 25 }, (_, hour) => <span key={hour} style={{ top: `${hour / 24 * 100}%` }}>{hour === 24 ? '24:00' : clockTime(hour * 60)}</span>)}</div>
         <div className="calendar-board" ref={board} style={{ gridTemplateColumns: `repeat(${days.length}, minmax(0, 1fr))` }} onPointerMove={move} onPointerUp={finish} onPointerCancel={cancel} onLostPointerCapture={() => { if (gesture.current) cancel() }}>
-          {days.map(day => <div key={day.date} className="calendar-day-column" data-date={day.date} aria-label={`Horários de ${day.date}`} onPointerDown={event => start(event, day.date, 'select')}>
+          {days.map(day => <div key={day.date} className="calendar-day-column" data-date={day.date} aria-label={`Horários de ${formatDate(day.date)}`} onPointerDown={event => start(event, day.date, 'select')}>
             {day.transitions.map(t => <div key={t.instant} className="calendar-transition" style={{ top: `${Math.min(t.beforeMinute, t.afterMinute) / 1440 * 100}%`, height: `${Math.abs(t.deltaMinutes) / 1440 * 100}%` }}><span>{t.deltaMinutes > 0 ? 'Salto de fuso' : 'Hora repetida · dois offsets'}</span></div>)}
             {day.fragments.map(f => occurrence(f, day))}
             {day.date === dayToday && <div className="calendar-now-line" aria-label={`Horário atual ${clockTime(minuteNow)}`} style={{ top: `${minuteNow / 1440 * 100}%` }}/>}
@@ -98,6 +99,6 @@ export function TimeGrid({ days, zone, time, now, wide, disabled, scroll, onScro
         </div>
       </div>
     </div>
-    <p role="status" className="calendar-proposal-status">{preview ? `Proposta: ${preview.proposal.date}, ${preview.proposal.startTime} até ${preview.proposal.endTime}. Nenhuma alteração salva.` : ''}</p>
+    <p role="status" className="calendar-proposal-status">{preview ? `Proposta: ${formatDate(preview.proposal.date)}, ${preview.proposal.startTime} até ${preview.proposal.endTime}. Nenhuma alteração salva.` : ''}</p>
   </>
 }

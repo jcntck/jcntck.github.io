@@ -7,7 +7,7 @@ Permitir consultar e reorganizar visualmente o planejamento do Time Tracker em c
 ## ADDED Requirements
 
 ### Requirement: Consultar semana ou dia com navegação temporal
-O sistema SHALL apresentar semana de segunda a domingo e grade civil de 00:00 a 24:00 no desktop, e dia selecionado com seletor semanal no celular. SHALL oferecer períodos anterior/próximo, seleção de data e Hoje, preservando a data selecionada na mudança de layout e sem rolagem horizontal da página.
+O sistema SHALL apresentar semana de segunda a domingo e grade civil de 00:00 a 24:00 no desktop, e dia selecionado com seletor semanal no celular. SHALL ocupar toda a largura útil disponível no shell, sem teto fixo específico do módulo. SHALL oferecer períodos anterior/próximo, seleção de data e Hoje, preservando a data selecionada na mudança de layout e sem rolagem horizontal da página.
 
 #### Scenario: Abrir no desktop
 - **WHEN** o usuário abre o calendário em largura de desktop
@@ -38,7 +38,7 @@ O sistema SHALL consultar o planejamento vigente somente em janelas finitas, reu
 - **AND** a renderização do calendário não cria uma nova intenção de gravação
 
 ### Requirement: Identificar agora e próxima atividade prevista
-O sistema SHALL indicar data/hora e fuso exibidos, destacar Hoje e desenhar a linha da hora atual somente no dia correspondente quando visível. SHALL indicar o próximo Time Block por início futuro, com data, horário e horizonte consultado de até 366 dias, independentemente da semana aberta. Daily Tasks SHALL permanecer sem ordem horária artificial.
+O sistema SHALL destacar Hoje e desenhar a linha da hora atual somente no dia correspondente quando visível. SHALL indicar o próximo Time Block por início futuro, com data, horário e horizonte consultado de até 366 dias, independentemente da semana aberta. Daily Tasks SHALL permanecer sem ordem horária artificial.
 
 #### Scenario: Atualizar relógio e atravessar meia-noite
 - **WHEN** a hora muda, a aba retorna à visibilidade ou o relógio atravessa meia-noite
@@ -56,7 +56,7 @@ O sistema SHALL mostrar Daily Tasks acima da grade, associadas à sua data civil
 #### Scenario: Mostrar tarefas e blocos existentes
 - **WHEN** um dia tem tarefas diárias e blocos planejados
 - **THEN** tarefas aparecem na região própria, blocos mostram atividade e intervalo tracejado e nenhum dado factual de execução é inferido
-- **AND** conteúdos extensos continuam acessíveis por lista e detalhes, sem encobrir ações
+- **AND** conteúdos extensos continuam acessíveis por nomes completos, detalhes e editor, sem encobrir ações
 
 #### Scenario: Consultar tarefa em outro fuso
 - **WHEN** o dispositivo muda de fuso e uma tarefa possui data nominal 10/01 em outro fuso
@@ -143,7 +143,7 @@ O sistema SHALL manter temas claro/escuro, foco visível, nomes acessíveis, nav
 #### Scenario: Operar sem mouse nos dois temas
 - **WHEN** o usuário navega, cria, edita e cancela usando teclado ou toque
 - **THEN** alcança as ações, compreende datas/intervalos, encontra erros associados aos campos e retorna ao acionador ao fechar
-- **AND** a informação não depende só de cor, hover ou linhas visuais; a lista cronológica equivalente continua disponível
+- **AND** a informação não depende só de cor, hover ou linhas visuais; blocos e tarefas permitem acesso aos detalhes/editor por teclado, com consulta alternativa em Planejamentos e sem lista cronológica adicional visível
 
 #### Scenario: Abrir sem base e salvar sem Drive
 - **WHEN** o calendário não possui base utilizável ou há base inicializada sem conexão Drive
@@ -154,3 +154,24 @@ O sistema SHALL manter temas claro/escuro, foco visível, nomes acessíveis, nav
 - **WHEN** a gravação local falha, surge conflito ou a identidade muda com formulário aberto
 - **THEN** não há confirmação falsa ou alteração parcial, conflito bloqueia novas confirmações e dados/rascunhos da conta anterior deixam de aparecer
 - **AND** operações de consulta e edição do calendário não enviam a fila manual de outros módulos
+
+### Requirement: Selecionar fuso e apresentar ações responsivas
+O sistema SHALL usar select no fuso de referência do editor compartilhado, com opções válidas de nomes legíveis e identificadores exatos preservados. SHALL diferenciar visualmente ações principais e destrutivas pelos tokens dos temas, conservando textos, foco e operação por toque, sem exigir digitação de fusos.
+
+#### Scenario: Escolher fuso pelos dois pontos de entrada
+- **WHEN** o usuário cria ou edita pelo Calendário ou Planejamentos
+- **THEN** seleciona o fuso em lista, inclusive Horário de Brasília, UTC ou a zona já salva
+- **AND** revisão e consulta mostram datas/horas localizadas sem alterar dia civil, instante ou identificador persistido
+
+#### Scenario: Consultar resumo e ações em telas distintas
+- **WHEN** o usuário abre o módulo em tela ampla, celular ou com zoom
+- **THEN** a página usa a largura útil, os resumos antecedem os controles e ações preservam alvos/foco e quebra de linhas
+- **AND** não há lista extra de ações; os botões das ocorrências e os formulários continuam operáveis
+
+### Requirement: Destacar informações antes dos controles
+O sistema SHALL apresentar agora, próxima atividade e armazenamento/Drive acima dos controles, em cartões destacados. Datas e horários SHALL usar pt-BR e nomes legíveis de fuso quando necessários.
+
+#### Scenario: Ler informações localizadas sem identificador técnico
+- **WHEN** o usuário consulta o resumo, detalhes ou revisão de planejamento no fuso de São Paulo
+- **THEN** vê datas e horários localizados e “Horário de Brasília” quando o fuso é apresentado
+- **AND** não vê o identificador técnico no cabeçalho ou no texto das opções

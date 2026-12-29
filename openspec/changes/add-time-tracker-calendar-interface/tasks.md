@@ -1,6 +1,6 @@
-# Tasks — Calendar Interface 1.4.0
+# Tasks — Calendar Interface 1.4.1
 
-Planejamento da [issue #17](https://github.com/jcntck/jcntck.github.io/issues/17), sem implementação iniciada. Todas as caixas abaixo são trabalho futuro; existência dos artefatos não comprova suas verificações. Decisões D1–D7 e gates: [design](design.md). Requisitos: [calendário](specs/time-tracker-calendar/spec.md) e [integração](specs/time-tracker/spec.md).
+Acompanhamento da [issue #17](https://github.com/jcntck/jcntck.github.io/issues/17). Entrega inicial 1.4.0 no PR #30; patch de revisão 1.4.1 autorizado pelo pedido de correções do titular. Caixas concluídas exigem evidências; revisão, produção e homologação permanecem separadas. Decisões D1–D7 e gates: [design](design.md). Requisitos: [calendário](specs/time-tracker-calendar/spec.md) e [integração](specs/time-tracker/spec.md).
 
 ## 1. Condições para aplicar e preparar a entrega
 
@@ -30,10 +30,10 @@ Planejamento da [issue #17](https://github.com/jcntck/jcntck.github.io/issues/17
 - [x] 4.1 Integrar rota privada `/time-tracker/calendar`, submenu e entrada padrão coerente com retorno de login/raiz/fallback; verificar rotas direta/restaurada, sessão ausente/expirada, logout e preservação de destinos explícitos e das quatro seções atuais (AC-12).
 - [x] 4.2 Construir toolbar, semana segunda–domingo, grade de 24h, cabeçalhos e rolagem inicial/Hoje; verificar desktop com limites de mês/ano, navegação e scroll preservado em relógio/sync, incluindo reduced motion (AC-01/03).
 - [x] 4.3 Construir visão diária e seletor semanal por largura útil, com navegação diária/semanal e criação por formulário; verificar 390px, largura intermediária, transição de layout, data selecionada preservada e alvos de 44px sem overflow (AC-02/03/06).
-- [x] 4.4 Apresentar Daily Tasks acima da grade, Time Blocks tracejados, faixas/continuação e lista cronológica equivalente; verificar dados densos, títulos longos, blocos curtos, tarefa em outro fuso, avisos/offsets e ausência de preenchimento ou controles de execução #18 (AC-05/10/11).
+- [x] 4.4 Apresentar Daily Tasks acima da grade, Time Blocks tracejados, faixas/continuação e acesso por detalhes/editor (lista visível retirada na revisão 1.4.1); verificar dados densos, títulos longos, blocos curtos, tarefa em outro fuso, avisos/offsets e ausência de preenchimento ou controles de execução #18 (AC-05/10/11).
 - [x] 4.5 Integrar relógio/Hoje/linha atual e resumo de próxima previsão, com timers limpos e atualização em retorno à aba; verificar meia-noite, semana distante, não deslocamento espontâneo e cache sem polling remoto (AC-04).
 - [x] 4.6 Apresentar estados carregando, vazio, sem base, sem atividade elegível, pendência, erro e conflito com ações reais; verificar consulta quando utilizável, bloqueios de gravação, indicação local/remota e limpeza na troca de identidade (AC-12).
-- [x] 4.7 Aplicar tokens de tema, foco/nomes, controles sem dependência de hover/cor e lista acessível; verificar claro/escuro, zoom 200%, teclado completo e capturas desktop/celular; documentar layout/fluxos finais no contrato e roteiro de entrega (AC-01/02/11).
+- [x] 4.7 Aplicar tokens de tema, foco/nomes, controles sem dependência de hover/cor e acesso por detalhes/editor; verificar claro/escuro, zoom 200%, teclado completo e capturas desktop/celular; documentar layout/fluxos finais no contrato e roteiro de entrega (AC-01/02/11).
 
 ## 5. Interações desktop e alternativas de toque/teclado
 
@@ -58,6 +58,13 @@ Planejamento da [issue #17](https://github.com/jcntck/jcntck.github.io/issues/17
 - [ ] 7.2 Após merge exclusivo do titular, acompanhar Prod do commit final e conferir tag imutável `v<versão>`, seu SHA, `version.json` e URL real `https://jcntck.github.io/#/time-tracker/calendar`; registrar execuções/resultados e coerência da versão com a change efetivamente entregue.
 - [ ] 7.3 Registrar separadamente produção, teste real desktop/celular/Google/Drive entre dispositivos e homologação explícita, custos/cotas observados e eventuais testes não feitos; conferir estado da issue e Status real após ações externas sem atribuir a si alterações apenas verificadas. Não liberar #18 por inferência.
 
+## 8. Correções solicitadas pelo titular — 1.4.1
+
+- [x] 8.1 Alinhar alvo/pacote/lockfile a 1.4.1 e registrar os sete ajustes autorizados nas specs/design/contrato, preservando evidências históricas e mudanças locais alheias; verificar OpenSpec e release.
+- [x] 8.2 Usar toda a largura útil, destacar agora/próxima/Drive antes dos controles, remover lista de ações mantendo teclado/detalhes e avisos de inválidos, aplicar cores/responsividade pontuais também a módulos anteriores; verificar navegador amplo/celular, temas/zoom e capturas sintéticas (pedidos 1/2/5/6; AC-01/02/04/11/12).
+- [x] 8.3 Localizar datas/horas e nomes de fuso, usar select exato nos dois pontos de entrada do editor, preservar zonas/aliases e dias civis; verificar testes unitários e navegador, persistência/reabertura e regressão de Scheduling (pedidos 3/4/7; AC-05/08/09/12).
+- [ ] 8.4 Executar checks pertinentes, registrar resultados/roteiro/limitações em docs/releases/1.4.1.md, enviar ao mesmo PR #30 dev → main após checks locais, reler vínculo Closes #17 e acompanhar CI no SHA atual até término; nenhuma homologação, merge, deploy ou Status do Project presumido.
+
 ## Matriz de aceitação e verificações
 
 | Critério da #17 | Tarefas | Evidência exigida |
@@ -72,11 +79,11 @@ Planejamento da [issue #17](https://github.com/jcntck/jcntck.github.io/issues/17
 | AC-08 — clique/double click/toque/minutos | 3.1–3.2, 3.6, 5.3, 6.1 | Edição única 09:07–10:13 preservada; detalhes e ações disponíveis por teclado. |
 | AC-09 — escopo/cancelamento/histórico #16 | 3.3–3.4, 6.1 | Três escopos/corte/exceções, cancelamento confirmado e histórico recuperado após reload. |
 | AC-10 — sobreposição/overnight | 2.3, 3.4, 4.4, 5.2, 6.1 | Faixas acionáveis, aviso não bloqueante, adjacência, continuação e identidade única. |
-| AC-11 — temas/teclado/toque/formulário | 3.6, 4.4, 4.7, 5.4–5.5 | Claro/escuro, foco/retorno, zoom, toque sem arraste, lista textual e formulários. |
+| AC-11 — temas/teclado/toque/formulário | 3.6, 4.4, 4.7, 5.4–5.5 | Claro/escuro, foco/retorno, zoom, toque sem arraste, nomes completos, detalhes e formulários. |
 | AC-12 — salvar/reload/sem regressão | 3.5, 4.1, 4.6, 6.1–6.2 | IndexedDB real, base por conta, pendência/reconexão, erro/conflito, rotas e módulos atuais. |
 
 ## Workflow follow-up
 
 - Somente com pedido de arquivamento e gates cumpridos: sincronizar deltas preservando cenários anteriores, validar, mover a change com `.openspec.yaml`, ajustar links e `.release.json` para `archivedChanges`.
 - Entregar fechamento administrativo por PR documental em dev → main, sem novo incremento/tag/deploy nem alteração de `docs/release.json` apenas pelo arquivo; atualizar relatório/issue com evidências e decisão do titular e conferir ausência de change ativa indevida.
-- Acesso ao Status do Projeto MyHub continua pendente neste planejamento: nenhum valor desse campo foi alterado ou confirmado. Leitura pública da issue mostrou somente status nativo `Backlog`, sem identificação do Project. Não marcar tarefa 1.2 concluída por comentário.
+- Acesso ao Status do Project MyHub continua pendente: nenhum valor desse campo foi alterado ou confirmado pelo agente. A leitura inicial mostrou status nativo `Backlog`; na entrega 1.4.0 foi verificada mudança externa para `In progress`, sem identificação do Project. A tarefa 1.2 registra essa limitação conforme sua alternativa explícita; não representa mutação realizada nem conclusão por comentário.

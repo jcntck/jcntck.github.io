@@ -1,3 +1,4 @@
+import { formatDateTime } from '../../shared/presentation/date-time'
 import { CalendarPage } from './CalendarPage'
 import { ScheduleManager } from './ScheduleManager'
 import { ActivityCatalog } from './ActivityCatalog'
@@ -66,8 +67,8 @@ export function TimeTrackerPage() {
         {state.connected&&<button disabled={state.phase==='syncing'||!!state.conflict} onClick={()=>void controller.retry()}>{state.phase==='error'?'Tentar novamente':'Conferir sincronização'}</button>}
       </div>
       {state.snapshot&&<DriveFileLink fileId={state.snapshot.fileId} webViewLink={state.snapshot.webViewLink}>Abrir documento do Time Tracker</DriveFileLink>}
-      {state.lastRemoteReadAt&&<p>Última leitura do Drive: <time dateTime={state.lastRemoteReadAt}>{new Date(state.lastRemoteReadAt).toLocaleString('pt-BR')}</time></p>}
-      {state.lastConfirmedAt&&<p>Última gravação confirmada: <time dateTime={state.lastConfirmedAt}>{new Date(state.lastConfirmedAt).toLocaleString('pt-BR')}</time></p>}
+      {state.lastRemoteReadAt&&<p>Última leitura do Drive: <time dateTime={state.lastRemoteReadAt}>{formatDateTime(state.lastRemoteReadAt)}</time></p>}
+      {state.lastConfirmedAt&&<p>Última gravação confirmada: <time dateTime={state.lastConfirmedAt}>{formatDateTime(state.lastConfirmedAt)}</time></p>}
     </section>
     {state.conflict&&<ConflictPanel key={state.conflict.remote.document.revision} conflict={state.conflict}/>}
     <p className="page-description">Os dados são salvos neste navegador e sincronizados com autorização válida enquanto este módulo está aberto. Antes de trocar de dispositivo, aguarde a confirmação no Drive e confira a sincronização no próximo. Após recarregar, reconecte o Drive. Use o Calendário para planejar a rotina. Apontamentos serão adicionados na próxima etapa.</p>

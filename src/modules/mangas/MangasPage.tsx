@@ -98,7 +98,7 @@ export function MangasPage() {
     {removed && <Notice tone={state.pending || section.items.some(item => item.id === removed.id) ? 'warning' : 'success'} eventKey={`${removed.id}:${state.syncPhase}:${!!state.pending}`} message={`${removed.title}: ${section.items.some(item => item.id === removed.id) ? 'a versão do Drive foi adotada.' : confirmed.some(item => item.id === removed.id) || state.pending ? 'removida localmente; pendente de sincronização.' : state.syncPhase === 'synced' ? 'remoção confirmada no Drive.' : 'removida da biblioteca local.'}`} />}
     {deleting && <dialog ref={deletionDialog} className="delete-dialog" aria-labelledby="delete-title" onCancel={() => { setDeleting(null); deletionTrigger.current?.focus() }} onClose={() => { setDeleting(null); deletionTrigger.current?.focus() }}>
       <h2 id="delete-title">Excluir {deleting.title}?</h2><p>A remoção fica salva localmente e pendente de sincronização com o Drive.</p>
-      <div className="connection-actions"><button autoFocus className="manga-secondary" onClick={() => deletionDialog.current?.close()}>Cancelar</button><button className="manga-primary" disabled={!canEdit} onClick={() => {
+      <div className="connection-actions"><button autoFocus className="manga-secondary" onClick={() => deletionDialog.current?.close()}>Cancelar</button><button className="action-danger manga-secondary" disabled={!canEdit} onClick={() => {
         if (!hub.auth.isValid() || !canEdit) return
         const value = cloud.pendingSection('modules', 'mangas') ?? cloud.getSnapshot().snapshot?.document.modules.mangas
         const current = readSection(value)

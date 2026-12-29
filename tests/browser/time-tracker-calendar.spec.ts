@@ -6,10 +6,10 @@ const form = (page: Page) => page.getByRole('form', { name: 'Formulário de plan
 const calendar = (page: Page) => page.getByRole('region', { name: 'Calendário de planejamento', exact: true })
 async function disconnect(page: Page) { await page.evaluate(() => (window as unknown as { trackerTest: { disconnect(): void } }).trackerTest.disconnect()) }
 async function confirm(page: Page) { await form(page).getByRole('button', { name: 'Revisar alteração', exact: true }).click(); await form(page).getByRole('button', { name: 'Confirmar alteração', exact: true }).click(); await expect(form(page)).toHaveCount(0) }
-async function editFromAgenda(page: Page) {
-  if (!await page.locator('.calendar-agenda').evaluate(e => (e as HTMLDetailsElement).open)) await calendar(page).getByText('Lista acessível de ocorrências e ações', { exact: true }).click()
-  const day = page.getByRole('region', { name: 'Agenda de 2027-01-04', exact: true })
-  await day.locator('article').filter({ has: page.getByText(/^Estudar$/, { exact: true }) }).filter({ hasText: /09:00–10:00|09:07–10:13/ }).getByRole('button', { name: 'Editar ocorrência', exact: true }).first().click()
+async function editFromBlock(page: Page) {
+  const block = page.locator('.calendar-day-column[data-date="2027-01-04"] .calendar-block-main').filter({ hasText: /09:00–10:00|09:07–10:13/ }).first()
+  await block.focus(); await page.keyboard.press('Enter')
+  await page.getByRole('region', { name: 'Detalhes da ocorrência', exact: true }).getByRole('button', { name: 'Editar ocorrência', exact: true }).click()
 }
 
 test('consulta semanal/diária, tarefas, relógio, temas e navegação sem gravar', async ({ page, context }, testInfo) => {
@@ -46,13 +46,13 @@ test('consulta semanal/diária, tarefas, relógio, temas e navegação sem grava
     await page.getByLabel('Data selecionada').fill('2027-01-06')
     await page.setViewportSize({ width: 760, height: 1000 })
     await expect(page.locator('.calendar-day-column')).toHaveCount(1)
-    await expect(page.getByRole('button', { name: 'Selecionar 2027-01-06', exact: true })).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.getByRole('button', { name: 'Selecionar 06/01/2027', exact: true })).toHaveAttribute('aria-pressed', 'true')
   }
 })
 
 test('edita por minuto, exige escopo, cancela com histórico e restaura offline', async ({ page, context }) => {
   await setup(page, context); await disconnect(page)
-  await editFromAgenda(page)
+  await editFromBlock(page)
   await expect(form(page).getByLabel('Escopo', { exact: true })).toHaveValue('')
   await form(page).getByLabel('Escopo', { exact: true }).selectOption('single')
   await form(page).getByLabel('Início previsto').fill('09:07'); await form(page).getByLabel('Fim previsto').fill('10:13')
@@ -60,12 +60,12 @@ test('edita por minuto, exige escopo, cancela com histórico e restaura offline'
   const state = await local(page)
   expect(Object.values(state.document!.records).filter(r => r.kind === 'schedule').some(r => latest(r).exceptions.some(e => e.startTime === '09:07' && e.endTime === '10:13'))).toBe(true)
   await page.reload(); await expect(page.getByRole('heading', { name: 'Calendário', exact: true })).toBeVisible()
-  await editFromAgenda(page)
+  await editFromBlock(page)
   const before = (await local(page)).document!.records
   await form(page).getByRole('button', { name: 'Cancelar ocorrência', exact: true }).click()
   await form(page).getByRole('button', { name: 'Cancelar', exact: true }).click()
   expect((await local(page)).document!.records).toEqual(before)
-  await editFromAgenda(page)
+  await editFromBlock(page)
   await form(page).getByRole('button', { name: 'Cancelar ocorrência', exact: true }).click(); await confirm(page)
   expect(Object.values((await local(page)).document!.records).filter(r => r.kind === 'schedule').some(r => latest(r).exceptions.some(e => e.status === 'cancelled'))).toBe(true)
   await page.getByRole('link', { name: 'Planejamentos', exact: true }).click()
@@ -79,7 +79,7 @@ test('formulário único, escopos de série, baseline concorrente, teclado e rec
   const opener = page.getByRole('button', { name: 'Novo planejamento', exact: true })
   await opener.focus(); await page.keyboard.press('Enter'); await expect(form(page)).toBeVisible()
   await page.keyboard.press('Escape'); await expect(form(page)).toHaveCount(0); await expect(opener).toBeFocused()
-  await editFromAgenda(page)
+  await editFromBlock(page)
   const before = await local(page)
   const category = before.document!.records[`category:${id(1)}`]
   await save(page, [{ ...category, revision: id(999), payload: { name: 'Pessoal atualizado' } }])
@@ -91,7 +91,7 @@ test('formulário único, escopos de série, baseline concorrente, teclado e rec
   await expect(form(page).getByRole('alert')).toContainText('Os dados mudaram')
   await form(page).getByRole('button', { name: 'Recarregar base para revisar o rascunho' }).click()
   await confirm(page)
-  await editFromAgenda(page)
+  await editFromBlock(page)
   await form(page).getByLabel('Escopo', { exact: true }).selectOption('all')
   await form(page).getByLabel('Início previsto').fill('11:17'); await form(page).getByLabel('Fim previsto').fill('12:17'); await confirm(page)
   await connect(page)
@@ -202,11 +202,15 @@ test.describe('fuso de exibição com horário de verão', () => {
     await expect(day.locator('.calendar-resize')).toHaveCount(0)
     expect(await day.locator('.calendar-block-main').filter({ hasText: 'UTC-04:00' }).count()).toBeGreaterThan(0)
     expect(await day.locator('.calendar-block-main').filter({ hasText: 'UTC-05:00' }).count()).toBeGreaterThan(0)
+    const block = day.locator('.calendar-block-main').filter({ hasText: 'UTC-04:00' }).first()
+    await block.press('Enter')
+    const details = page.getByRole('region', { name: 'Detalhes da ocorrência', exact: true })
+    await expect(details).toContainText('180 min')
     await page.evaluate(() => { document.body.style.zoom = '2' })
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
-    await page.evaluate(() => { document.body.style.zoom = '1' })
-    await calendar(page).getByText('Lista acessível de ocorrências e ações', { exact: true }).click()
-    await expect(page.getByRole('region', { name: 'Agenda de 2027-11-07', exact: true })).toContainText('180 min')
+    await details.getByRole('button', { name: 'Editar ocorrência', exact: true }).click()
+    await expect(form(page)).toBeVisible()
+    await form(page).getByRole('button', { name: 'Cancelar', exact: true }).click()
   })
 })
 
@@ -261,4 +265,48 @@ test('orienta cadastro quando o gesto não encontra Time Block ativo', async ({ 
   await expect(page.getByRole('region', { name: 'Gerenciamento de atividades', exact: true })).toBeVisible()
   expect((await local(page)).document!.records).toEqual(baseline.document!.records)
   expect((await local(page)).outbox).toEqual(baseline.outbox)
+})
+
+
+test('revisão de layout: largura útil, resumos antes dos controles, datas locais e fuso por select', async ({ page, context }, testInfo) => {
+  await setup(page, context); await disconnect(page)
+  const desktop = testInfo.project.name === 'desktop'
+  if (desktop) await page.setViewportSize({ width: 2560, height: 1440 })
+  const geometry = await page.evaluate(() => {
+    const main = document.querySelector('main')!, workspace = document.querySelector('.calendar-page')!, summary = document.querySelector('.calendar-summary')!, toolbar = document.querySelector('.calendar-toolbar')!
+    const style = getComputedStyle(main)
+    return { available: main.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight), used: workspace.getBoundingClientRect().width, above: summary.getBoundingClientRect().bottom <= toolbar.getBoundingClientRect().top, overflow: document.documentElement.scrollWidth > innerWidth }
+  })
+  expect(Math.abs(geometry.available - geometry.used)).toBeLessThan(2)
+  expect(geometry.above).toBe(true); expect(geometry.overflow).toBe(false)
+  await expect(page.locator('.calendar-current')).toContainText('04/01/2027')
+  await expect(page.locator('.calendar-storage')).toContainText('Drive desconectado')
+  await expect(page.getByText('Lista acessível de ocorrências e ações', { exact: true })).toHaveCount(0)
+  const primary = page.getByRole('button', { name: 'Novo planejamento', exact: true })
+  expect(await primary.evaluate(e => getComputedStyle(e).backgroundColor !== getComputedStyle(document.querySelector('.calendar-summary-card')!).backgroundColor)).toBe(true)
+  await primary.click()
+  const zone = form(page).getByRole('combobox', { name: 'Fuso de referência' })
+  await expect(zone).toBeVisible()
+  await zone.selectOption({ label: 'Horário de Brasília' })
+  await form(page).getByLabel('Início previsto').fill('14:07'); await form(page).getByLabel('Fim previsto').fill('15:13')
+  await form(page).getByRole('button', { name: 'Revisar alteração', exact: true }).click()
+  const review = form(page).getByRole('region', { name: 'Revisar alteração' })
+  await expect(review).toContainText('04/01/2027'); await expect(review).toContainText('Horário de Brasília')
+  expect(await form(page).innerText()).not.toContain('America/Sao_Paulo')
+  await form(page).getByRole('button', { name: 'Confirmar alteração', exact: true }).click(); await expect(form(page)).toHaveCount(0)
+  const created = Object.values((await local(page)).document!.records).find(r => r.kind === 'schedule' && latest(r).segments.some(s => s.rule.pattern === 'once' && s.rule.startTime === '14:07'))!
+  expect(latest(created).segments[0].rule.zone).toBe('America/Sao_Paulo')
+  expect(await calendar(page).innerText()).not.toMatch(/America\/Sao_Paulo|2027-01-04/)
+  await page.screenshot({ path: testInfo.outputPath('layout-1.4.1.png'), fullPage: true })
+  await page.getByRole('link', { name: 'Planejamentos', exact: true }).click()
+  const row = page.getByRole('row').filter({ hasText: '14:07–15:13' })
+  await expect(row).toContainText('Horário de Brasília'); await expect(row).toContainText('04/01/2027')
+  await row.getByRole('button', { name: 'Editar série', exact: true }).click()
+  await expect(form(page).getByRole('combobox', { name: 'Fuso de referência' })).toHaveValue('America/Sao_Paulo')
+  await form(page).getByRole('button', { name: 'Cancelar', exact: true }).click()
+  for (const label of ['Atividades', 'Categorias']) {
+    await page.getByRole('link', { name: label, exact: true }).click()
+    expect(await page.locator('main').evaluate(e => getComputedStyle(e).maxWidth)).toBe('none')
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+  }
 })

@@ -48,7 +48,7 @@ async function createPlan(page: Page, pattern = 'daily', start = '09:00', end = 
   const form = page.getByRole('form', { name: 'Formulário de planejamento' })
   await form.getByRole('combobox', { name: 'Recorrência', exact: true }).selectOption(pattern)
   await form.getByLabel(pattern === 'once' ? 'Data' : 'Data inicial', { exact: true }).fill('2027-01-01')
-  await form.getByLabel('Fuso de referência').fill('UTC')
+  await form.getByLabel('Fuso de referência').selectOption('UTC')
   await form.getByLabel('Início previsto').fill(start); await form.getByLabel('Fim previsto').fill(end)
   await form.getByRole('button', { name: 'Revisar alteração', exact: true }).click()
   return form

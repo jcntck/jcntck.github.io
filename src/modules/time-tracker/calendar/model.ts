@@ -1,3 +1,4 @@
+import { formatDate, timeZoneLabel } from '../../../shared/presentation/date-time'
 import type { CivilTime } from '../domain/civil-time'
 import type { RecordVersion } from '../domain/model'
 import { latest, overlapKeys, projectSchedule, scheduleData, type Occurrence } from '../domain/scheduling'
@@ -108,8 +109,8 @@ export function changeProposal(o: Occurrence, mode: 'move' | 'start' | 'end', da
   return { date: a.date, startTime: a.time, endTime: b.time, zone: o.zone }
 }
 export function occurrenceLabel(o: Occurrence, time: CivilTime, displayZone?: string) {
-  const original = `${o.date} · ${o.startTime ? `${o.startTime}–${o.endTime}${o.endTime! < o.startTime ? ' (dia seguinte)' : ''}` : 'Tarefa diária, sem duração prevista'} · ${o.zone}`
+  const original = `${formatDate(o.date)} · ${o.startTime ? `${o.startTime}–${o.endTime}${o.endTime! < o.startTime ? ' (dia seguinte)' : ''}` : 'Tarefa diária, sem duração prevista'} · ${timeZoneLabel(o.zone)}`
   if (!o.start || !o.end) return original
   const a = time.at(o.start, displayZone ?? o.zone), b = time.at(o.end, displayZone ?? o.zone)
-  return `${original} · Exibição: ${a.date} ${a.time} UTC${a.offset} até ${b.date} ${b.time} UTC${b.offset} · ${(Date.parse(o.end) - Date.parse(o.start)) / 60000} min${o.adjusted ? ' · ajuste de fuso aplicado' : ''}`
+  return `${original} · Exibição: ${formatDate(a.date)} ${a.time} UTC${a.offset} até ${formatDate(b.date)} ${b.time} UTC${b.offset} · ${(Date.parse(o.end) - Date.parse(o.start)) / 60000} min${o.adjusted ? ' · ajuste de fuso aplicado' : ''}`
 }
