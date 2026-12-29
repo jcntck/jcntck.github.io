@@ -1,6 +1,6 @@
-# Calendário do Time Tracker — 1.4.0
+# Calendário do Time Tracker — 1.4.1
 
-Contrato da [change Calendar Interface](../openspec/changes/add-time-tracker-calendar-interface/proposal.md), [issue #17](https://github.com/jcntck/jcntck.github.io/issues/17). A disponibilidade da versão e as evidências estão no [relatório de entrega](releases/1.4.0.md); este documento não declara publicação ou homologação por si só.
+Contrato da [change Calendar Interface](../openspec/changes/add-time-tracker-calendar-interface/proposal.md), [issue #17](https://github.com/jcntck/jcntck.github.io/issues/17). A disponibilidade da versão e as evidências estão no [relatório de entrega](releases/1.4.1.md); este documento não declara publicação ou homologação por si só.
 
 ## Consulta e navegação
 
@@ -8,17 +8,19 @@ Calendário é a entrada privada padrão de Time Tracker em `/#/time-tracker/cal
 
 Com pelo menos 840px de largura útil, o calendário mostra segunda a domingo com grade civil de 00:00 a 24:00. Abaixo desse limite mostra um dia e seletor semanal. A largura útil considera a sidebar; o breakpoint do shell permanece independente. A data selecionada é preservada ao mudar de layout. Controles anterior/próximo mudam semana ou dia; o seletor móvel também permite mudar a semana. Hoje retorna à data atual e aproxima a grade da hora atual menos uma hora. Relógio, sincronização e consulta não deslocam a rolagem espontaneamente.
 
+A página ocupa toda a largura útil do shell. Cartões com agora, próxima previsão e estado do Drive ficam acima dos controles, com destaque próprio. Ações usam cores dos tokens existentes, foco e alvos de toque; telas pequenas reorganizam cartões e botões sem overflow.
+
 Daily Tasks ficam acima da grade, na data civil de origem e com indicação de seu fuso, sem intervalo ou duração fictícios. Blocos previstos têm borda tracejada. Não há preenchimento de execução, check-in/out, quick actions ou relatórios nesta entrega.
 
 A próxima previsão é o Time Block válido com menor início futuro, com desempate estável por referência. A busca independe da semana aberta e tem horizonte explícito de 366 dias. Daily Tasks não recebem ordem horária artificial; um bloco em andamento não é anunciado como execução real. O resultado é mantido em cache até seu início, mudança de dia/base/zona ou retorno da aba. Sem candidato, a mensagem explicita o horizonte consultado.
 
 ## Horários, identidade e fuso
 
-A grade usa o fuso IANA do dispositivo, identificado no cabeçalho. Detalhes e editor conservam data, horários e fuso originais. Mudança de fuso do dispositivo só altera a apresentação. Time Blocks são posicionados por seus instantes absolutos; tarefas são agrupadas por data de origem mesmo entre fusos distantes.
+A grade usa internamente o fuso do dispositivo; não mostra o identificador técnico no cabeçalho. Datas e horários são apresentados em pt-BR; nomes de fuso são legíveis, com “Horário de Brasília” para São Paulo. O editor compartilhado usa select de fusos válidos, preservando o identificador da zona já salva. Detalhes e editor conservam data, horários e fuso originais. Mudança de fuso do dispositivo só altera a apresentação. Time Blocks são posicionados por seus instantes absolutos; tarefas são agrupadas por data de origem mesmo entre fusos distantes.
 
 Um bloco que cruza meia-noite tem fragmentos nos dias interceptados; todos abrem a mesma ocorrência. Setas e rótulos indicam continuação; apenas bordas reais admitem resize. Intervalos adjacentes não conflitam. Sobreposições positivas são distribuídas em faixas e recebem aviso textual sem impedir confirmação ou deslocar outro planejamento.
 
-A grade civil conserva 24 horas nos dias com DST: salto recebe hachura e repetição tem subfaixas por offset. Fragmentos nas transições permanecem monotônicos e vinculados à mesma referência. A lista e os detalhes mostram intervalo completo, offsets e duração absoluta. Gestos são desabilitados na coluna com transição e o formulário aplica a resolução já aprovada em Scheduling. Ocorrência inválida recebe indicação para correção, sem inventar duração.
+A grade civil conserva 24 horas nos dias com DST: salto recebe hachura e repetição tem subfaixas por offset. Fragmentos nas transições permanecem monotônicos e vinculados à mesma referência. Os detalhes mostram intervalo completo, offsets e duração absoluta. Gestos são desabilitados na coluna com transição e o formulário aplica a resolução já aprovada em Scheduling. Ocorrência inválida recebe indicação para correção, sem inventar duração.
 
 ## Criar, editar e confirmar
 
@@ -26,7 +28,7 @@ Novo planejamento funciona por teclado e toque e usa somente atividades cadastra
 
 No desktop, clique/arraste em área vazia seleciona intervalo de pelo menos 15 minutos; arraste inverso é normalizado. Movimento encaixa o novo início em 15 minutos e preserva duração absoluta. Resize encaixa apenas a borda manipulada, conservando os minutos exatos da outra. Exemplo: 09:07–10:13 movido para 10:00 propõe 10:00–11:06. O formulário sempre permite precisão de minuto. Fim anterior ao início indica dia seguinte; iguais são inválidos.
 
-Soltar o ponteiro abre formulário com proposta, sem gravar. Escape, perda de captura, navegação, mudança de layout/base/zona/identidade descartam o gesto. Intervalo incompatível com a regra de Scheduling exige ajuste por formulário. Clique no bloco desktop mostra detalhes; double click abre uma única edição. Toque abre o editor diretamente. Lista cronológica oferece todas as ações sem depender de gestos ou hover.
+Soltar o ponteiro abre formulário com proposta, sem gravar. Escape, perda de captura, navegação, mudança de layout/base/zona/identidade descartam o gesto. Intervalo incompatível com a regra de Scheduling exige ajuste por formulário. Clique no bloco desktop mostra detalhes; double click abre uma única edição. Toque abre o editor diretamente. Os blocos e tarefas têm nomes completos e são acionáveis por teclado; detalhes e editor oferecem as ações sem exigir gestos ou hover. A lista expansível de ações foi retirada por solicitação do titular; Planejamentos conserva a consulta alternativa.
 
 O editor é compartilhado com Planejamentos. Edição de recorrência exige escopo explícito: somente esta; esta e futuras; todas as planejadas aplicáveis. Revisão mostra corte, configuração e exceções preservadas; quinzenal/mensal pedem revisar âncora/dia. Cancelar ocorrência é individual e exige confirmação contextual; cancelamentos continuam em Planejamentos. Encerrar série continua disponível nessa área.
 
@@ -34,7 +36,7 @@ Somente Confirmar alteração chama o comando de gravação. Antes disso, o cand
 
 ## Acesso, estados e sincronização
 
-Formulários têm nomes, foco inicial e de retorno, Escape, Tab contido e erros associados à configuração. Controles móveis têm alvos de 44px; a lista textual atende blocos muito curtos/estreitos, teclado e leitores de tela. Tema e foco usam os tokens existentes; cor não é a única indicação de conflito, seleção ou horário.
+Formulários têm nomes, foco inicial e de retorno, Escape, Tab contido e erros associados à configuração. Controles móveis têm alvos de 44px; nomes completos nos botões, detalhes/editor e a consulta em Planejamentos mantêm acesso a blocos curtos/estreitos e leitores de tela. Tema e foco usam os tokens existentes; cor não é a única indicação de conflito, seleção ou horário.
 
 Sem base, a página orienta Sincronização e não cria documento. Com base local, salva sem autorização Drive e informa pendência; confirmação remota é distinta do salvamento local. Erro/conflito impede as ações aplicáveis sem descartar a leitura utilizável. Logout ou troca de conta remove conteúdo e rascunhos antigos.
 

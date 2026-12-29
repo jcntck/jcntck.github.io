@@ -29,7 +29,7 @@ test('consulta semanal/diária, tarefas, relógio, temas e navegação sem grava
   for (const theme of ['escuro', 'claro']) {
     await page.getByRole('button', { name: `Usar tema ${theme}` }).click()
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
-    await page.screenshot({ path: testInfo.outputPath(`calendario-${theme}.png`), fullPage: true })
+    await page.screenshot({ path: testInfo.outputPath(`calendario-${theme}.png`), fullPage: true, animations: 'disabled' })
   }
   const scrollBeforeTick = await page.locator('.calendar-scroll').evaluate(e => e.scrollTop)
   if (!desktop) {
@@ -297,7 +297,7 @@ test('revisão de layout: largura útil, resumos antes dos controles, datas loca
   const created = Object.values((await local(page)).document!.records).find(r => r.kind === 'schedule' && latest(r).segments.some(s => s.rule.pattern === 'once' && s.rule.startTime === '14:07'))!
   expect(latest(created).segments[0].rule.zone).toBe('America/Sao_Paulo')
   expect(await calendar(page).innerText()).not.toMatch(/America\/Sao_Paulo|2027-01-04/)
-  await page.screenshot({ path: testInfo.outputPath('layout-1.4.1.png'), fullPage: true })
+  await page.screenshot({ path: testInfo.outputPath('layout-1.4.1.png'), fullPage: true, animations: 'disabled' })
   await page.getByRole('link', { name: 'Planejamentos', exact: true }).click()
   const row = page.getByRole('row').filter({ hasText: '14:07–15:13' })
   await expect(row).toContainText('Horário de Brasília'); await expect(row).toContainText('04/01/2027')
