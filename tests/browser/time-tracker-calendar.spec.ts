@@ -240,3 +240,25 @@ test('mede navegação e gesto com 200 blocos semanais e 1.000 regras abertas', 
   const measurement = { environment: 'Chromium desktop 1440x1000; synthetic local IndexedDB; controlled clock', openRules: 1000, visibleWeeklyBlocks: 200, loadAndProjectionMs: loadMs, gestureAndFormMs: gestureMs }
   console.info(JSON.stringify(measurement)); await testInfo.attach('calendar-load-measurement', { body: JSON.stringify(measurement, null, 2), contentType: 'application/json' })
 })
+
+
+test('orienta cadastro quando o gesto não encontra Time Block ativo', async ({ page, context }) => {
+  await setup(page, context); await disconnect(page)
+  const state = await local(page), activity = state.document!.records[`activity:${id(2)}`]
+  await save(page, [{ ...activity, revision: id(9000), payload: { ...activity.payload, status: 'Completed', completedAt: '2027-01-04T12:00:00.000Z' } }])
+  const baseline = await local(page)
+  // The time selector is desktop-only; expose the same constrained editor request
+  // through its real gesture on a sufficiently wide viewport in both projects.
+  await page.setViewportSize({ width: 1440, height: 1000 })
+  await expect(page.locator('.calendar-day-column')).toHaveCount(7)
+  const scroll = page.locator('.calendar-scroll'); await scroll.scrollIntoViewIfNeeded(); await scroll.evaluate(e => { e.scrollTop = 400 })
+  const column = await page.locator('.calendar-day-column[data-date="2027-01-04"]').boundingBox()
+  const x = column!.x + column!.width / 2, y = column!.y + 11 * 64
+  await page.mouse.move(x, y); await page.mouse.down(); await page.mouse.move(x, y + 32, { steps: 4 }); await page.mouse.up()
+  await expect(form(page).getByRole('status')).toContainText('Nenhuma atividade ativa compatível')
+  await expect(form(page).getByRole('button', { name: 'Revisar alteração', exact: true })).toBeDisabled()
+  await form(page).getByRole('link', { name: 'Abrir Atividades', exact: true }).click()
+  await expect(page.getByRole('region', { name: 'Gerenciamento de atividades', exact: true })).toBeVisible()
+  expect((await local(page)).document!.records).toEqual(baseline.document!.records)
+  expect((await local(page)).outbox).toEqual(baseline.outbox)
+})

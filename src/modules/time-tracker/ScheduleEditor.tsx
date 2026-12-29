@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { Link } from 'react-router-dom'
 import { useHub } from '../../shared/session/hooks'
 import type { Document, RecordVersion } from './domain/model'
 import { latest, overlapKeys, projectSchedule, resolveOccurrence, scheduleData, type Occurrence, type Pattern, type Rule } from './domain/scheduling'
@@ -39,6 +40,7 @@ export function ScheduleEditor({ request, onClose }: { request: EditorRequest; o
   const [review, setReview] = useState<{ command: ScheduleCommand; candidate?: RecordVersion; rows: Occurrence[]; conflicts: Set<string>; conflictNames: string[]; cutoff: string }>()
   const formHeading = useRef<HTMLHeadingElement | null>(null), dialog = useRef<HTMLDialogElement | null>(null)
   useEffect(() => { const node = dialog.current; node?.showModal?.(); formHeading.current?.focus(); return () => { node?.close?.() } }, [])
+  const eligible = activities.filter(a => a.id === activityId || a.payload.status === 'Active' && (!request.modality || a.payload.modality === request.modality))
   const selectedActivity = records[`activity:${activityId}`], block = selectedActivity?.payload.modality === 'Time Block'
   const disabled = !catalog || !!status.conflict || status.local === 'error' || status.phase === 'error' && ['invalid', 'unsupported', 'ambiguous'].includes(status.errorCode ?? '')
   function close() { dialog.current?.close?.(); onClose(); if (initial.opener?.isConnected) initial.opener.focus(); else document.getElementById('calendar-heading')?.focus() }
@@ -84,8 +86,9 @@ export function ScheduleEditor({ request, onClose }: { request: EditorRequest; o
   }} onCancel={event => { event.preventDefault(); if (!busy) close() }}>
 <form className="catalog-form schedule-form" aria-label="Formulário de planejamento" onSubmit={e => { e.preventDefault(); if (review) void save(); else preview() }}>
       <h3 id="schedule-editor-title" tabIndex={-1} ref={formHeading}>{form.action === 'cancel' ? 'Confirmar cancelamento ou encerramento' : form.row ? 'Editar planejamento' : 'Novo planejamento'}</h3>
+      {!eligible.length && <p role="status">Nenhuma atividade ativa compatível. <Link to="/time-tracker/activities" onClick={close}>Abrir Atividades</Link> para cadastrar ou reativar {request.modality === 'Time Block' ? 'um bloco de horário' : 'uma atividade'} antes de planejar.</p>}
       <fieldset disabled={busy || !!review} aria-describedby={error ? 'schedule-form-error' : undefined}><legend>Configuração do planejamento</legend>
-        <label>Atividade <select value={activityId} disabled={!!form.row} onChange={e => setActivityId(e.target.value)} required><option value="" disabled>Escolha uma atividade cadastrada</option>{activities.filter(a => a.id === activityId || a.payload.status === 'Active' && (!request.modality || a.payload.modality === request.modality)).map(a => <option key={a.id} value={a.id}>{String(a.payload.name)}</option>)}</select></label>
+        <label>Atividade <select value={activityId} disabled={!!form.row} onChange={e => setActivityId(e.target.value)} required><option value="" disabled>Escolha uma atividade cadastrada</option>{eligible.map(a => <option key={a.id} value={a.id}>{String(a.payload.name)}</option>)}</select></label>
         {selectedActivity && <p>{block ? `Bloco de horário · ${selectedActivity.payload.flexibility === 'Fixed' ? 'Fixo' : 'Flexível'}` : 'Tarefa diária · sem duração prevista'} · Características herdadas da atividade.</p>}
         {form.row && <label>Escopo <select aria-label="Escopo" value={scope} onChange={e => setScope(e.target.value as Scope)} required><option value="" disabled>Escolha o escopo</option><option value="single" disabled={!form.occurrence}>Somente esta ocorrência</option><option value="future" disabled={!form.occurrence || pattern === 'once'}>Esta e as futuras</option><option value="all" disabled={!!form.row && pattern === 'once'}>Todas as planejadas aplicáveis</option></select></label>}
         {form.action !== 'cancel' && <>
@@ -105,7 +108,7 @@ export function ScheduleEditor({ request, onClose }: { request: EditorRequest; o
       {review && <section aria-label="Revisar alteração"><h4>Revise antes de confirmar</h4><p>{form.action === 'cancel' ? 'Cancelamentos e configurações anteriores permanecerão no histórico.' : 'O planejamento será salvo somente após a confirmação.'}</p>{form.occurrence && <p>Antes: {describeOccurrence(form.occurrence)}</p>}{form.row && scope !== 'single' && <p>Corte proposto: {review.cutoff} (UTC). A confirmação usa o instante definitivo quando posterior. Períodos anteriores, exceções e vínculos individuais permanecem preservados.</p>}<p>Prévia de 31 dias a partir de {date}, em {zone}; a verificação de sobreposição cobre somente esse período.</p>{review.rows.slice(0, 8).map(o => <p key={o.key}>{describeOccurrence(o)} · {o.status === 'cancelled' ? 'cancelada' : 'prevista'}{o.adjusted ? ' · ajuste de fuso' : ''}{review.conflicts.has(o.key) ? ' · sobreposição planejada (salvamento permitido)' : ''}</p>)}{review.candidate && <p>{latest(scheduleData(review.candidate)).exceptions.length} exceção(ões) preservada(s), incluindo cancelamentos.</p>}<p>Atividades com sobreposição na prévia: {review.rows.some(o => review.conflicts.has(o.key)) ? review.conflictNames.join(', ') : 'nenhuma'}.</p><p>Cancelar esta revisão não altera dados.</p></section>}
       {error && <p id="schedule-form-error" role="alert">{error}</p>}
       {error && catalog && <button type="button" disabled={busy} onClick={() => { setForm({ ...form, row: form.row ? catalog.records[`schedule:${form.row.id}`] : undefined, baseline: { documentId: catalog.documentId, records: catalog.records }, revision: catalog.revision }); setError(''); setReview(undefined) }}>Recarregar base para revisar o rascunho</button>}
-      <div className="catalog-actions"><button type="submit" disabled={busy || disabled} aria-describedby={error ? 'schedule-form-error' : undefined}>{busy ? 'Salvando…' : review ? 'Confirmar alteração' : 'Revisar alteração'}</button>{review && <button type="button" disabled={busy} onClick={() => setReview(undefined)}>Voltar ao formulário</button>}<button type="button" disabled={busy} onClick={close}>Cancelar</button></div>
+      <div className="catalog-actions"><button type="submit" disabled={busy || disabled || !eligible.length} aria-describedby={error ? 'schedule-form-error' : undefined}>{busy ? 'Salvando…' : review ? 'Confirmar alteração' : 'Revisar alteração'}</button>{review && <button type="button" disabled={busy} onClick={() => setReview(undefined)}>Voltar ao formulário</button>}<button type="button" disabled={busy} onClick={close}>Cancelar</button></div>
     </form>
   </dialog>
 }
