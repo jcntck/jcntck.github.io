@@ -1,0 +1,66 @@
+{
+  "verifiedAt": "2026-12-29T21:44:02.175121+00:00",
+  "root": {
+    "url": "https://jcntck.github.io/?verification=7575553f7584548f3fb85a696188b9c49cdfa36c",
+    "status": 200,
+    "contentType": "text/html",
+    "bytes": 846,
+    "sha256": "aeb8a9b52ec4273463b6c4bf43ffe30929777741f0c1481f7fb08bd3e822567b"
+  },
+  "calendarUrl": "https://jcntck.github.io/#/time-tracker/calendar",
+  "versionResource": {
+    "url": "https://jcntck.github.io/version.json?verification=7575553f7584548f3fb85a696188b9c49cdfa36c",
+    "status": 200,
+    "contentType": "application/json",
+    "bytes": 72,
+    "sha256": "91194a1480ab7125bbb50560f47ebc41e3ac7adbdfe54630964d386140ab6f16"
+  },
+  "version": {
+    "version": "1.4.1",
+    "commit": "7575553f7584548f3fb85a696188b9c49cdfa36c"
+  },
+  "sameOriginResources": [
+    {
+      "url": "https://jcntck.github.io/favicon.ico",
+      "status": 200,
+      "contentType": "image/vnd.microsoft.icon",
+      "bytes": 6179,
+      "sha256": "cb3dc2e515c596319ad3a0004ab8dbd3ae370adbc37ae66da77c045c93ea32fc"
+    },
+    {
+      "url": "https://jcntck.github.io/assets/index-BnGJkiJn.js",
+      "status": 200,
+      "contentType": "application/javascript",
+      "bytes": 699462,
+      "sha256": "a5307fee01299354f4f6ea3ccd82f65befd1c64fa53628c459d7bdff0033ddae"
+    },
+    {
+      "url": "https://jcntck.github.io/assets/index-CVhx3VpC.css",
+      "status": 200,
+      "contentType": "text/css",
+      "bytes": 48958,
+      "sha256": "6d29310f7c46b08675fcb6d26a89714f089220a86f02d62397f40151952f176c"
+    }
+  ],
+  "method": "Independent HTTPS GET of the live page, version.json and same-origin entry resources; production Playwright covers rendered public desktop/mobile pages.",
+  "manualHomologation": false,
+  "fontRecheck": {
+    "verifiedAt": "2026-12-29T21:44:45.445951+00:00",
+    "resources": [
+      {
+        "url": "https://jcntck.github.io/fonts/geist-400.ttf",
+        "status": 200,
+        "bytes": 72916,
+        "contentType": "font/ttf",
+        "sha256": "ccce59465ae5c61930ada5453834f60500fbd95084d85db63e0e65fad0125455"
+      },
+      {
+        "url": "https://jcntck.github.io/fonts/geist-700.ttf",
+        "status": 200,
+        "bytes": 72984,
+        "contentType": "font/ttf",
+        "sha256": "1a9874b3be0fc168692a3d2327bccb4d28835653d3b91537a755296a467a83e3"
+      }
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 # Calendário do Time Tracker — 1.4.1
 
-Contrato da [change Calendar Interface](../openspec/changes/add-time-tracker-calendar-interface/proposal.md), [issue #17](https://github.com/jcntck/jcntck.github.io/issues/17). A disponibilidade da versão e as evidências estão no [relatório de entrega](releases/1.4.1.md); este documento não declara publicação ou homologação por si só.
+Contrato da [change Calendar Interface](../openspec/changes/archive/2026-12-29-add-time-tracker-calendar-interface/proposal.md), [issue #17](https://github.com/jcntck/jcntck.github.io/issues/17). A publicação 1.4.1, o arquivo administrativo e as pendências estão no [relatório de entrega](releases/1.4.1.md). Requisitos vigentes: [time-tracker-calendar](../openspec/specs/time-tracker-calendar/spec.md). Publicação e arquivo não equivalem a homologação funcional.
 
 ## Consulta e navegação
 

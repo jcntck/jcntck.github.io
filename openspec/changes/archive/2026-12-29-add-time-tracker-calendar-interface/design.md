@@ -128,7 +128,7 @@ Antes de aplicar: obter pedido explícito de implementação e homologação fun
 
 Status do Projeto MyHub permanece bloqueado por ferramenta/autenticação: conector sem operações Projects, sem `gh`/token/credential helper. A página pública consultada em 2026-12-28 mostrou status nativo `Backlog` e nenhum Project visível; isso não identifica o campo/opções do Project solicitado. Nenhuma mutação de Status foi feita. Quando disponível, identificar o item/campo/opções reais, transitar conforme andamento/revisão e reler. Só registrar conclusão da issue de produto depois da entrega e decisão aplicáveis, nunca pelo término deste planejamento.
 
-Evidência de aplicação: o titular confirmou os testes em produção e a homologação da 1.3.0 nesta sessão (“Sim, tudo certo”, 2026-12-28), após solicitar aplicar a change. Os gates prévios foram satisfeitos; resultados da 1.4.0 permanecem no [relatório da entrega](../../../docs/releases/1.4.0.md), sem antecipar seu aceite ou publicação.
+Evidência de aplicação: o titular confirmou os testes em produção e a homologação da 1.3.0 nesta sessão (“Sim, tudo certo”, 2026-12-28), após solicitar aplicar a change. Os gates prévios foram satisfeitos; resultados da 1.4.0 permanecem no [relatório da entrega](../../../../docs/releases/1.4.0.md), sem antecipar seu aceite ou publicação.
 
 ## Revisão de apresentação 1.4.1
 

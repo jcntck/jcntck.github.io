@@ -1,0 +1,111 @@
+{
+  "version": "1.4.1",
+  "publishedCommit": "7575553f7584548f3fb85a696188b9c49cdfa36c",
+  "tag": {
+    "name": "v1.4.1",
+    "ref": "refs/tags/v1.4.1",
+    "commit": "7575553f7584548f3fb85a696188b9c49cdfa36c",
+    "type": "commit"
+  },
+  "applicationPR": {
+    "number": 30,
+    "url": "https://github.com/jcntck/jcntck.github.io/pull/30",
+    "merged": true,
+    "mergedAt": "2026-12-29T21:17:59Z",
+    "mergedBy": "jcntck",
+    "mergeCommit": "7575553f7584548f3fb85a696188b9c49cdfa36c",
+    "headSha": "f753608e89ec7991266a463bc6dd6a0d6abf97cd",
+    "base": "main"
+  },
+  "developmentCI": {
+    "id": 52613550691,
+    "url": "https://github.com/jcntck/jcntck.github.io/actions/runs/52613550691",
+    "headSha": "f753608e89ec7991266a463bc6dd6a0d6abf97cd",
+    "status": "completed",
+    "conclusion": "success"
+  },
+  "production": {
+    "id": 52615854852,
+    "url": "https://github.com/jcntck/jcntck.github.io/actions/runs/52615854852",
+    "attempt": 2,
+    "headSha": "7575553f7584548f3fb85a696188b9c49cdfa36c",
+    "status": "completed",
+    "conclusion": "success",
+    "validationJob": 162827638282,
+    "tagJob": 162830289128,
+    "deployJob": 162830508644
+  },
+  "validation": {
+    "vitest": {
+      "filesPassed": 31,
+      "testsPassed": 282
+    },
+    "nodeTestsPassed": 17,
+    "playwright": {
+      "passed": 59,
+      "skipped": 3,
+      "failed": 0
+    },
+    "logSummary": [
+      "2026-12-29T21:36:17.8568306Z  Test Files  31 passed (31)",
+      "2026-12-29T21:36:17.8569438Z       Tests  282 passed (282)",
+      "2026-12-29T21:36:18.2269616Z # tests 17",
+      "2026-12-29T21:36:18.2270031Z # pass 17",
+      "2026-12-29T21:36:18.2270231Z # fail 0",
+      "2026-12-29T21:36:18.4072103Z Release válida: v1.4.1 (add-time-tracker-calendar-interface).",
+      "2026-12-29T21:39:41.7495209Z   3 skipped",
+      "2026-12-29T21:39:41.7495611Z   59 passed (2.8m)"
+    ]
+  },
+  "liveSite": {
+    "url": "https://jcntck.github.io/",
+    "calendarUrl": "https://jcntck.github.io/#/time-tracker/calendar",
+    "publicSmoke": {
+      "passed": 7,
+      "flaky": 1,
+      "skipped": 54,
+      "finalFailures": 0,
+      "note": "Desktop shell first attempt recorded failed Geist font requests; automatic retry #1 passed. Both fonts were independently rechecked with HTTP 200."
+    },
+    "logSummary": [
+      "2026-12-29T21:40:32.2111128Z Received 58720256 of 88988897 (66.0%), 56.0 MBs/sec",
+      "2026-12-29T21:40:32.4636690Z Received 88988897 of 88988897 (100.0%), 67.7 MBs/sec",
+      "2026-12-29T21:42:31.1196887Z   ✘   9 [desktop] › tests/browser/shell.spec.ts:17:1 › abre, atualiza e identifica a aplicação sem erros (1.7s)",
+      "2026-12-29T21:42:31.1788747Z   ✓   8 [desktop] › tests/browser/shell.spec.ts:33:1 › recupera rota inexistente e navega pelo teclado (1.9s)",
+      "2026-12-29T21:42:32.2960223Z   ✓  10 [desktop] › tests/browser/shell.spec.ts:46:1 › mantém rotas pessoais ocultas e pede login no endereço direto (1.1s)",
+      "2026-12-29T21:42:33.0039521Z   ✓  11 [desktop] › tests/browser/shell.spec.ts:17:1 › abre, atualiza e identifica a aplicação sem erros (retry #1) (1.3s)",
+      "2026-12-29T21:42:33.8835178Z   ✓  12 [desktop] › tests/browser/shell.spec.ts:61:1 › tema persiste, navegação recolhe e favicon ICO identifica a guia (1.6s)",
+      "2026-12-29T21:42:35.0297733Z   ✓  40 [mobile] › tests/browser/shell.spec.ts:17:1 › abre, atualiza e identifica a aplicação sem erros (1.3s)",
+      "2026-12-29T21:42:35.7463304Z   ✓  42 [mobile] › tests/browser/shell.spec.ts:46:1 › mantém rotas pessoais ocultas e pede login no endereço direto (694ms)",
+      "2026-12-29T21:42:36.6224057Z   ✓  41 [mobile] › tests/browser/shell.spec.ts:33:1 › recupera rota inexistente e navega pelo teclado (2.0s)",
+      "2026-12-29T21:42:37.1782756Z   ✓  43 [mobile] › tests/browser/shell.spec.ts:61:1 › tema persiste, navegação recolhe e favicon ICO identifica a guia (1.4s)",
+      "2026-12-29T21:42:37.2256106Z     Error: expect(received).toEqual(expected) // deep equality",
+      "2026-12-29T21:42:37.2257175Z     - Expected  - 1",
+      "2026-12-29T21:42:37.2257560Z     + Received  + 4",
+      "2026-12-29T21:42:37.2258638Z     +   \"https://jcntck.github.io/fonts/geist-400.ttf\",",
+      "2026-12-29T21:42:37.2259523Z     +   \"https://jcntck.github.io/fonts/geist-700.ttf\",",
+      "2026-12-29T21:42:37.2278831Z   1 flaky",
+      "2026-12-29T21:42:37.2280572Z   54 skipped",
+      "2026-12-29T21:42:37.2280919Z   7 passed (9.3s)"
+    ],
+    "independentHttpEvidence": "live-verification.json"
+  },
+  "recovery": {
+    "firstAttempt": "production-attempt-1.json",
+    "action": "Re-ran the cancelled validation job on the same SHA with every validation gate preserved. No application or workflow changes."
+  },
+  "manualVerification": {
+    "homologated": false,
+    "realGoogleDriveBetweenPhysicalDevices": "not reported",
+    "screenReader": "not reported",
+    "realQuotasAndCosts": "not measured",
+    "nextFeatureStarted": false
+  },
+  "projectStatus": {
+    "project": "MyHub",
+    "agentChanged": false,
+    "toolAccess": false,
+    "nativeIssueStatusObserved": "Done",
+    "nativeIssueStatusChangedByAgent": false
+  }
+}

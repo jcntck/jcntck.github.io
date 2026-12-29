@@ -55,7 +55,7 @@ Acompanhamento da [issue #17](https://github.com/jcntck/jcntck.github.io/issues/
 ## 7. Revisão do titular, produção e homologação
 
 - [ ] 7.1 Aguardar teste local e registrar decisão/pendências do titular; para cada correção da aplicação solicitada após PR de teste, incrementar patch em pacote/lockfile/alvo, entregar no mesmo PR, atualizar roteiro/evidências e acompanhar novos checks no head completo. Sem feedback registrado, não marcar homologação.
-- [ ] 7.2 Após merge exclusivo do titular, acompanhar Prod do commit final e conferir tag imutável `v<versão>`, seu SHA, `version.json` e URL real `https://jcntck.github.io/#/time-tracker/calendar`; registrar execuções/resultados e coerência da versão com a change efetivamente entregue.
+- [x] 7.2 Após merge exclusivo do titular, acompanhar Prod do commit final e conferir tag imutável `v<versão>`, seu SHA, `version.json` e URL real `https://jcntck.github.io/#/time-tracker/calendar`; registrar execuções/resultados e coerência da versão com a change efetivamente entregue.
 - [ ] 7.3 Registrar separadamente produção, teste real desktop/celular/Google/Drive entre dispositivos e homologação explícita, custos/cotas observados e eventuais testes não feitos; conferir estado da issue e Status real após ações externas sem atribuir a si alterações apenas verificadas. Não liberar #18 por inferência.
 
 ## 8. Correções solicitadas pelo titular — 1.4.1
@@ -87,3 +87,13 @@ Acompanhamento da [issue #17](https://github.com/jcntck/jcntck.github.io/issues/
 - Somente com pedido de arquivamento e gates cumpridos: sincronizar deltas preservando cenários anteriores, validar, mover a change com `.openspec.yaml`, ajustar links e `.release.json` para `archivedChanges`.
 - Entregar fechamento administrativo por PR documental em dev → main, sem novo incremento/tag/deploy nem alteração de `docs/release.json` apenas pelo arquivo; atualizar relatório/issue com evidências e decisão do titular e conferir ausência de change ativa indevida.
 - Acesso ao Status do Project MyHub continua pendente: nenhum valor desse campo foi alterado ou confirmado pelo agente. A leitura inicial mostrou status nativo `Backlog`; na entrega 1.4.0 foi verificada mudança externa para `In progress`, sem identificação do Project. A tarefa 1.2 registra essa limitação conforme sua alternativa explícita; não representa mutação realizada nem conclusão por comentário.
+
+## Fechamento administrativo — 2026-12-29
+
+O titular integrou o PR #30 no SHA `7575553f7584548f3fb85a696188b9c49cdfa36c` e autorizou sincronizar/arquivar após aprovação do CI, mantendo verificações manuais não relatadas como pendentes. Dev 52613550691 foi aprovado no head entregue; Prod 52615854852, tentativa 2, foi aprovado no SHA do merge. Tag v1.4.1, version.json, página real e recursos de entrada foram conferidos no mesmo commit. Evidências no [relatório 1.4.1](../../../../docs/releases/1.4.1.md).
+
+A tentativa 1 de produção foi cancelada durante downloads lentos do APT; a recuperação reexecutou a validação no mesmo SHA, sem mudar aplicação ou workflow. O smoke público teve 7 cenários aprovados e 1 instável que passou no retry automático; 54 cenários privados/fixtures foram dispensados no site real. As duas fontes citadas pela tentativa instável responderam HTTP 200 na conferência independente.
+
+Os quatro artefatos de planejamento estão completos. A tarefa 7.2 tem evidência efetiva. As tarefas **7.1 e 7.3 continuam abertas** quanto aos testes locais/manuais não relatados, uso de Google/Drive entre dispositivos físicos, leitor de tela, cotas reais e homologação funcional. O feedback de layout, os fixes e o merge foram registrados, mas não são substitutos desses testes. Arquivamento administrativo autorizado com essas pendências: não declarar 39/39 concluídas nem liberar #18.
+
+O status nativo externo da issue foi apenas verificado como Done após o merge. O campo Status do Project MyHub continua inacessível às ferramentas; nenhuma mutação desse campo foi feita pelo agente. Comentários e corpo da issue não substituem o campo.
