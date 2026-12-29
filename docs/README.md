@@ -22,6 +22,7 @@ Os documentos em `product/` descrevem funcionalidades planejadas e decisões de 
 | Documento | Conteúdo |
 | --- | --- |
 | [Time Tracker — visão de produto](product/time-tracker/README.md) | Objetivo, princípios, escopo do MVP e evolução planejada. |
+| [Planejamento Time Tracking — 1.5.0](../openspec/changes/add-time-tracker-time-tracking/proposal.md) | Change da issue #18: proposta, design, specs e tarefas com matriz AC-01–AC-13; somente planejamento, dependente de homologação da 1.4.1 antes da implementação. |
 
 ## Como interpretar estes documentos
 
