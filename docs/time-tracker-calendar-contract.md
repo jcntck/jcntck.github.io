@@ -1,6 +1,10 @@
-# Calendário do Time Tracker — 1.4.1
+# Calendário do Time Tracker — 1.5.0
 
 Contrato da [change Calendar Interface](../openspec/changes/archive/2026-12-29-add-time-tracker-calendar-interface/proposal.md), [issue #17](https://github.com/jcntck/jcntck.github.io/issues/17). A publicação 1.4.1, o arquivo administrativo e as pendências estão no [relatório de entrega](releases/1.4.1.md). Requisitos vigentes: [time-tracker-calendar](../openspec/specs/time-tracker-calendar/spec.md). Publicação e arquivo não equivalem a homologação funcional.
+
+Extensão 1.5.0: [Time Tracking](time-tracker-tracking-contract.md) integra fatos preenchidos e execução ativa/parcial à previsão tracejada. Fatos mantêm identidade única em fragmentos por dia/DST, abrem seu formulário de correção e não aceitam gestos de planejamento. Quando coexistem, previsão e fatos usam faixas visuais separadas, sem apagar dados ou gerar conflito real entre previsto e executado. Daily Task continua sem duração prevista e seus apontamentos horários aparecem na grade.
+
+Resumo de execução antes dos controles mostra atividade, início e parcial, com Finalizar/Corrigir mesmo em outra semana. Clock/visibilitychange só recalculam apresentação, sem fim inferido, escrita, polling remoto ou reposicionamento de scroll. Blocos e tarefas oferecem iniciar por formulário da ocorrência; início explícito fora da previsão é permitido. A passagem do editor de planejamento para execução fecha o diálogo anterior sem salvar previsão. Calendário continua entrada padrão; consulta alternativa dos fatos fica em Apontamentos. A homologação da 1.4.1 foi confirmada pelo titular na autorização de aplicação da #18; não representa aceite da nova entrega.
 
 ## Consulta e navegação
 
@@ -10,7 +14,7 @@ Com pelo menos 840px de largura útil, o calendário mostra segunda a domingo co
 
 A página ocupa toda a largura útil do shell. Cartões com agora, próxima previsão e estado do Drive ficam acima dos controles, com destaque próprio. Ações usam cores dos tokens existentes, foco e alvos de toque; telas pequenas reorganizam cartões e botões sem overflow.
 
-Daily Tasks ficam acima da grade, na data civil de origem e com indicação de seu fuso, sem intervalo ou duração fictícios. Blocos previstos têm borda tracejada. Não há preenchimento de execução, check-in/out, quick actions ou relatórios nesta entrega.
+Daily Tasks ficam acima da grade, na data civil de origem e com indicação de seu fuso, sem intervalo ou duração fictícios. Blocos previstos têm borda tracejada. A entrega 1.4.1 continha somente previsão. Em 1.5.0, apontamentos reais acrescentam preenchimento/check-in/out conforme a extensão acima; Quick Actions e relatórios continuam fora do escopo.
 
 A próxima previsão é o Time Block válido com menor início futuro, com desempate estável por referência. A busca independe da semana aberta e tem horizonte explícito de 366 dias. Daily Tasks não recebem ordem horária artificial; um bloco em andamento não é anunciado como execução real. O resultado é mantido em cache até seu início, mudança de dia/base/zona ou retorno da aba. Sem candidato, a mensagem explicita o horizonte consultado.
 

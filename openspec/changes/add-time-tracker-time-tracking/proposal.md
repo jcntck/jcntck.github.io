@@ -6,7 +6,7 @@ O Time Tracker 1.4.1 já possui cadastros, planejamento, calendário e persistê
 
 ## Version
 
-`1.5.0` — versão explicitamente aprovada no corpo da issue #18. Este PR contém somente planejamento: aplicação e lockfile permanecem em `1.4.1`, sem alteração de seleção de release, tag ou publicação.
+`1.5.0` — versão explicitamente aprovada no corpo da issue #18. Implementação autorizada pelo titular após confirmar testes em produção e homologação da 1.4.1. Aplicação, lockfile e seleção da entrega estão alinhados a `1.5.0`; tag e publicação somente após merge exclusivo do titular.
 
 ## What Changes
 
@@ -35,10 +35,10 @@ Fora do escopo: Quick Actions/favoritas/cadastro mínimo/troca atômica (#19), r
 
 ## Impact
 
-Na futura implementação, estender `src/modules/time-tracker/domain/`, os casos de uso de `application/`, a composição em `src/shared/session/hub.ts`, os formulários e o calendário existentes. Reutilizar adapters, tokens visuais e infraestrutura temporal, com testes unitários, de integração e navegador; nenhum novo serviço ou pacote é previsto. Refinar o port civil para entrada factual sem alterar a política de recorrência da #16.
+Nesta implementação, estender `src/modules/time-tracker/domain/`, os casos de uso de `application/`, a composição em `src/shared/session/hub.ts`, os formulários e o calendário existentes. Reutilizar adapters, tokens visuais e infraestrutura temporal, com testes unitários, de integração e navegador; nenhum novo serviço ou pacote é previsto. Refinar o port civil para entrada factual sem alterar a política de recorrência da #16.
 
 Fontes inspecionadas: [visão, regras, domínio e fluxos](../../../docs/product/time-tracker/README.md), issues #13/#15/#16/#17/#18/#19/#20 e seus comentários disponíveis, specs vigentes, código e fixtures de teste. Base: `c3b54158985fb1604aaeeb23731ae29673d108a8`, merge documental do PR #31 feito pelo titular, aplicação `1.4.1`.
 
-Antes de implementar, obter pedido explícito de aplicação e homologação funcional da 1.4.1; a [entrega anterior](../../../docs/releases/1.4.1.md) ainda registra esse aceite como pendente. O planejamento não o presume. A futura entrega ocorre em `dev`, com pacote/lockfile/alvo alinhados, PR para `main` imediatamente após checks locais, instruções de teste e acompanhamento de CI no head atual. Merge exclusivo do titular; cada correção da aplicação após entrega para teste incrementa patch no mesmo PR. Publicação, tag e homologação são evidências separadas.
+O titular solicitou aplicação e confirmou explicitamente os testes em produção/homologação funcional da [1.4.1](../../../docs/releases/1.4.1.md) nesta sessão (“Sim, confirmo pode seguir”). O gate anterior foi atendido; teste e homologação da nova entrega continuam separados. A futura entrega ocorre em `dev`, com pacote/lockfile/alvo alinhados, PR para `main` imediatamente após checks locais, instruções de teste e acompanhamento de CI no head atual. Merge exclusivo do titular; cada correção da aplicação após entrega para teste incrementa patch no mesmo PR. Publicação, tag e homologação são evidências separadas.
 
 Decisões, riscos, dependências e pendências estão em [design.md](design.md); AC-01–AC-13 estão mapeados em [tasks.md](tasks.md). O Status do Project não pode ser lido/alterado pelo conector; o status nativo foi apenas verificado como Backlog. O campo estruturado Target Version diverge (`1.0.0`), mas não substitui a aprovação expressa de `1.5.0`; sua correção permanece pendente.

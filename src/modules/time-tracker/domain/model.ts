@@ -92,7 +92,10 @@ export function validateRecords(records: Readonly<Record<string, RecordVersion>>
   entries.sort((a,b) => Date.parse(String(a.payload.startedAt)) - Date.parse(String(b.payload.startedAt)))
   for (let i = 1; i < entries.length; i++) {
     const previous = entries[i-1].payload
-    if ((previous.endedAt === null ? Infinity : Date.parse(String(previous.endedAt))) > Date.parse(String(entries[i].payload.startedAt))) invalid('Existem execuções simultâneas ou intervalos reais sobrepostos.')
+    if ((previous.endedAt === null ? Infinity : Date.parse(String(previous.endedAt))) > Date.parse(String(entries[i].payload.startedAt))) {
+      const name = (entry: RecordVersion) => String(records[`activity:${entry.payload.activityId}`]?.payload.name ?? entry.payload.activityId)
+      invalid(`Existem execuções simultâneas ou intervalos reais sobrepostos: ${name(entries[i-1])} (${previous.startedAt} até ${previous.endedAt ?? 'em andamento'}) e ${name(entries[i])} (${entries[i].payload.startedAt} até ${entries[i].payload.endedAt ?? 'em andamento'}). Corrija os apontamentos manualmente.`)
+    }
   }
 }
 export function mergeRecords(base: Readonly<Record<string, RecordVersion>>, local: Readonly<Record<string, RecordVersion>>, remote: Readonly<Record<string, RecordVersion>>) {

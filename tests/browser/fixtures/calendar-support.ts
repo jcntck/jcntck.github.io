@@ -51,9 +51,9 @@ export function records(): RecordVersion[] {
     schedule(13, task, { pattern: 'daily', startDate: '2027-01-01', zone: 'Pacific/Kiritimati' }),
   ]
 }
-export async function setup(page: Page, context: BrowserContext) {
+export async function setup(page: Page, context: BrowserContext, clock = new Date('2027-01-04T12:00:00.000Z')) {
   const store = await backend(context)
-  await page.clock.install({ time: new Date('2027-01-04T12:00:00.000Z') })
+  await page.clock.install({ time: clock })
   await page.goto(`${fixture}#/time-tracker/calendar`)
   await page.getByRole('button', { name: 'Entrar com Google' }).click()
   await connect(page)

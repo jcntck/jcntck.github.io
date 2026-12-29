@@ -156,3 +156,7 @@ O [tasks.md](tasks.md) mapeia cada AC da #18 a requisitos, tarefas e evidências
 Na implementação, usar unitários para invariantes/associação/DST/interseção, integração para serviço/commit/codec/IndexedDB/Drive/recovery e Playwright desktop/mobile para fluxos e regressões. Dados sintéticos apenas em fixtures, sem registros demonstrativos na produção. Resultado em transporte controlado não comprova cotas nem uso real entre dispositivos físicos. Registrar SHA completo, execução, resultado, limitações e decisão do titular em `docs/releases/1.5.0.md` na entrega da aplicação, sem escrever agora um relatório que sugira implementação.
 
 Reasoning recomendado para aplicar: **High (alto)**, por envolver precisão temporal/fusos, associação a referências históricas, revisão transacional e reconciliação/exclusão entre cópias sem perda silenciosa.
+
+## Autorização de aplicação — 29/12/2026
+
+O titular confirmou nesta sessão: “Sim, confirmo pode seguir”, em resposta explícita sobre os testes em produção e homologação funcional da 1.4.1. O pedido anterior de aplicação e esse aceite satisfazem a tarefa 1.1. A entrega 1.5.0 ainda requer seus próprios checks, teste e homologação; nenhuma verificação manual desta nova entrega é presumida. Status permanece sem ferramenta de alteração, com tarefa 1.2 pendente.

@@ -1,0 +1,14 @@
+.execution-summary { padding:1rem; margin:.8rem 0 1rem; border:1px solid var(--primary); border-radius:var(--radius); background:var(--card); overflow-wrap:anywhere; }
+.execution-summary h3 { margin:0 0 .5rem; }
+.execution-summary>a { display:inline-block; margin-top:.7rem; }
+.entry-time-fields { display:flex; flex-wrap:wrap; gap:.8rem; }
+.entry-time-fields>label { flex:1 1 180px; min-width:0; }
+.entry-dialog input,.entry-dialog select { max-width:100%; min-height:44px; }
+.entry-dialog label:has(input[type="checkbox"]) { display:flex; align-items:center; gap:.6rem; }
+.entry-dialog input[type="checkbox"] { flex:0 0 20px; width:20px; }
+.entries-page .catalog-filters { margin:1rem 0; }
+.calendar-entry { border-style:solid; border-color:var(--accent); background:var(--accent-soft); }
+.calendar-entry .calendar-block-main { cursor:pointer; border-left:4px solid var(--accent); }
+.calendar-entry.is-open { border-color:var(--primary); }
+.calendar-day-column.has-entries>.calendar-block:not(.calendar-entry) { max-width:calc(50% - 4px); }
+.calendar-page .entry-dialog button { white-space:normal; }
