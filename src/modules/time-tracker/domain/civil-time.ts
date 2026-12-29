@@ -8,4 +8,6 @@ export interface CivilTime {
   daysBetween(from: string, until: string): number
   resolve(date: string, time: string, zone: string): { instant: string; adjusted: boolean }
   dateAt(instant: string, zone: string): string
+  at(instant: string, zone: string): { date: string; time: string; minute: number; offset: string }
+  transitions(date: string, zone: string): { instant: string; beforeMinute: number; afterMinute: number; deltaMinutes: number }[]
 }

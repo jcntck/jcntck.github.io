@@ -14,5 +14,6 @@ const hub=new Hub(port)
 Object.assign(window,{trackerTest:{
   async save(records:RecordVersion[]){const state=await hub.timeTracker.readLocal();await hub.timeTracker.commit(state.revision,records.map(after=>({key:keyOf(after),before:state.document?.records[keyOf(after)]??null,after})),state.document?{documentId:state.document.documentId,records:state.document.records}:undefined)},
   local:()=>hub.timeTracker.readLocal(),disconnect:()=>hub.cloud.disconnect(),
+  failNextCommit(){const original=hub.timeTracker.commit.bind(hub.timeTracker);hub.timeTracker.commit=async(...args:Parameters<typeof original>)=>{hub.timeTracker.commit=original;void args;throw Error('Falha local simulada. Nenhuma alteração salva.')}},
 }})
 createRoot(document.getElementById('root')!).render(<HashRouter><App hub={hub}/></HashRouter>)

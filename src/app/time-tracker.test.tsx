@@ -42,14 +42,14 @@ describe('fundação Time Tracker', () => {
     expect(screen.queryByRole('link', { name: /Time Tracker/ })).not.toBeInTheDocument()
     await login(f.hub)
     expect(await screen.findByRole('heading', { name: 'Time Tracker' })).toBeVisible()
-    await waitFor(()=>expect(window.location.hash).toBe('#/time-tracker/activities'))
-    expect(screen.getByRole('region', {name:'Gerenciamento de atividades'})).toBeVisible()
+    await waitFor(()=>expect(window.location.hash).toBe('#/time-tracker/calendar'))
+    expect(screen.getByRole('region', {name:'Calendário de planejamento'})).toBeVisible()
     await act(() => f.hub.auth.logout())
     expect(heading()).not.toBeInTheDocument()
     expect(screen.queryByRole('link', { name: /Time Tracker/ })).not.toBeInTheDocument()
   })
 
-  it.each(['categories','activities','schedules','sync'])('protege e restaura subrota %s', async section => {
+  it.each(['calendar','categories','activities','schedules','sync'])('protege e restaura subrota %s', async section => {
     const f=fixture(`/time-tracker/${section}`)
     await waitFor(()=>expect(window.location.hash).toBe('#/'))
     await login(f.hub)

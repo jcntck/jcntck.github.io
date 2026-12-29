@@ -1,0 +1,41 @@
+{
+  "applicationVersion": "1.4.1",
+  "applicationCommit": "20556dacc7d8af6615fe1b23f7d7db33cc8f9cf5",
+  "unit": {
+    "vitestTestsPassed": 282,
+    "vitestFilesPassed": 31,
+    "nodeTestFilesPassed": 3
+  },
+  "browser": {
+    "fullRun": {
+      "command": "npm run test:browser -- --workers=1",
+      "passed": 55,
+      "skipped": 3,
+      "failed": 4,
+      "failure": "Build metadata still identified the pre-commit SHA in four desktop shell checks."
+    },
+    "shellRecheck": {
+      "command": "npm run test:browser -- tests/browser/shell.spec.ts --project=desktop --workers=1",
+      "passed": 4,
+      "failed": 0,
+      "artifactCommit": "20556dacc7d8af6615fe1b23f7d7db33cc8f9cf5"
+    },
+    "consolidatedPassed": 59,
+    "skipped": 3,
+    "manualHomologation": false
+  },
+  "otherChecks": [
+    "npm ci",
+    "lint",
+    "typecheck",
+    "build",
+    "check:release",
+    "openspec validate --all --strict",
+    "local documentation links",
+    "git diff --check"
+  ],
+  "limitations": [
+    "Synthetic identities, local IndexedDB and controlled remote transports; no claim of real Google/Drive homologation.",
+    "Project MyHub Status cannot be read or changed with available tools."
+  ]
+}

@@ -1,3 +1,4 @@
+import { formatDateTime } from '../presentation/date-time'
 import { useState, useSyncExternalStore } from 'react'
 import { useDriveActions } from '../session/useDriveActions'
 import googleConfig from '../../integrations/google-drive/config.json'
@@ -34,7 +35,7 @@ export function DrivePanel({ diagnostics = false, clientId = import.meta.env.VIT
       {state.snapshot === null && <p>Ainda não existe documento. Somente uma sincronização com alteração pendente criará my-hub.json.</p>}
       {state.snapshot && <DriveFileLink fileId={state.snapshot.fileId} webViewLink={state.snapshot.webViewLink} />}
       {diagnostics && probe != null && <details className="connection-probe"><summary><h3>Amostra retornada pelo Drive</h3><Icon name="chevron" /></summary><div className="probe-body"><pre>{JSON.stringify(probe, null, 2)}</pre><button className="copy-probe" aria-label="Copiar amostra" onClick={() => { void navigator.clipboard?.writeText(JSON.stringify(probe, null, 2)).then(() => setCopied(true), () => setCopied(false)) }}><Icon name={copied ? 'check' : 'copy'} /></button></div></details>}
-      {state.lastSynced && <p>Última sincronização confirmada: <time dateTime={state.lastSynced}>{new Date(state.lastSynced).toLocaleString('pt-BR')}</time></p>}
+      {state.lastSynced && <p>Última sincronização confirmada: <time dateTime={state.lastSynced}>{formatDateTime(state.lastSynced)}</time></p>}
     </div>
     <p className="page-description">O login pode ser restaurado por até 30 dias. Após refresh, reconecte o Drive para sincronizar. A biblioteca fica no cache deste navegador por conta, inclusive após refresh. Só a sincronização envia edições ao Drive. Títulos diferentes são mesclados. Obras repetidas usam a alteração mais recente de cada obra; em empate, prevalece o Drive. Use um dispositivo por vez.</p>
     <p className="page-description">A sincronização automática funciona com esta página aberta e autorização válida; ela pausa em falhas, conflitos ou expiração.</p>

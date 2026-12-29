@@ -258,3 +258,37 @@ main:focus { outline:none; }
 .schedule-manager .catalog-filters { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; }
 .schedule-manager .catalog-pagination > div { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
 @media (max-width: 700px) { .schedule-manager .catalog-filters { grid-template-columns: 1fr; } }
+
+/* Module workspaces use the available shell width. */
+main:has(.time-tracker-page,.mangas-page,.connection-page) { max-width:none; padding:28px 24px; }
+.connection-page>.connection-page { max-width:none; }
+.time-tracker-page,.mangas-page { width:100%; min-width:0; }
+.connection-page button { min-height:44px; cursor:pointer; transition:background-color 160ms,border-color 160ms; }
+.connection-page button:hover:not(:disabled) { background:var(--secondary); border-color:var(--primary); }
+.connection-page button:disabled { opacity:.55; cursor:not-allowed; }
+.connection-page button:focus-visible,.connection-page select:focus-visible { outline:3px solid var(--ring); outline-offset:2px; }
+.connection-page button.action-primary,.connection-page button.connection-primary { background:var(--primary); color:var(--primary-foreground); border-color:var(--primary); }
+.connection-page button.action-danger,.mangas-page button.reading-delete,.mangas-page button.action-danger { background:color-mix(in oklch,var(--destructive) 10%,var(--card)); color:var(--destructive); border-color:color-mix(in oklch,var(--destructive) 50%,var(--border)); }
+.connection-page button.action-success { background:var(--success-surface); color:var(--success-text); border-color:var(--success-border); }
+.connection-page button.action-primary:hover:not(:disabled),.connection-page button.connection-primary:hover:not(:disabled) { background:color-mix(in oklch,var(--primary) 88%,var(--foreground)); }
+.connection-page button.action-danger:hover:not(:disabled),.mangas-page button.action-danger:hover:not(:disabled) { background:color-mix(in oklch,var(--destructive) 18%,var(--card)); }
+.catalog-save-status { padding:12px 16px; border:1px solid var(--border); border-left:4px solid var(--accent); background:var(--accent-soft); border-radius:10px; }
+.time-tracker-page select { margin:.25rem 0; min-height:44px; }
+.schedule-form fieldset { display:grid; gap:.75rem; }
+.schedule-form fieldset>p { margin:0; }
+.schedule-form fieldset>fieldset { display:flex; flex-wrap:wrap; }
+.schedule-form fieldset>fieldset label { display:flex; align-items:center; gap:.4rem; min-height:44px; }
+.schedule-form select { width:100%; }
+.schedule-period { display:flex; flex-wrap:wrap; align-items:end; gap:.75rem; }
+.schedule-period label { display:grid; gap:.4rem; }
+.schedule-period>p { flex-basis:100%; }
+@media(max-width:640px) {
+ main:has(.time-tracker-page,.mangas-page,.connection-page) { padding:20px 12px; }
+ .time-tracker-page .connection-card { padding:16px; gap:16px; }
+ .catalog-toolbar { align-items:stretch; }
+ .catalog-toolbar>label { flex-basis:100%; max-width:none; }
+ .catalog-toolbar>button { width:100%; }
+ .catalog-actions>button,.connection-actions>button { flex:1 1 auto; }
+ .manga-sync-bar { flex-wrap:wrap; }
+ .manga-sync-bar>.hub-notice { flex-basis:100%; }
+}
