@@ -1,0 +1,64 @@
+[
+  {
+    "projectItems": {
+      "edges": [],
+      "pageInfo": {
+        "endCursor": null,
+        "hasNextPage": false
+      }
+    }
+  },
+  {
+    "linkedPullRequests": {
+      "nodes": [
+        {
+          "id": "PR_kwDOVlxWPc8AAAABbCd_tw",
+          "url": "https://github.com/jcntck/jcntck.github.io/pull/30",
+          "number": 30,
+          "title": "feat: adicionar Calendar Interface ao Time Tracker v1.4.0",
+          "state": "OPEN",
+          "isDraft": false,
+          "isInMergeQueue": false,
+          "createdAt": "2026-12-28T23:59:09Z",
+          "databaseId": 6109495223,
+          "repository": {
+            "id": "R_kgDOVlxWPQ",
+            "name": "jcntck.github.io",
+            "nameWithOwner": "jcntck/jcntck.github.io",
+            "owner": {
+              "id": "MDQ6VXNlcjQ2NTQ1MDEw",
+              "login": "jcntck",
+              "__typename": "User"
+            }
+          },
+          "__typename": "PullRequest"
+        }
+      ]
+    }
+  },
+  {
+    "closedByPullRequestsReferences": {
+      "nodes": [
+        {
+          "id": "PR_kwDOVlxWPc8AAAABbCd_tw",
+          "number": 30,
+          "url": "https://github.com/jcntck/jcntck.github.io/pull/30",
+          "state": "OPEN",
+          "databaseId": 6109495223
+        }
+      ]
+    }
+  },
+  {
+    "status": {
+      "id": "IS_kgAE",
+      "name": "In progress",
+      "category": {
+        "key": "started",
+        "name": "Started",
+        "state": "OPEN",
+        "stateReason": null
+      }
+    }
+  }
+]
