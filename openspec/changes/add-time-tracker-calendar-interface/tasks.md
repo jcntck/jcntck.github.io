@@ -63,7 +63,7 @@ Acompanhamento da [issue #17](https://github.com/jcntck/jcntck.github.io/issues/
 - [x] 8.1 Alinhar alvo/pacote/lockfile a 1.4.1 e registrar os sete ajustes autorizados nas specs/design/contrato, preservando evidências históricas e mudanças locais alheias; verificar OpenSpec e release.
 - [x] 8.2 Usar toda a largura útil, destacar agora/próxima/Drive antes dos controles, remover lista de ações mantendo teclado/detalhes e avisos de inválidos, aplicar cores/responsividade pontuais também a módulos anteriores; verificar navegador amplo/celular, temas/zoom e capturas sintéticas (pedidos 1/2/5/6; AC-01/02/04/11/12).
 - [x] 8.3 Localizar datas/horas e nomes de fuso, usar select exato nos dois pontos de entrada do editor, preservar zonas/aliases e dias civis; verificar testes unitários e navegador, persistência/reabertura e regressão de Scheduling (pedidos 3/4/7; AC-05/08/09/12).
-- [ ] 8.4 Executar checks pertinentes, registrar resultados/roteiro/limitações em docs/releases/1.4.1.md, enviar ao mesmo PR #30 dev → main após checks locais, reler vínculo Closes #17 e acompanhar CI no SHA atual até término; nenhuma homologação, merge, deploy ou Status do Project presumido.
+- [x] 8.4 Executar checks pertinentes, registrar resultados/roteiro/limitações em docs/releases/1.4.1.md, enviar ao mesmo PR #30 dev → main após checks locais, reler vínculo Closes #17 e acompanhar CI no SHA atual até término; nenhuma homologação, merge, deploy ou Status do Project presumido.
 
 ## Matriz de aceitação e verificações
 
