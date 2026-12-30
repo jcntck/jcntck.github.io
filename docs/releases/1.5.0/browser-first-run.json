@@ -1,0 +1,60 @@
+{
+  "fullRun": {
+    "passed": 74,
+    "skipped": 3,
+    "failed": 1,
+    "duration": "6.8m"
+  },
+  "failedScenario": "mobile Scheduling: refresh offline",
+  "networkFailures": [
+    {
+      "url": "http://127.0.0.1:5175/src/modules/time-tracker/ActivityCatalog.tsx",
+      "error": "net::ERR_NETWORK_CHANGED"
+    },
+    {
+      "url": "http://127.0.0.1:5175/src/shared/components/DriveFileLink.tsx",
+      "error": "net::ERR_NETWORK_CHANGED"
+    },
+    {
+      "url": "http://127.0.0.1:5175/src/modules/mangas/dates.ts",
+      "error": "net::ERR_NETWORK_CHANGED"
+    },
+    {
+      "url": "http://127.0.0.1:5175/src/modules/mangas/model.ts",
+      "error": "net::ERR_NETWORK_CHANGED"
+    },
+    {
+      "url": "http://127.0.0.1:5175/src/modules/mangas/useLocalDay.ts",
+      "error": "net::ERR_NETWORK_CHANGED"
+    },
+    {
+      "url": "http://127.0.0.1:5175/src/modules/mangas/ReadingCard.tsx",
+      "error": "net::ERR_NETWORK_CHANGED"
+    },
+    {
+      "url": "http://127.0.0.1:5175/src/modules/mangas/useReadingLayout.ts",
+      "error": "net::ERR_NETWORK_CHANGED"
+    },
+    {
+      "url": "http://127.0.0.1:5175/src/modules/mangas/view.ts",
+      "error": "net::ERR_NETWORK_CHANGED"
+    },
+    {
+      "url": "http://127.0.0.1:5175/src/modules/mangas/mangas.css",
+      "error": "net::ERR_NETWORK_CHANGED"
+    },
+    {
+      "url": "http://127.0.0.1:5175/src/shared/components/DriveNotice.tsx",
+      "error": "net::ERR_NETWORK_CHANGED"
+    },
+    {
+      "url": "http://127.0.0.1:5175/src/shared/components/Notice.tsx",
+      "error": "net::ERR_NETWORK_CHANGED"
+    },
+    {
+      "url": "http://127.0.0.1:5175/src/shared/session/useDriveActions.ts",
+      "error": "net::ERR_NETWORK_CHANGED"
+    }
+  ],
+  "action": "Trace confirmou ERR_NETWORK_CHANGED; reexecução direcionada aprovou Scheduling nos dois projetos sem ampliar timeout/retry."
+}

@@ -45,7 +45,7 @@ export function EntryEditor({ request, onClose }: { request: EntryRequest; onClo
   }
   let candidates:ReturnType<typeof occurrenceCandidates>=[]
   if(creating){try{candidates=occurrenceCandidates(baseline.records,activityId,startNow?openedAt:instant(start),time)}catch{/* Incomplete input is validated on review. */}}
-  function close(){dialog.current?.close?.();onClose();if(opener?.isConnected)opener.focus();else document.getElementById('entries-heading')?.focus()}
+  function close(){dialog.current?.close?.();onClose();if(opener?.isConnected)opener.focus();else (document.getElementById('entries-heading')??document.getElementById('calendar-heading'))?.focus()}
   function modify(which:'start'|'end',patch:Partial<InputTime>){const set=which==='start'?setStart:setEnd;set(value=>({...value,...patch,offset:'',dirty:true}));setReview(undefined);setError('')}
   function changeZone(value:string){try{const a=instant(start),b=instant(end);setStart(input(a,value));setEnd(input(b,value));setZone(value);setReview(undefined);setError('')}catch(cause){setError(cause instanceof Error?cause.message:'Confira os horários antes de trocar de fuso.')}}
   function command():TrackingCommand {

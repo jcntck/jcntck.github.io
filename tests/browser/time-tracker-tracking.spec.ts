@@ -52,6 +52,7 @@ test('inicia bloco e Daily Task pelo calendário sem salvar previsão',async({pa
   const rows=Object.values((await local(page)).document!.records),facts=rows.filter(r=>r.kind==='time-entry')
   expect(facts).toHaveLength(2);expect(facts[0].payload.activityId).toBe(id(2));expect(facts[1].payload.activityId).toBe(id(3));expect(facts.every(r=>!!r.payload.occurrenceRef)).toBe(true)
   expect(rows.filter(r=>r.kind==='schedule')).toEqual(before)
+  await expect(page.getByRole('heading',{name:'Calendário',exact:true})).toBeFocused()
 })
 test('pagina 21 entradas, mantém ativo fora do filtro e revalida rascunho após mudança/falha local',async({page,context})=>{
   await setup(page,context);await goEntries(page)

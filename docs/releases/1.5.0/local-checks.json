@@ -1,0 +1,63 @@
+{
+  "applicationVersion": "1.5.0",
+  "implementationCommit": "1d9cbd8668f3cd42333cf2251c3be480e693d3dd",
+  "node": "22.15.0",
+  "scope": "local controlled tests; not production or manual acceptance",
+  "checks": {
+    "npm_ci": "passed; 334 packages",
+    "lint": "passed; no warnings",
+    "typecheck": "passed",
+    "vitest": {
+      "passed": 312,
+      "files": 34
+    },
+    "nodeTests": {
+      "passedFiles": 3
+    },
+    "build": "Implementation build passed; final source build pending",
+    "openspec": {
+      "strict": true,
+      "passedItems": 10
+    },
+    "release": "passed; target/package/lockfile 1.5.0",
+    "links": {
+      "validLocalLinks": 68
+    },
+    "trackingBrowser": {
+      "passed": 16,
+      "projects": [
+        "desktop",
+        "mobile"
+      ]
+    },
+    "fullBrowserRegression": {
+      "uniquePassed": 77,
+      "skipped": 3,
+      "firstRun": {
+        "passed": 74,
+        "failed": 1,
+        "skipped": 3
+      },
+      "targetedFollowup": {
+        "passed": 6,
+        "includes": [
+          "Scheduling desktop/mobile",
+          "load desktop/mobile",
+          "focus desktop/mobile"
+        ]
+      },
+      "loadEvidenceRun": {
+        "passed": 2
+      },
+      "failureCause": "net::ERR_NETWORK_CHANGED on module loads after reload; no timeout/retry expansion"
+    }
+  },
+  "pending": [
+    "real Status mutation unavailable",
+    "physical Google/Drive devices and quotas",
+    "user local review",
+    "merge/production/tag/site",
+    "1.5.0 acceptance"
+  ],
+  "documentationWarning": "historical documentation 0.6.2; docs/release.json unchanged"
+}
