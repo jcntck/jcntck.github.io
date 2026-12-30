@@ -1,5 +1,5 @@
 {
-  "readAt": "2026-12-30T23:29:25.198724+00:00",
+  "readAt": "2026-12-30T23:33:44.799983+00:00",
   "issue": "https://github.com/jcntck/jcntck.github.io/issues/18",
   "agentChangedProjectStatus": false,
   "fields": [
@@ -19,7 +19,7 @@
             "id": "PR_kwDOVlxWPc8AAAABbXIV9Q",
             "url": "https://github.com/jcntck/jcntck.github.io/pull/32",
             "number": 32,
-            "title": "feat: adicionar Time Tracking 1.5.0 (#18)",
+            "title": "feat: adicionar Time Tracking 1.5.1 (#18)",
             "state": "OPEN",
             "isDraft": false,
             "isInMergeQueue": false,
