@@ -3,20 +3,20 @@
 ## MODIFIED Requirements
 
 ### Requirement: Separar tarefas diárias e estados de previsão
-O sistema SHALL mostrar Daily Tasks acima da grade, associadas à sua data civil e fuso de origem, sem horário/duração artificiais. Time Blocks previstos SHALL ter contorno tracejado e rótulos textuais. Execução real SHALL derivar exclusivamente de apontamentos conforme `time-tracker-tracking`, com preenchimento e rótulo próprio, sem apagar previsão nem fabricar fatos a partir dela.
+O sistema SHALL mostrar previsões ainda sem execução vinculada: Daily Tasks acima da grade na data/fuso de origem, sem duração artificial, e Time Blocks tracejados. Apontamentos reais SHALL substituir visualmente sua previsão correspondente, com preenchimento e rótulo próprio, preservando os dados planejados para consulta e análise, sem fabricar fatos.
 
 #### Scenario: Mostrar tarefas e blocos existentes
-- **WHEN** um dia tem tarefas diárias e blocos planejados
+- **WHEN** um dia tem tarefas diárias e blocos planejados sem execução vinculada
 - **THEN** tarefas aparecem na região própria, blocos mostram atividade e intervalo tracejado e nenhum dado factual de execução é inferido
 - **AND** conteúdos extensos continuam acessíveis por nomes completos, detalhes e editor, sem encobrir ações
 
 #### Scenario: Consultar tarefa em outro fuso
-- **WHEN** o dispositivo muda de fuso e uma tarefa possui data nominal 10/01 em outro fuso
+- **WHEN** o dispositivo muda de fuso e uma tarefa sem execução vinculada possui data nominal 10/01 em outro fuso
 - **THEN** ela permanece associada ao dia civil 10/01 com seu fuso indicado, sem virar bloco à meia-noite nem aparecer duplicada em dois dias
 
 #### Scenario: Distinguir duração de tarefa e execução
 - **WHEN** uma Daily Task é executada e recebe um ou vários apontamentos
-- **THEN** sua previsão permanece sem duração artificial e os intervalos reais aparecem como execuções na grade
+- **THEN** sua previsão permanece nos dados sem duração artificial e os intervalos reais a substituem visualmente na grade
 - **AND** o vínculo e a possibilidade de retomar permanecem acessíveis sem marcar a atividade como concluída automaticamente
 
 ## ADDED Requirements
@@ -26,8 +26,8 @@ O calendário SHALL mostrar apontamentos finalizados preenchidos, com atividade,
 
 #### Scenario: Confrontar previsão e fato
 - **WHEN** um bloco previsto 09:00–10:00 possui execução real 09:15–10:20
-- **THEN** o fato preenchido e sua duração são distinguíveis da previsão tracejada, que permanece disponível
-- **AND** previsão e execução não geram aviso de sobreposição real entre si nem exigem sobreposição visual obrigatória
+- **THEN** o fato preenchido ocupa o lugar da previsão vinculada na grade, usando 09:15–10:20 e sua duração real
+- **AND** a previsão 09:00–10:00 continua nos dados e em Planejamentos, sem segunda representação lado a lado na grade
 
 #### Scenario: Consultar espontâneo e vários apontamentos
 - **WHEN** há execução espontânea ou retomadas vinculadas à mesma ocorrência
@@ -56,3 +56,24 @@ O calendário SHALL apresentar acima dos controles a atividade em execução, in
 - **WHEN** o usuário consulta execução curta, título longo ou dia com fatos e planejamento próximos
 - **THEN** alcança detalhes e ações por controles nomeados, com foco visível e sem depender apenas de cor, hover ou posição
 - **AND** as interações e formulários de planejamento continuam disponíveis, sem lista cronológica extra no calendário
+
+### Requirement: Substituir somente a previsão correspondente à execução
+O calendário SHALL ocultar a previsão cuja referência completa está vinculada a apontamento não excluído, mesmo com execução em outra data ou fora da janela visível. SHALL conservar previsões independentes e fatos espontâneos. A exclusão do último apontamento vinculado SHALL devolver a previsão. MUST NOT reservar colunas fixas de previsto/real; só intervalos independentes sobrepostos compartilham faixas.
+
+#### Scenario: Executar e retomar a mesma ocorrência
+- **WHEN** uma ocorrência possui um ou vários apontamentos, abertos ou fechados
+- **THEN** somente os fatos aparecem em seu lugar e a previsão vinculada não reaparece ao navegar em datas/fusos
+- **AND** outras ocorrências da mesma atividade e seus dados planejados permanecem intactos
+
+#### Scenario: Excluir ou registrar espontaneamente
+- **WHEN** o usuário exclui o último apontamento vinculado ou cria fato espontâneo sem vínculo
+- **THEN** no primeiro caso a previsão volta e no segundo nenhuma previsão independente é ocultada
+- **AND** intervalos sem sobreposição usam a largura disponível, sem metades reservadas por tipo
+
+### Requirement: Preservar rolagem nativa durante a consulta
+O calendário SHALL permitir rolagem contínua sem reaplicar posições antigas por atualização de estado, relógio ou sincronização. SHALL restaurar posição ao recriar a grade e permitir reposicionamento explícito por Hoje. Rolagem de consulta MUST NOT criar operações de negócio.
+
+#### Scenario: Rolar e atualizar o relógio
+- **WHEN** o usuário rola a grade em qualquer sentido durante atualização de relógio ou confirmação remota
+- **THEN** a rolagem segue a direção solicitada, sem escritas programáticas que disputem a entrada nativa
+- **AND** a posição é preservada na atualização e Hoje continua permitindo o retorno explícito ao horário atual

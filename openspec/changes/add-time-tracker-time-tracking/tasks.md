@@ -1,4 +1,4 @@
-# Tasks — Time Tracking 1.5.0
+# Tasks — Time Tracking 1.5.1
 
 Implementação da [issue #18](https://github.com/jcntck/jcntck.github.io/issues/18), autorizada após homologação explícita da 1.4.1 pelo titular. As caixas concluídas exigem evidência; revisão, produção e homologação ainda não realizadas permanecem abertas. [Design D1–D10 e gates](design.md); specs de [execução](specs/time-tracker-tracking/spec.md), [calendário](specs/time-tracker-calendar/spec.md) e [entrada privada](specs/time-tracker/spec.md). Dependências de Storage, Activities e Scheduling permanecem vigentes.
 
@@ -45,7 +45,7 @@ Implementação da [issue #18](https://github.com/jcntck/jcntck.github.io/issues
 ## 6. Calendário de execução real e duração parcial
 
 - [x] 6.1 Adicionar modelo factual separado de Occurrence e fragmentação por dia/transição, usando interseção e identidade estável. Verificar UTC/Brasília/New York, hora repetida, overnight/limite semanal, entrada espontânea e retomadas sem duplicação nem escrita de consulta (D9/D10; AC-05/07/12).
-- [x] 6.2 Renderizar execução preenchida com rótulos próprios e previsão preservada/tracejada; manter Daily Task sem duração prevista e faixas acessíveis. Verificar previsto 09:00–10:00 versus real 09:15–10:20, múltiplas entradas por ocorrência, títulos longos/blocos curtos e ausência de aviso de sobreposição real entre fato e previsão (AC-05/12).
+- [x] 6.2 Renderizar execução preenchida com rótulos próprios e preservar dados da previsão; manter Daily Task sem duração prevista e intervalos acessíveis. A revisão 1.5.1 (9.2) substitui a previsão vinculada na tela. Verificar previsto 09:00–10:00 versus real 09:15–10:20, múltiplas entradas por ocorrência, títulos longos/blocos curtos e ausência de aviso de sobreposição real entre fato e previsão (AC-05/12).
 - [x] 6.3 Integrar resumo ativo antes dos controles com início, duração parcial e Finalizar/Corrigir, independente do período; atualizar clock/visibilitychange sem persistência. Verificar fim previsto, meia-noite/dias, reload, clock retrocedendo, duração inicial zero, semana distante e nenhuma alteração de scroll/fila/registros causada pelo relógio (AC-03/07/08/12).
 - [x] 6.4 Conectar Iniciar em bloco/tarefa e consulta/correção de fatos ao mesmo formulário da página Apontamentos; preservar editor de planejamento por toque e evitar diálogos concorrentes. Verificar teclado/toque, transição editor → execução sem salvar previsão, referência correta, cancelamento sem commit e eventos de fato sem drag/resize/criação subjacente (D8/D9; AC-01/04/06/12).
 - [x] 6.5 Verificar regressão de calendário/planejamento: cinco padrões, três escopos, cancelamentos, previsão histórica e referências após correção/exclusão de fatos; registrar capturas desktop/mobile nos dois temas e operação por teclado/zoom com ambas as camadas acessíveis (AC-05/07/11/12/13).
@@ -81,7 +81,7 @@ Cada critério mantém o ID da issue #18. Nomes de requisitos referem-se às spe
 | AC-09 — conflito de correção | Validar intervalos; Corrigir; Bloquear reconciliação; D2/D5/D7 | 2.2, 3.2, 3.5, 4.3, 5.4 | Identificar registro conflitante, preservar rascunho e estado; inválido não chega à fila/remoto. |
 | AC-10 — exclusão duplamente confirmada | Excluir; Persistir; D6 | 3.3, 4.2, 4.4, 5.3, 5.5 | Cancelar cada etapa não grava; tombstone, retry, cópia antiga e concorrência sem ressurreição silenciosa. |
 | AC-11 — histórico Completed | Preservar histórico; Bloquear reconciliação; D2 | 3.4, 3.5, 4.3, 5.3, 6.5 | Corrigir/excluir histórico fechado sem reativar; novos apontamentos/retomada/reabertura impedidos. |
-| AC-12 — calendário real sem apagar previsão | Separar tarefas; Representar execução; Manter execução ativa; D9/D10 | 2.5, 6.1–6.6, 7.1 | Preenchimento factual e parcial rotulada, previsão intacta, espontâneo/retomada/DST acessíveis nos dois layouts/temas. |
+| AC-12 — calendário real sem apagar previsão | Separar tarefas; Representar execução; Substituir somente a previsão; Preservar rolagem; Manter execução ativa; D9/D10 | 2.5, 6.1–6.6, 7.1, 9.2–9.3 | Fato substitui a ocorrência vinculada; previsão salva, restauração após última exclusão, espontâneo/retomada/DST acessíveis; rolagem nativa sem realimentação nos dois layouts. |
 | AC-13 — persistência/falhas/conflitos | Persistir; Bloquear reconciliação; D5/D6/D7 | 3.2, 3.4, 4.1–4.5, 5.4, 7.1, 7.2, 8.3 | Falha local/remota, outbox/receipt, dois abertos/sobreposição, adiar/resolver, isolamento e ausência de perda silenciosa. |
 
 ## Workflow follow-up
@@ -95,3 +95,10 @@ Cada critério mantém o ID da issue #18. Nomes de requisitos referem-se às spe
 Aceite anterior explícito registrado no design e no relatório 1.4.1. Implementação, 312 testes Vitest, três arquivos Node, tipos/lint, contratos, carga de 10.000 entradas e regressão de navegador estão no [relatório 1.5.0](../../../docs/releases/1.5.0.md). Registros distinguem a falha inicial de transporte, reexecução aprovada e verificações físicas não realizadas. Status real, teste do titular, merge/produção/tag/site e homologação da nova entrega continuam pendentes.
 
 CI da entrega de aplicação: Dev 52845498327, success no SHA f81153861529469c255375ae5017fa9aad678297, com todas as etapas executadas. Vínculo formal e encerramento da #18 conferidos na leitura pública do GitHub. O CI de cada commit documental posterior também é acompanhado no head atual e registrado na descrição/checks do PR #32. Restam 1.2 e 8.1–8.3; não representam verificações concluídas.
+
+## 9. Correções de revisão — 1.5.1
+
+- [x] 9.1 Alinhar pacote, lockfile e alvo a 1.5.1; registrar decisão do titular nas specs/design/contratos. Verificar release/OpenSpec e preservar evidências anteriores da 1.5.0.
+- [ ] 9.2 Substituir visualmente previsões vinculadas por suas execuções, removendo faixas fixas Previsto/Real e preservando planejamento no armazenamento. Verificar referência exata, várias entradas, espontâneo, aberto sem duração, outros dias, overnight/DST, exclusão e próxima previsão por unitários e navegador nos dois layouts.
+- [ ] 9.3 Reproduzir o ciclo de scrollTop com rolagem nativa e corrigir a realimentação entre scroll/estado/efeito. Verificar roda/toque, ambos sentidos, posições próximas às bordas, atualização de relógio e base, restauração e Hoje; registrar evidência sem novas escritas de negócio.
+- [ ] 9.4 Executar checks pertinentes, registrar roteiro/evidências 1.5.1, enviar ao mesmo PR #32 e acompanhar Dev do SHA atual até terminar; verificar vínculo #18 e manter revisão/merge/produção/homologação com o titular.

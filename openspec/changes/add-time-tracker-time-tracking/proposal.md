@@ -6,7 +6,7 @@ O Time Tracker 1.4.1 já possui cadastros, planejamento, calendário e persistê
 
 ## Version
 
-`1.5.0` — versão explicitamente aprovada no corpo da issue #18. Implementação autorizada pelo titular após confirmar testes em produção e homologação da 1.4.1. Aplicação, lockfile e seleção da entrega estão alinhados a `1.5.0`; tag e publicação somente após merge exclusivo do titular.
+`1.5.1` — versão explicitamente aprovada no corpo da issue #18. Implementação autorizada pelo titular após confirmar testes em produção e homologação da 1.4.1. Patch autorizado pelos ajustes de revisão do titular após entrega para teste no PR #32. Aplicação, lockfile e alvo estão alinhados a `1.5.1`; tag e publicação somente após merge exclusivo do titular.
 
 ## What Changes
 
@@ -15,7 +15,7 @@ O Time Tracker 1.4.1 já possui cadastros, planejamento, calendário e persistê
 - Associar ocorrência explicitamente ou por correspondência de atividade e contexto. Critério confirmado pelo titular neste planejamento: Time Block contendo o check-in; Daily Task da data do check-in em seu fuso. Uma candidata vincula automaticamente; várias oferecem seleção ou espontâneo; nenhuma resulta em espontâneo.
 - Recuperar execução aberta depois de refresh, meia-noite e alternância sequencial de dispositivos com confirmação remota; não inferir check-out por relógio ou previsão.
 - Oferecer consulta e formulários de registro retroativo/correção, inclusive histórico de atividade concluída, e exclusão após dupla confirmação com tombstone durável.
-- Mostrar execução preenchida no calendário, duração parcial identificada e acesso permanente ao apontamento ativo, preservando a previsão e os contratos de interseção para análise futura.
+- Mostrar execução preenchida substituindo visualmente a previsão vinculada, com duração parcial e acesso ao ativo. Preservar os dados planejados para análise e manter rolagem nativa estável.
 - Reutilizar commits atômicos, IndexedDB por conta, documento próprio no Drive, fila, revisões, recibos e resolução manual da #15. Exercitar conflitos de execução e exclusão sem prometer exclusividade entre dispositivos desconectados.
 
 Fora do escopo: Quick Actions/favoritas/cadastro mínimo/troca atômica (#19), relatórios completos (#20), notificações de apontamentos faltantes, replanejamento assistido, Google Calendar e infraestrutura paga.

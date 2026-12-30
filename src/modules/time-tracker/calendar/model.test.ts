@@ -13,6 +13,13 @@ function fixture(rule: Partial<Rule> = {}, dailyTask = false) {
   return { records, row, activity, data, query: (from = '2027-01-01', days = 7, zone = 'UTC') => calendarOccurrences(records, from, days, zone, time) }
 }
 describe('projeção de calendário sem persistência', () => {
+  it('ignora próxima previsão executada antecipadamente sem apagar sua projeção histórica',()=>{
+    const f=fixture(),before=JSON.stringify(f.records),[first,second]=f.query()
+    const hidden=new Set([first.key])
+    expect(nextOccurrence(f.records,'2027-01-01T08:00:00.000Z','UTC',time,hidden)?.key).toBe(second.key)
+    expect(nextProjection(f.records,'UTC',time,hidden)('2027-01-01T08:00:00.000Z')?.key).toBe(second.key)
+    expect(f.query()[0].key).toBe(first.key);expect(JSON.stringify(f.records)).toBe(before)
+  })
   it('mantém tarefas no dia civil original mesmo com deslocamento de 26 horas', () => {
     const f = fixture({ zone: 'Pacific/Kiritimati' }, true), baseline = JSON.stringify(f.records)
     expect(f.query('2027-01-01', 1, 'Etc/GMT+12').map(o => o.date)).toEqual(['2027-01-01'])

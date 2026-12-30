@@ -1,4 +1,4 @@
-# Design — Time Tracking 1.5.0
+# Design — Time Tracking 1.5.1
 
 ## Context
 
@@ -103,13 +103,14 @@ Alternativa considerada: tudo em botões rápidos da grade. Descartada por antec
 
 ### D9 — Fatos e previsão como camadas independentes
 
-Adicionar um modelo de apresentação de entradas, mantendo fatos separados de Occurrence. Grade pode usar faixas visuais de Previsto/Real na mesma coluna diária, com legenda e detalhes por formulário; não exigir coordenadas iguais ou apagar previsão quando houver execução. Blocos reais preenchidos e rótulos Finalizado/Em andamento; só o trecho `[startedAt, now)` de aberto é desenhado. Zero de duração ainda não produz altura factual artificial: resumo e alvo de acesso permanecem disponíveis. Não oferecer drag/resize real; bloquear propagação de seus eventos para a criação de planejamento.
+Adicionar um modelo de apresentação de entradas, mantendo fatos separados de Occurrence. Conforme correção solicitada pelo titular após a entrega 1.5.0, uma ocorrência com apontamento não excluído deixa de aparecer como previsão no calendário; seus fatos preenchidos a substituem. A identidade completa da referência determina a correspondência, inclusive fora da janela visível, em retomadas, overnight e horário real diferente do previsto. Espontâneos não ocultam previsões sem vínculo. Ao excluir o último apontamento vinculado, a previsão volta. Daily Task executada também deixa a região de previsão, mantendo seus intervalos reais na grade e retomada em Apontamentos.
 
+Não reservar metades da coluna a Previsto/Real. Fatos e previsões restantes usam a largura disponível; somente intervalos independentes realmente sobrepostos compartilham faixas. Todos os dados de planejamento permanecem intactos em Planejamentos e para análise. A próxima previsão ignora as ocorrências já representadas por execução. Zero de duração aberto continua acessível no resumo, sem altura factual artificial; não há drag/resize real nem propagação para gestos de planejamento.
 Reutilizar aritmética de dia/DST do modelo visual, extraindo cálculo puro de fragmentos se necessário sem converter fato em planejamento. Overnight, corte semanal e hora repetida produzem vários fragmentos do mesmo ID; horário completo/offset nos detalhes e consulta alternativa em Apontamentos. Previsão sobreposta a fato não é conflito real e não dispara aviso de execução simultânea. Daily Task continua acima da grade sem duração prevista; suas execuções são fatos horários na grade, possivelmente em outra data/fuso visível.
 
-Clock local em memória com atualização de minuto e visibilitychange é suficiente para resumo/grade; agora padrão do comando vem do clock preciso. Limpar timers e atualizar ao voltar à aba. Não mover data/scroll nem escrever em cada tick. Permitir retorno a Hoje pelo controle existente.
+Clock local em memória com atualização de minuto e visibilitychange é suficiente para resumo/grade; agora padrão do comando vem do clock preciso. A posição de rolagem é mantida em ref, sem setState por evento scroll ou realimentação por efeito. Aplicar scrollTop apenas ao montar/restaurar a grade e ao comando explícito Hoje. Atualizações de relógio, confirmação remota e conteúdo não disputam a rolagem nativa. Limpar timers e manter data/scroll nos ticks.
 
-Alternativa considerada: substituir a previsão pelo fato ou gravar um estado de execução em cada ocorrência. Ambas eliminariam comparação histórica ou duplicariam dados derivados.
+A alternativa anterior de faixas dedicadas Previsto/Real foi rejeitada pelo titular na revisão. Substituir a representação visual não elimina previsão dos dados nem exige gravar estado de execução em ocorrência.
 
 ### D10 — Contrato temporal para consumidores, sem entregar Analytics
 
@@ -160,3 +161,7 @@ Reasoning recomendado para aplicar: **High (alto)**, por envolver precisão temp
 ## Autorização de aplicação — 29/12/2026
 
 O titular confirmou nesta sessão: “Sim, confirmo pode seguir”, em resposta explícita sobre os testes em produção e homologação funcional da 1.4.1. O pedido anterior de aplicação e esse aceite satisfazem a tarefa 1.1. A entrega 1.5.0 ainda requer seus próprios checks, teste e homologação; nenhuma verificação manual desta nova entrega é presumida. Status permanece sem ferramenta de alteração, com tarefa 1.2 pendente.
+
+## Revisão solicitada — 1.5.1
+
+O titular solicitou que execução substitua visualmente sua previsão e relatou tremor ao rolar. Correções pertencem ao mesmo PR #32, com patch autorizado por AGENTS.md. A previsão continua persistida e consultável em Planejamentos; não há nova feature ou migração. A rolagem é investigada por eventos nativos e instrumentação de escritas em scrollTop, sem presumir que testes anteriores já cobriam o problema.

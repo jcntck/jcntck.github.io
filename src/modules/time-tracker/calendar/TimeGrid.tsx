@@ -1,16 +1,17 @@
 import { formatDate } from '../../../shared/presentation/date-time'
-import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type RefObject } from 'react'
 import type { CivilTime } from '../domain/civil-time'
 import type { Occurrence } from '../domain/scheduling'
 import { calendarDay, changeProposal, clockTime, occurrenceLabel, selectionProposal, type Fragment, type IntervalProposal } from './model'
 import type { EntryFragment } from './entries'
 import type { RecordVersion } from '../domain/model'
 import { entryLabel } from '../tracking-view'
+import { intervalLanes } from './layout'
 
 type Day = ReturnType<typeof calendarDay>
 type Gesture = { id: number; date: string; minute: number; x: number; y: number; mode: 'select' | 'move' | 'start' | 'end'; occurrence?: Occurrence; moved: boolean; target: HTMLElement }
 interface Props {
-  days: Day[]; zone: string; time: CivilTime; now: string; wide: boolean; disabled: boolean; scroll: number
+  days: Day[]; zone: string; time: CivilTime; now: string; wide: boolean; disabled: boolean; scrollPosition: RefObject<number>
   onScroll: (top: number) => void; name: (o: Occurrence) => string
   onChoose: (o: Occurrence, opener: HTMLElement, touch: boolean) => void
   onEdit: (o: Occurrence, opener: HTMLElement) => void
@@ -20,11 +21,15 @@ interface Props {
   onEntry?: (row: RecordVersion, opener: HTMLElement) => void
 }
 const HEIGHT = 1536
-export function TimeGrid({ days, zone, time, now, wide, disabled, scroll, onScroll, name, onChoose, onEdit, onPropose, entries = [], entryName = () => 'Execução', onEntry }: Props) {
+export function TimeGrid({ days, zone, time, now, wide, disabled, scrollPosition, onScroll, name, onChoose, onEdit, onPropose, entries = [], entryName = () => 'Execução', onEntry }: Props) {
   const board = useRef<HTMLDivElement | null>(null), scroller = useRef<HTMLDivElement | null>(null), gesture = useRef<Gesture | undefined>(undefined)
   const suppressed = useRef(false), lastPointer = useRef('mouse')
   const [preview, setPreview] = useState<{ date: string; proposal: IntervalProposal }>(), [error, setError] = useState('')
-  useEffect(() => { if (scroller.current) scroller.current.scrollTop = scroll }, [scroll])
+  useLayoutEffect(() => { if (scroller.current) scroller.current.scrollTop = scrollPosition.current }, [scrollPosition])
+  const layouts = useMemo(()=>new Map(days.map(day=>[day.date,intervalLanes([
+    ...day.fragments.map(f=>({key:`planned:${f.occurrence.key}`,start:f.start,end:f.end})),
+    ...entries.filter(f=>f.date===day.date).map(f=>({key:`entry:${f.entry.id}`,start:f.start,end:f.end})),
+  ])])),[days,entries])
   useEffect(() => {
     const cancel = () => { const current = gesture.current; gesture.current = undefined; if (current?.target.hasPointerCapture(current.id)) current.target.releasePointerCapture(current.id); setPreview(undefined) }
     const key = (event: KeyboardEvent) => { if (event.key === 'Escape') cancel() }
@@ -77,9 +82,9 @@ export function TimeGrid({ days, zone, time, now, wide, disabled, scroll, onScro
   const dayToday = time.dateAt(now, zone), minuteNow = time.at(now, zone).minute
   function occurrence(fragment: Fragment, day: Day) {
     const o = fragment.occurrence, label = `${name(o)} · ${occurrenceLabel(o, time, zone)}${day.conflicts.has(o.key) ? ' · Sobreposição planejada' : ''}${fragment.continuesBefore ? ' · Continua do trecho anterior' : ''}${fragment.continuesAfter ? ' · Continua no trecho seguinte' : ''}`
-    const available = entries.some(e => e.date === day.date) ? 50 : 100
-    const width = available / fragment.lanes / fragment.repeatLanes
-    return <div key={fragment.key} className={`calendar-block${day.conflicts.has(o.key) ? ' calendar-conflict' : ''}`} style={{ top: `${fragment.top / 1440 * 100}%`, height: `${fragment.height / 1440 * 100}%`, left: `calc(${fragment.lane * available / fragment.lanes + fragment.repeatLane * width}% + 2px)`, width: `calc(${width}% - 4px)` }}>
+    const layout = layouts.get(day.date)!.get(`planned:${o.key}`)!
+    const width = 100 / layout.lanes / fragment.repeatLanes
+    return <div key={fragment.key} className={`calendar-block${day.conflicts.has(o.key) ? ' calendar-conflict' : ''}`} style={{ top: `${fragment.top / 1440 * 100}%`, height: `${fragment.height / 1440 * 100}%`, left: `calc(${layout.lane * 100 / layout.lanes + fragment.repeatLane * width}% + 2px)`, width: `calc(${width}% - 4px)` }}>
       <button type="button" className="calendar-block-main" title={label} aria-label={label} onPointerDown={event => start(event, day.date, 'move', o)} onClick={event => { event.stopPropagation(); if (suppressed.current) { suppressed.current = false; return } onChoose(o, event.currentTarget, lastPointer.current === 'touch') }} onDoubleClick={event => { event.stopPropagation(); onEdit(o, event.currentTarget) }}>
         <strong>{name(o)}</strong><span>{time.at(o.start!, zone).time}–{time.at(o.end!, zone).time}</span>
         {fragment.continuesBefore && <small>↑ Continuação</small>}{fragment.continuesAfter && <small>↓ Continua</small>}
@@ -101,9 +106,9 @@ export function TimeGrid({ days, zone, time, now, wide, disabled, scroll, onScro
             {day.transitions.map(t => <div key={t.instant} className="calendar-transition" style={{ top: `${Math.min(t.beforeMinute, t.afterMinute) / 1440 * 100}%`, height: `${Math.abs(t.deltaMinutes) / 1440 * 100}%` }}><span>{t.deltaMinutes > 0 ? 'Salto de fuso' : 'Hora repetida · dois offsets'}</span></div>)}
             {day.fragments.map(f => occurrence(f, day))}
             {entries.filter(f => f.date === day.date).map(f => {
-              const base = day.fragments.length ? 50 : 0, width = (100-base)/f.repeatLanes
+              const layout = layouts.get(day.date)!.get(`entry:${f.entry.id}`)!, width = 100/layout.lanes/f.repeatLanes
               const label = `Execução · ${entryName(f.entry)} · ${entryLabel(f.entry, zone, now)}${f.continuesBefore?' · Continuação':''}${day.transitions.length?` · UTC${f.offset}`:''}`
-              return <div key={f.key} className={`calendar-block calendar-entry${f.entry.payload.endedAt===null?' is-open':''}`} style={{top:`${f.top/1440*100}%`,height:`${f.height/1440*100}%`,left:`calc(${base+f.repeatLane*width}% + 2px)`,width:`calc(${width}% - 4px)`}}>
+              return <div key={f.key} className={`calendar-block calendar-entry${f.entry.payload.endedAt===null?' is-open':''}`} style={{top:`${f.top/1440*100}%`,height:`${f.height/1440*100}%`,left:`calc(${layout.lane*100/layout.lanes+f.repeatLane*width}% + 2px)`,width:`calc(${width}% - 4px)`}}>
                 <button type="button" className="calendar-block-main" aria-label={label} title={label} onPointerDown={e=>e.stopPropagation()} onDoubleClick={e=>e.stopPropagation()} onClick={e=>{e.stopPropagation();onEntry?.(f.entry,e.currentTarget)}}><strong>{entryName(f.entry)}</strong><span>{f.entry.payload.endedAt===null?'Em andamento · parcial':'Finalizado'}</span>{f.continuesBefore&&<small>↑ Continuação</small>}{f.continuesAfter&&<small>↓ Continua</small>}{day.transitions.length>0&&<small>UTC{f.offset}</small>}</button>
               </div>
             })}

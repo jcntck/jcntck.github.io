@@ -1,6 +1,6 @@
-# Contrato de apontamentos — Time Tracker 1.5.0
+# Contrato de apontamentos — Time Tracker 1.5.1
 
-Implementação da [issue #18](https://github.com/jcntck/jcntck.github.io/issues/18), [change e decisões](../openspec/changes/add-time-tracker-time-tracking/design.md). Estende [armazenamento](time-tracker-storage-contract.md), [planejamento](time-tracker-scheduling-contract.md) e [calendário](time-tracker-calendar-contract.md). Publicação e homologação da 1.5.0 dependem das etapas do [relatório](releases/1.5.0.md).
+Implementação da [issue #18](https://github.com/jcntck/jcntck.github.io/issues/18), [change e decisões](../openspec/changes/add-time-tracker-time-tracking/design.md). Estende [armazenamento](time-tracker-storage-contract.md), [planejamento](time-tracker-scheduling-contract.md) e [calendário](time-tracker-calendar-contract.md). Publicação e homologação da 1.5.1 dependem das etapas do [relatório de revisão](releases/1.5.1.md); a [entrega inicial](releases/1.5.0.md) conserva suas evidências históricas.
 
 ## Identidade e intervalo factual
 
@@ -51,12 +51,12 @@ Apontamentos: `/#/time-tracker/entries`, filtros por interseção/atividade, sem
 
 Base local inicializada permite operar sem Drive com login válido. Refresh recupera fatos/fila, mas token Drive não é persistido: reconectar quando necessário. Uso sequencial: A inicia e aguarda confirmação; B conecta mesma conta e relê antes de operar; B encerra/confirma; A relê. Resposta perdida usa receipts/releitura e conserva edição posterior ao envio. Não há exclusividade global offline ou envio com aplicação fechada.
 
-Calendário mostra fatos preenchidos e previsão tracejada preservada. Aberto desenha só o trecho até agora, com parcial rotulada e resumo acessível fora do período. Não encerra ao fim da previsão, meia-noite ou fechamento do navegador. Fragmentos por dia/DST mantêm ID; fatos usam formulário e não arraste/resize. Consulta/relógio não criam operações; fila anterior pode ser retomada conforme Storage.
+Calendário substitui a previsão vinculada por seus fatos preenchidos. Compara a referência completa, considerando também fatos fora da janela/abertos sem duração; não oculta outras datas ou atividades espontâneas por heurística de nome/horário. Não há faixas fixas Previsto/Real. Múltiplas retomadas mantêm a substituição; a exclusão do último fato restaura a previsão tracejada. Daily Task vinculada sai da faixa de tarefas previstas. Planejamentos permanecem intactos no armazenamento e na consulta de séries/análise. A próxima previsão desconsidera ocorrências já executadas. Intervalos independentes sobrepostos continuam acessíveis por colunas compartilhadas. Aberto desenha só o trecho até agora, com parcial rotulada e resumo acessível fora do período. Não encerra ao fim da previsão, meia-noite ou fechamento do navegador. Fragmentos por dia/DST mantêm ID; fatos usam formulário e não arraste/resize. Consulta/relógio não criam operações; fila anterior pode ser retomada conforme Storage.
 
 Duração em período: `max(0,min(E.end,P.end)-max(E.start,P.start))`. Limites civis convertem-se individualmente a UTC: dias podem ter 23/25h. Contagem usa check-in; dias distintos exigem interseção positiva. 23:00–01:00 corresponde a um fato, 2h, 1h/dia, contagem no primeiro dia e dois dias distintos; fim exato à meia-noite não soma próximo dia. Aberto só fornece parcial visual, sem agregado histórico consolidado ou relatório nesta versão.
 
 ## Evidências e limites
 
-Domínio, serviço, codec, IndexedDB real, remoto controlado e Playwright mapeiam AC-01–13 nas tarefas da change. Fixtures são sintéticas; não geram demonstrações em produção. A medida local cobre 10.000 entradas/200 itens visuais e aberto antigo limitado à janela; tempo/ambiente ficam no relatório. Testes físicos Google/Drive, leitor de tela, cotas efetivas e homologação da 1.5.0 permanecem pendentes até relato/evidência próprios.
+Domínio, serviço, codec, IndexedDB real, remoto controlado e Playwright mapeiam AC-01–13 nas tarefas da change. Fixtures são sintéticas; não geram demonstrações em produção. A medida local cobre 10.000 entradas/200 itens visuais e aberto antigo limitado à janela; tempo/ambiente ficam no relatório. Testes físicos Google/Drive, leitor de tela, cotas efetivas e homologação da 1.5.1 permanecem pendentes até relato/evidência próprios.
 
 Voltar ao [índice](README.md).

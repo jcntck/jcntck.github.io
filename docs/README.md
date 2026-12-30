@@ -22,7 +22,7 @@ Os documentos em `product/` descrevem funcionalidades planejadas e decisões de 
 | Documento | Conteúdo |
 | --- | --- |
 | [Time Tracker — visão de produto](product/time-tracker/README.md) | Objetivo, princípios, escopo do MVP e evolução planejada. |
-| [Planejamento Time Tracking — 1.5.0](../openspec/changes/add-time-tracker-time-tracking/proposal.md) | Change da issue #18: proposta, design, specs e tarefas com matriz AC-01–AC-13; implementação autorizada após homologação explícita da 1.4.1. |
+| [Planejamento Time Tracking — 1.5.1](../openspec/changes/add-time-tracker-time-tracking/proposal.md) | Change da issue #18: proposta, design, specs e tarefas com matriz AC-01–AC-13; implementação autorizada após homologação explícita da 1.4.1. |
 
 ## Como interpretar estes documentos
 
@@ -42,9 +42,10 @@ ADRs descrevem decisões; mudanças futuras devem registrar a substituição da 
 
 ## Contratos das novas entregas
 
-- [Apontamentos Time Tracker — 1.5.0](time-tracker-tracking-contract.md): execução real, associação, correção/exclusão e recuperação local/remota.
+- [Apontamentos Time Tracker — 1.5.1](time-tracker-tracking-contract.md): execução real, associação, correção/exclusão e recuperação local/remota.
+- [Correções de revisão Time Tracker 1.5.1](releases/1.5.1.md): substituição visual da previsão vinculada e estabilidade da rolagem.
 - [Entrega Time Tracker 1.5.0](releases/1.5.0.md): roteiro, checks e pendências de revisão/publicação/homologação.
-- [Calendário Time Tracker — 1.4.1](time-tracker-calendar-contract.md): interação, fusos, acessibilidade e confirmação do planejamento.
+- [Calendário Time Tracker — 1.5.1](time-tracker-calendar-contract.md): interação, fusos, acessibilidade e confirmação do planejamento.
 - [Correções de revisão Time Tracker 1.4.1](releases/1.4.1.md): publicação, sete ajustes de layout, evidências, arquivo administrativo e pendências da entrega do PR #30.
 - [Entrega Time Tracker 1.4.0](releases/1.4.0.md): roteiro, evidências e estado real da entrega.
 - [Planejamentos Time Tracker — 1.3.0](time-tracker-scheduling-contract.md): regras temporais, identidade, histórico e gerenciamento publicados.

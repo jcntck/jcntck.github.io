@@ -10,5 +10,4 @@
 .calendar-entry { border-style:solid; border-color:var(--accent); background:var(--accent-soft); }
 .calendar-entry .calendar-block-main { cursor:pointer; border-left:4px solid var(--accent); }
 .calendar-entry.is-open { border-color:var(--primary); }
-.calendar-day-column.has-entries>.calendar-block:not(.calendar-entry) { max-width:calc(50% - 4px); }
 .calendar-page .entry-dialog button { white-space:normal; }

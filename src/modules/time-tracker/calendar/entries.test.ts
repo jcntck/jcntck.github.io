@@ -1,9 +1,17 @@
 import { expect, it } from 'vitest'
 import { civilTime as time } from '../adapters/civil-time'
-import { entryFragments } from './entries'
+import { entryFragments, executedOccurrenceKeys } from './entries'
 import type { RecordVersion } from '../domain/model'
 const id=(n:number)=>`00000000-0000-4000-8000-${String(n).padStart(12,'0')}`
 const entry=(n:number,start:string,end:string|null):RecordVersion=>({kind:'time-entry',id:id(n),revision:id(n+10000),payloadVersion:1,payload:{activityId:id(1),startedAt:start,endedAt:end}})
+it('considera a referência completa de todas as execuções, inclusive fora da janela e sem duração, ignorando exclusões e espontâneos',()=>{
+  const ref={scheduleId:id(10),ruleId:id(20),nominalDate:'2027-01-04'}
+  const first={...entry(2,'2027-02-01T08:00:00.000Z',null),payload:{...entry(2,'2027-02-01T08:00:00.000Z',null).payload,occurrenceRef:ref}}
+  const second={...first,id:id(3),payload:{...first.payload,endedAt:'2027-02-01T09:00:00.000Z'}}
+  expect([...executedOccurrenceKeys([first,second,entry(4,'2027-01-04T09:00:00.000Z',null)])]).toEqual([`${id(10)}/${id(20)}/2027-01-04`])
+  expect(executedOccurrenceKeys([{...first,deleted:true},{...second,deleted:true}]).size).toBe(0)
+  expect(executedOccurrenceKeys([first]).has(`${id(10)}/${id(20)}/2027-01-05`)).toBe(false)
+})
 it('fragmenta fato overnight e corte semanal sem alterar identidade',()=>{
   const e=entry(2,'2027-01-03T23:00:00.000Z','2027-01-04T01:00:00.000Z')
   const parts=entryFragments([e],'2027-01-03',2,'UTC','2027-01-05T12:00:00.000Z',time)

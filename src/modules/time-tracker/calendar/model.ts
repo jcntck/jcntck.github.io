@@ -22,23 +22,23 @@ export function calendarOccurrences(records: Record<string, RecordVersion>, from
   }
   return [...found.values()].sort((a, b) => (a.start ?? a.date).localeCompare(b.start ?? b.date) || a.key.localeCompare(b.key))
 }
-export function nextOccurrence(records: Record<string, RecordVersion>, now: string, zone: string, time: CivilTime): Occurrence | undefined {
+export function nextOccurrence(records: Record<string, RecordVersion>, now: string, zone: string, time: CivilTime, executed: ReadonlySet<string> = new Set()): Occurrence | undefined {
   const today = time.dateAt(now, zone)
   const blocks = Object.fromEntries(Object.entries(records).filter(([, row]) => row.kind !== 'schedule' || records[`activity:${row.payload.activityId}`]?.payload.modality === 'Time Block'))
   if (!scheduleRows(blocks).length) return
   for (let day = 0; day < 366; day += day === 0 ? 1 : 31) {
     const rows = calendarOccurrences(blocks, time.addDays(today, day), Math.min(day === 0 ? 1 : 31, 366 - day), zone, time)
-    const next = rows.filter(o => !o.issue && o.start && o.start > now).sort((a, b) => a.start!.localeCompare(b.start!) || a.key.localeCompare(b.key))[0]
+    const next = rows.filter(o => !executed.has(o.key) && !o.issue && o.start && o.start > now).sort((a, b) => a.start!.localeCompare(b.start!) || a.key.localeCompare(b.key))[0]
     if (next) return next
   }
 }
 /** Cache is private to one document/zone; clock ticks do not expand unchanged rules. */
-export function nextProjection(records: Record<string, RecordVersion>, zone: string, time: CivilTime) {
+export function nextProjection(records: Record<string, RecordVersion>, zone: string, time: CivilTime, executed: ReadonlySet<string> = new Set()) {
   let cached: Occurrence | undefined, day = '', previous = ''
   return (now: string) => {
     const today = time.dateAt(now, zone)
     if (today !== day || now < previous || cached && cached.start! <= now) {
-      cached = nextOccurrence(records, now, zone, time); day = today
+      cached = nextOccurrence(records, now, zone, time, executed); day = today
     }
     previous = now
     return cached

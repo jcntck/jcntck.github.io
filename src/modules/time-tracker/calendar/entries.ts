@@ -1,6 +1,10 @@
 import type { CivilTime } from '../domain/civil-time'
 import type { RecordVersion } from '../domain/model'
 import { entryData } from '../domain/tracking'
+import { refKey } from '../domain/scheduling'
+export function executedOccurrenceKeys(entries: RecordVersion[]): ReadonlySet<string> {
+  return new Set(entries.filter(row=>!row.deleted).flatMap(row=>{const ref=entryData(row).occurrenceRef;return ref?[refKey(ref)]:[]}))
+}
 export interface EntryFragment { entry:RecordVersion;key:string;date:string;start:string;end:string;top:number;height:number;repeatLane:number;repeatLanes:number;continuesBefore:boolean;continuesAfter:boolean;offset:string }
 export function entryFragments(entries:RecordVersion[],from:string,days:number,zone:string,now:string,time:CivilTime):EntryFragment[] {
   const result:EntryFragment[]=[]
