@@ -1,0 +1,13 @@
+{
+  "command": "npx playwright test tests/browser/time-tracker-tracking.spec.ts --grep 'pagina 21 entradas' --reporter=json",
+  "stats": {
+    "startTime": "2026-12-30T23:32:05.849Z",
+    "duration": 8314.723,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "timeoutsChanged": false,
+  "sourceCommit": "755aa33d0540e8df07b5c3dd311d5633f2d102b5"
+}

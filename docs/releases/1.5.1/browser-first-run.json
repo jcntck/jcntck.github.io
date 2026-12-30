@@ -1,0 +1,1132 @@
+{
+  "sourceCommit": "755aa33d0540e8df07b5c3dd311d5633f2d102b5",
+  "command": "npx playwright test --reporter=json",
+  "stats": {
+    "startTime": "2026-12-30T23:27:50.093Z",
+    "duration": 239834.46099999998,
+    "expected": 82,
+    "skipped": 3,
+    "unexpected": 1,
+    "flaky": 0
+  },
+  "cases": [
+    {
+      "file": "auth.spec.ts",
+      "scenario": "restaura login após refresh, mantém Drive independente e sincroniza com fetch nativo",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 2622,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "auth.spec.ts",
+      "scenario": "restaura login após refresh, mantém Drive independente e sincroniza com fetch nativo",
+      "project": "mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 2507,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "auth.spec.ts",
+      "scenario": "logout propaga entre abas e sessão de trinta dias não é restaurada após o limite",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1940,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "auth.spec.ts",
+      "scenario": "logout propaga entre abas e sessão de trinta dias não é restaurada após o limite",
+      "project": "mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1902,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "auth.spec.ts",
+      "scenario": "SDK Firebase real persiste e restaura sem sobrescrever o login com estado anônimo",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1733,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "auth.spec.ts",
+      "scenario": "SDK Firebase real persiste e restaura sem sobrescrever o login com estado anônimo",
+      "project": "mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1803,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "manga-library.spec.ts",
+      "scenario": "pagina 126 obras com capas externas, falha visual e tempo completo sem chamadas Drive ao navegar",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 6338,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "manga-library.spec.ts",
+      "scenario": "pagina 126 obras com capas externas, falha visual e tempo completo sem chamadas Drive ao navegar",
+      "project": "mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 6869,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "manga-merge.spec.ts",
+      "scenario": "mescla cache após refresh com obras exclusivas e atualizações individuais do Drive",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 3176,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "manga-merge.spec.ts",
+      "scenario": "mescla cache após refresh com obras exclusivas e atualizações individuais do Drive",
+      "project": "mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 3550,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "mangas.spec.ts",
+      "scenario": "registra, sincroniza, corrige e reabre leituras pelo mesmo estado compartilhado",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 8383,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "mangas.spec.ts",
+      "scenario": "registra, sincroniza, corrige e reabre leituras pelo mesmo estado compartilhado",
+      "project": "mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 9429,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "reading-workflow.spec.ts",
+      "scenario": "abas, tipos, capítulo, cache e sincronização em um clique",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 7200,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "reading-workflow.spec.ts",
+      "scenario": "abas, tipos, capítulo, cache e sincronização em um clique",
+      "project": "mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 7501,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "shell.spec.ts",
+      "scenario": "abre, atualiza e identifica a aplicação sem erros",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 512,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "shell.spec.ts",
+      "scenario": "abre, atualiza e identifica a aplicação sem erros",
+      "project": "mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 687,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "shell.spec.ts",
+      "scenario": "recupera rota inexistente e navega pelo teclado",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1276,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "shell.spec.ts",
+      "scenario": "recupera rota inexistente e navega pelo teclado",
+      "project": "mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1285,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "shell.spec.ts",
+      "scenario": "mantém rotas pessoais ocultas e pede login no endereço direto",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 323,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "shell.spec.ts",
+      "scenario": "mantém rotas pessoais ocultas e pede login no endereço direto",
+      "project": "mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 321,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "shell.spec.ts",
+      "scenario": "tema persiste, navegação recolhe e favicon ICO identifica a guia",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 642,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "shell.spec.ts",
+      "scenario": "tema persiste, navegação recolhe e favicon ICO identifica a guia",
+      "project": "mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 839,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "time-tracker-activities.spec.ts",
+      "scenario": "gerencia catálogo, histórico e pendências locais pelo formulário",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 8066,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "time-tracker-activities.spec.ts",
+      "scenario": "gerencia catálogo, histórico e pendências locais pelo formulário",
+      "project": "mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 8432,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "time-tracker-calendar-review.spec.ts",
+      "scenario": "execução substitui somente sua previsão vinculada e usa a largura da coluna",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 4369,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "time-tracker-calendar-review.spec.ts",
+      "scenario": "execução substitui somente sua previsão vinculada e usa a largura da coluna",
+      "project": "mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 4381,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "time-tracker-calendar-review.spec.ts",
+      "scenario": "vínculo de tarefa fora da janela substitui somente a tarefa de origem; espontâneo mantém previsão",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 3893,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "time-tracker-calendar-review.spec.ts",
+      "scenario": "vínculo de tarefa fora da janela substitui somente a tarefa de origem; espontâneo mantém previsão",
+      "project": "mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 3909,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "time-tracker-calendar-review.spec.ts",
+      "scenario": "rolagem nativa não recebe escritas de retorno e mantém posição em atualização do relógio",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 5207,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "time-tracker-calendar-review.spec.ts",
+      "scenario": "rolagem nativa não recebe escritas de retorno e mantém posição em atualização do relógio",
+      "project": "mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 5575,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "time-tracker-calendar.spec.ts",
+      "scenario": "consulta semanal/diária, tarefas, relógio, temas e navegação sem gravar",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 4499,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "time-tracker-calendar.spec.ts",
+      "scenario": "consulta semanal/diária, tarefas, relógio, temas e navegação sem gravar",
+      "project": "mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 4966,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "time-tracker-calendar.spec.ts",
+      "scenario": "edita por minuto, exige escopo, cancela com histórico e restaura offline",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 6445,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "time-tracker-calendar.spec.ts",
+      "scenario": "edita por minuto, exige escopo, cancela com histórico e restaura offline",
+      "project": "mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 6487,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "time-tracker-calendar.spec.ts",
+      "scenario": "formulário único, escopos de série, baseline concorrente, teclado e recuperação remota",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 10092,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "time-tracker-calendar.spec.ts",
+      "scenario": "formulário único, escopos de série, baseline concorrente, teclado e recuperação remota",
+      "project": "mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 10412,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "time-tracker-calendar.spec.ts",
+      "scenario": "seleciona, move, resize e double click propõem sem gravar antes da confirmação",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 5259,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "time-tracker-calendar.spec.ts",
+      "scenario": "seleciona, move, resize e double click propõem sem gravar antes da confirmação",
+      "project": "mobile",
+      "status": "skipped",
+      "results": [
+        {
+          "status": "skipped",
+          "durationMs": 97,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "time-tracker-calendar.spec.ts",
+      "scenario": "cria bloco/tarefa por formulário, trata falha local e remove rascunho após logout",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 5012,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "time-tracker-calendar.spec.ts",
+      "scenario": "cria bloco/tarefa por formulário, trata falha local e remove rascunho após logout",
+      "project": "mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 4896,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "time-tracker-calendar.spec.ts",
+      "scenario": "interrompe gesto por Escape, perda de captura, navegação e mudança de layout",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 4869,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "time-tracker-calendar.spec.ts",
+      "scenario": "interrompe gesto por Escape, perda de captura, navegação e mudança de layout",
+      "project": "mobile",
+      "status": "skipped",
+      "results": [
+        {
+          "status": "skipped",
+          "durationMs": 111,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "time-tracker-calendar.spec.ts",
+      "scenario": "mede navegação e gesto com 200 blocos semanais e 1.000 regras abertas",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 7605,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "time-tracker-calendar.spec.ts",
+      "scenario": "mede navegação e gesto com 200 blocos semanais e 1.000 regras abertas",
+      "project": "mobile",
+      "status": "skipped",
+      "results": [
+        {
+          "status": "skipped",
+          "durationMs": 107,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "time-tracker-calendar.spec.ts",
+      "scenario": "orienta cadastro quando o gesto não encontra Time Block ativo",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 4462,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "time-tracker-calendar.spec.ts",
+      "scenario": "orienta cadastro quando o gesto não encontra Time Block ativo",
+      "project": "mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 4635,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "time-tracker-calendar.spec.ts",
+      "scenario": "revisão de layout: largura útil, resumos antes dos controles, datas locais e fuso por select",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 5612,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "time-tracker-calendar.spec.ts",
+      "scenario": "revisão de layout: largura útil, resumos antes dos controles, datas locais e fuso por select",
+      "project": "mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 5669,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "time-tracker-calendar.spec.ts",
+      "scenario": "mostra salto/repetição, offsets e alternativa acessível em ampliação de 200%",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 4261,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "time-tracker-calendar.spec.ts",
+      "scenario": "mostra salto/repetição, offsets e alternativa acessível em ampliação de 200%",
+      "project": "mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 4295,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "time-tracker-scheduling.spec.ts",
+      "scenario": "planeja, revisa, remarca e cancela com histórico e refresh offline",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 13848,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "time-tracker-scheduling.spec.ts",
+      "scenario": "planeja, revisa, remarca e cancela com histórico e refresh offline",
+      "project": "mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 14431,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "time-tracker-scheduling.spec.ts",
+      "scenario": "pagina séries e mantém revisão de formulário acessível nos dois temas",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 7433,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "time-tracker-scheduling.spec.ts",
+      "scenario": "pagina séries e mantém revisão de formulário acessível nos dois temas",
+      "project": "mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 6584,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "time-tracker-storage.spec.ts",
+      "scenario": "inicializa documento real vazio, restaura no refresh e lê no segundo dispositivo sem duplicação",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 5826,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "time-tracker-storage.spec.ts",
+      "scenario": "inicializa documento real vazio, restaura no refresh e lê no segundo dispositivo sem duplicação",
+      "project": "mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 6288,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "time-tracker-storage.spec.ts",
+      "scenario": "salva offline, recupera pendências após refresh e transporta execução aberta",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 7831,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "time-tracker-storage.spec.ts",
+      "scenario": "salva offline, recupera pendências após refresh e transporta execução aberta",
+      "project": "mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 8367,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "time-tracker-storage.spec.ts",
+      "scenario": "duas execuções abertas são preservadas para resolução explícita em vez de união inválida",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 12979,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "time-tracker-storage.spec.ts",
+      "scenario": "duas execuções abertas são preservadas para resolução explícita em vez de união inválida",
+      "project": "mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 13492,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "time-tracker-storage.spec.ts",
+      "scenario": "duas abas compartilham commit local sem duplicar envio e logout oculta dados em ambas",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 5253,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "time-tracker-storage.spec.ts",
+      "scenario": "duas abas compartilham commit local sem duplicar envio e logout oculta dados em ambas",
+      "project": "mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 5488,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "time-tracker-tracking-load.spec.ts",
+      "scenario": "consulta e renderiza base de 10.000 entradas sem escrita causada por navegação",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 4992,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "time-tracker-tracking-load.spec.ts",
+      "scenario": "consulta e renderiza base de 10.000 entradas sem escrita causada por navegação",
+      "project": "mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 4927,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "time-tracker-tracking.spec.ts",
+      "scenario": "check-in/out, bloqueio de segundo ativo e recuperação após refresh sem Drive",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 6642,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "time-tracker-tracking.spec.ts",
+      "scenario": "check-in/out, bloqueio de segundo ativo e recuperação após refresh sem Drive",
+      "project": "mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 6690,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "time-tracker-tracking.spec.ts",
+      "scenario": "retroativo valida futuro, sobreposição, adjacência e dupla confirmação de exclusão",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 6186,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "time-tracker-tracking.spec.ts",
+      "scenario": "retroativo valida futuro, sobreposição, adjacência e dupla confirmação de exclusão",
+      "project": "mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 6332,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "time-tracker-tracking.spec.ts",
+      "scenario": "inicia bloco e Daily Task pelo calendário sem salvar previsão",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 5088,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "time-tracker-tracking.spec.ts",
+      "scenario": "inicia bloco e Daily Task pelo calendário sem salvar previsão",
+      "project": "mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 5009,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "time-tracker-tracking.spec.ts",
+      "scenario": "pagina 21 entradas, mantém ativo fora do filtro e revalida rascunho após mudança/falha local",
+      "project": "desktop",
+      "status": "unexpected",
+      "results": [
+        {
+          "status": "timedOut",
+          "durationMs": 30079,
+          "error": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+        }
+      ]
+    },
+    {
+      "file": "time-tracker-tracking.spec.ts",
+      "scenario": "pagina 21 entradas, mantém ativo fora do filtro e revalida rascunho após mudança/falha local",
+      "project": "mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 5974,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "time-tracker-tracking.spec.ts",
+      "scenario": "associação ambígua oferece escolha ou espontâneo; retomada mantém ocorrência e calendário factual",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 6202,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "time-tracker-tracking.spec.ts",
+      "scenario": "associação ambígua oferece escolha ou espontâneo; retomada mantém ocorrência e calendário factual",
+      "project": "mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 6403,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "time-tracker-tracking.spec.ts",
+      "scenario": "histórico Completed permite corrigir/excluir, conserva precisão e protege identidade",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 5185,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "time-tracker-tracking.spec.ts",
+      "scenario": "histórico Completed permite corrigir/excluir, conserva precisão e protege identidade",
+      "project": "mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 5339,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "time-tracker-tracking.spec.ts",
+      "scenario": "DST factual rejeita lacuna e exige offset repetido, com teclado/zoom e temas",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 5265,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "time-tracker-tracking.spec.ts",
+      "scenario": "DST factual rejeita lacuna e exige offset repetido, com teclado/zoom e temas",
+      "project": "mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 5459,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "time-tracker-tracking.spec.ts",
+      "scenario": "alternância sequencial entre contextos recupera aberto confirmado e encerramento",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 10429,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "time-tracker-tracking.spec.ts",
+      "scenario": "alternância sequencial entre contextos recupera aberto confirmado e encerramento",
+      "project": "mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 10820,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "time-tracker.spec.ts",
+      "scenario": "protege endereço direto, restaura login e remove conteúdo após logout",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1263,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "time-tracker.spec.ts",
+      "scenario": "protege endereço direto, restaura login e remove conteúdo após logout",
+      "project": "mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1027,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "time-tracker.spec.ts",
+      "scenario": "abre por Home e Sidebar, acompanha temas e mantém navegação acessível",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1235,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "time-tracker.spec.ts",
+      "scenario": "abre por Home e Sidebar, acompanha temas e mantém navegação acessível",
+      "project": "mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1563,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "time-tracker.spec.ts",
+      "scenario": "abrir Time Tracker consulta documento próprio somente com Drive autorizado",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 2616,
+          "error": null
+        }
+      ]
+    },
+    {
+      "file": "time-tracker.spec.ts",
+      "scenario": "abrir Time Tracker consulta documento próprio somente com Drive autorizado",
+      "project": "mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 2800,
+          "error": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "sourceCommit": "a81c339e946589b7408fadaa3ddc5f1c2de7c7e7",
+  "scenario": "12 passos nativos de roda; grade inicialmente em scrollTop=100",
+  "expectedProgrammaticWrites": 0,
+  "actualProgrammaticWrites": [
+    132,
+    164,
+    196,
+    228,
+    260,
+    292,
+    324,
+    356,
+    388,
+    420,
+    452,
+    484
+  ],
+  "result": "regression assertion failed as expected before correction",
+  "limitation": "Identifica realimentação programática; não reproduz visualmente todos os episódios relatados no dispositivo do titular."
+}

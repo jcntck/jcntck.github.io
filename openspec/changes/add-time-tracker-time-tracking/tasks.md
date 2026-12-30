@@ -99,6 +99,6 @@ CI da entrega de aplicação: Dev 52845498327, success no SHA f81153861529469c25
 ## 9. Correções de revisão — 1.5.1
 
 - [x] 9.1 Alinhar pacote, lockfile e alvo a 1.5.1; registrar decisão do titular nas specs/design/contratos. Verificar release/OpenSpec e preservar evidências anteriores da 1.5.0.
-- [ ] 9.2 Substituir visualmente previsões vinculadas por suas execuções, removendo faixas fixas Previsto/Real e preservando planejamento no armazenamento. Verificar referência exata, várias entradas, espontâneo, aberto sem duração, outros dias, overnight/DST, exclusão e próxima previsão por unitários e navegador nos dois layouts.
-- [ ] 9.3 Reproduzir o ciclo de scrollTop com rolagem nativa e corrigir a realimentação entre scroll/estado/efeito. Verificar roda/toque, ambos sentidos, posições próximas às bordas, atualização de relógio e base, restauração e Hoje; registrar evidência sem novas escritas de negócio.
+- [x] 9.2 Substituir visualmente previsões vinculadas por suas execuções, removendo faixas fixas Previsto/Real e preservando planejamento no armazenamento. Verificar referência exata, várias entradas, espontâneo, aberto sem duração, outros dias, overnight/DST, exclusão e próxima previsão por unitários e navegador nos dois layouts.
+- [x] 9.3 Reproduzir o ciclo de scrollTop com rolagem nativa e corrigir a realimentação entre scroll/estado/efeito. Verificar roda/toque, ambos sentidos, posições próximas às bordas, atualização de relógio e base, restauração e Hoje; registrar evidência sem novas escritas de negócio.
 - [ ] 9.4 Executar checks pertinentes, registrar roteiro/evidências 1.5.1, enviar ao mesmo PR #32 e acompanhar Dev do SHA atual até terminar; verificar vínculo #18 e manter revisão/merge/produção/homologação com o titular.

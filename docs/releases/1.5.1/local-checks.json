@@ -1,0 +1,36 @@
+{
+  "sourceCommit": "755aa33d0540e8df07b5c3dd311d5633f2d102b5",
+  "version": "1.5.1",
+  "node": "22.15.0",
+  "lint": "passed",
+  "typecheck": "passed",
+  "vitest": {
+    "passed": 316,
+    "files": 35,
+    "command": "npx vitest run --maxWorkers=2",
+    "initialUnboundedRun": "worker startup resource timeouts; 284 assertions passed; not accepted as full validation"
+  },
+  "nodeTests": {
+    "filesPassed": 3,
+    "command": "node --test scripts/*.test.mjs"
+  },
+  "build": "passed; version.json version and source SHA verified; existing chunk warning >500kB",
+  "release": "passed",
+  "openspec": {
+    "strict": true,
+    "passed": 10
+  },
+  "browser": {
+    "distinctPassed": 83,
+    "skipped": 3,
+    "initialPassed": 82,
+    "initialTransportFailure": 1,
+    "targetedRerunPassed": 2,
+    "retriesOrTimeoutsIncreased": false
+  },
+  "localLinks": {
+    "checked": 66,
+    "invalid": 0
+  },
+  "manualHomologation": false
+}
