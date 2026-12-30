@@ -54,9 +54,9 @@ Implementação da [issue #18](https://github.com/jcntck/jcntck.github.io/issues
 ## 7. Integração final, checks e entrega para teste
 
 - [x] 7.1 Consolidar matriz AC-01–AC-13 em testes integrados/browsers e roteiro manual; medir com 10.000 entradas/200 itens visuais e aberto antigo, registrando ambiente, tempo de consulta/renderização e número de escritas. Verificar janela finita, operação responsiva, nenhuma intenção nova por navegar/clock e preservação de Auth/Conexão/Mangás (D9; AC-07/08/12/13).
-- [ ] 7.2 Rodar checks da aplicação autorizada em Node 22: instalação pelo lockfile, lint, tipos, testes, build, Playwright; executar release/OpenSpec estrito/documentação/links/diff. Verificar resultados por comando e SHA completo, versões alinhadas e somente esta change selecionada, registrando limitações em `docs/releases/1.5.0.md` e índice.
-- [ ] 7.3 Após checks locais, abrir imediatamente PR dev → main ou atualizar compatível conferindo diff completo e versões; configurar vínculo formal #18 e `Closes #18`, verificar vínculo e explicitar fechamento no merge. Entregar instruções Node 22/npm/URL local e roteiro AC-01–13; registrar Status de revisão real por mutação e releitura, ou deixar a atualização como pendência explícita.
-- [ ] 7.4 Acompanhar Dev até término no SHA completo atual e registrar PR/execução/resultado; conferir origem dev, versão e diff completo por nova leitura. CI verde significa pronto para revisão, sem merge/auto-merge pelo agente; não marcar produção ou homologação como realizadas.
+- [x] 7.2 Rodar checks da aplicação autorizada em Node 22: instalação pelo lockfile, lint, tipos, testes, build, Playwright; executar release/OpenSpec estrito/documentação/links/diff. Verificar resultados por comando e SHA completo, versões alinhadas e somente esta change selecionada, registrando limitações em `docs/releases/1.5.0.md` e índice.
+- [x] 7.3 Após checks locais, abrir imediatamente PR dev → main ou atualizar compatível conferindo diff completo e versões; configurar vínculo formal #18 e `Closes #18`, verificar vínculo e explicitar fechamento no merge. Entregar instruções Node 22/npm/URL local e roteiro AC-01–13; registrar Status de revisão real por mutação e releitura, ou deixar a atualização como pendência explícita.
+- [x] 7.4 Acompanhar Dev até término no SHA completo atual e registrar PR/execução/resultado; conferir origem dev, versão e diff completo por nova leitura. CI verde significa pronto para revisão, sem merge/auto-merge pelo agente; não marcar produção ou homologação como realizadas.
 
 ## 8. Revisão do titular, publicação e homologação
 
@@ -93,3 +93,5 @@ Cada critério mantém o ID da issue #18. Nomes de requisitos referem-se às spe
 ## Evidências locais — aplicação 1.5.0
 
 Aceite anterior explícito registrado no design e no relatório 1.4.1. Implementação, 312 testes Vitest, três arquivos Node, tipos/lint, contratos, carga de 10.000 entradas e regressão de navegador estão no [relatório 1.5.0](../../../docs/releases/1.5.0.md). Registros distinguem a falha inicial de transporte, reexecução aprovada e verificações físicas não realizadas. Status real, teste do titular, merge/produção/tag/site e homologação da nova entrega continuam pendentes.
+
+CI da entrega de aplicação: Dev 52845498327, success no SHA f81153861529469c255375ae5017fa9aad678297, com todas as etapas executadas. Vínculo formal e encerramento da #18 conferidos na leitura pública do GitHub. O CI de cada commit documental posterior também é acompanhado no head atual e registrado na descrição/checks do PR #32. Restam 1.2 e 8.1–8.3; não representam verificações concluídas.

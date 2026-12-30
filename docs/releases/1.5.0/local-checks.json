@@ -14,14 +14,19 @@
     "nodeTests": {
       "passedFiles": 3
     },
-    "build": "Implementation build passed; final source build pending",
+    "build": {
+      "status": "passed",
+      "version": "1.5.0",
+      "commit": "f81153861529469c255375ae5017fa9aad678297",
+      "warning": "existing chunk >500kB"
+    },
     "openspec": {
       "strict": true,
       "passedItems": 10
     },
     "release": "passed; target/package/lockfile 1.5.0",
     "links": {
-      "validLocalLinks": 68
+      "validLocalLinks": 96
     },
     "trackingBrowser": {
       "passed": 16,
@@ -59,5 +64,11 @@
     "merge/production/tag/site",
     "1.5.0 acceptance"
   ],
-  "documentationWarning": "historical documentation 0.6.2; docs/release.json unchanged"
+  "documentationWarning": "historical documentation 0.6.2; docs/release.json unchanged",
+  "sourceCommit": "f81153861529469c255375ae5017fa9aad678297",
+  "ciApplication": {
+    "id": 52845498327,
+    "sha": "f81153861529469c255375ae5017fa9aad678297",
+    "conclusion": "success"
+  }
 }
