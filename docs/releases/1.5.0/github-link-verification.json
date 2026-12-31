@@ -1,0 +1,71 @@
+{
+  "readAt": "2026-12-30T21:40:36.970008+00:00",
+  "source": "public GitHub issue embedded data",
+  "issue": "https://github.com/jcntck/jcntck.github.io/issues/18",
+  "agentChangedStatus": false,
+  "agentMerged": false,
+  "fields": [
+    {
+      "projectItems": {
+        "edges": [],
+        "pageInfo": {
+          "endCursor": null,
+          "hasNextPage": false
+        }
+      }
+    },
+    {
+      "linkedPullRequests": {
+        "nodes": [
+          {
+            "id": "PR_kwDOVlxWPc8AAAABbXIV9Q",
+            "url": "https://github.com/jcntck/jcntck.github.io/pull/32",
+            "number": 32,
+            "title": "feat: adicionar Time Tracking 1.5.0 (#18)",
+            "state": "OPEN",
+            "isDraft": false,
+            "isInMergeQueue": false,
+            "createdAt": "2026-12-29T23:16:32Z",
+            "databaseId": 6131160565,
+            "repository": {
+              "id": "R_kgDOVlxWPQ",
+              "name": "jcntck.github.io",
+              "nameWithOwner": "jcntck/jcntck.github.io",
+              "owner": {
+                "id": "MDQ6VXNlcjQ2NTQ1MDEw",
+                "login": "jcntck",
+                "__typename": "User"
+              }
+            },
+            "__typename": "PullRequest"
+          }
+        ]
+      }
+    },
+    {
+      "closedByPullRequestsReferences": {
+        "nodes": [
+          {
+            "id": "PR_kwDOVlxWPc8AAAABbXIV9Q",
+            "number": 32,
+            "url": "https://github.com/jcntck/jcntck.github.io/pull/32",
+            "state": "OPEN",
+            "databaseId": 6131160565
+          }
+        ]
+      }
+    },
+    {
+      "status": {
+        "id": "IS_kgAC",
+        "name": "Backlog",
+        "category": {
+          "key": "backlog",
+          "name": "Backlog",
+          "state": "OPEN",
+          "stateReason": null
+        }
+      }
+    }
+  ]
+}

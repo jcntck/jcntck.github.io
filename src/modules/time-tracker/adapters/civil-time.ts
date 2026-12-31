@@ -31,6 +31,12 @@ export const civilTime: CivilTime = {
     const later = plain.toZonedDateTime(zone, { disambiguation: 'later' })
     return { instant: zoned.toInstant().toString({ fractionalSecondDigits: 3 }), adjusted: !earlier.equals(later) }
   }),
+  factual: (value, time, zone) => checked(() => {
+    if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) fail()
+    const plain = date(value).toPlainDateTime(time)
+    const choices = ['earlier', 'later'].map(disambiguation => plain.toZonedDateTime(zone, { disambiguation: disambiguation as 'earlier' | 'later' }))
+    return choices.filter((item, index) => item.toPlainDateTime().equals(plain) && !choices.slice(0, index).some(previous => previous.equals(item))).map(item => ({ instant: item.toInstant().toString({ fractionalSecondDigits: 3 }), offset: item.offset }))
+  }),
   dateAt: (instant, zone) => checked(() => Temporal.Instant.from(instant).toZonedDateTimeISO(zone).toPlainDate().toString()),
   at: (instant, zone) => checked(() => {
     const value = Temporal.Instant.from(instant).toZonedDateTimeISO(zone)

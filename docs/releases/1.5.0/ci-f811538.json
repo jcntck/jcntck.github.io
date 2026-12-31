@@ -1,0 +1,93 @@
+{
+  "id": 52845498327,
+  "url": "https://github.com/jcntck/jcntck.github.io/actions/runs/52845498327",
+  "head": "f81153861529469c255375ae5017fa9aad678297",
+  "status": "completed",
+  "conclusion": "success",
+  "attempt": 1,
+  "jobs": [
+    {
+      "id": 163589651155,
+      "name": "Dev checks",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify PR origin",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "conclusion": "success"
+        },
+        {
+          "name": "Detect documentation-only changes",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run node scripts/docs-release.mjs check",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm ci",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run lint",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run typecheck",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm test",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run build",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npx playwright install --with-deps chromium",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run test:browser",
+          "conclusion": "success"
+        },
+        {
+          "name": "Browser test report",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "logsSummary": [
+    "2026-12-30T21:41:07.1626201Z  Test Files  34 passed (34)",
+    "2026-12-30T21:41:07.1627256Z       Tests  312 passed (312)",
+    "2026-12-30T21:41:07.7206010Z # skipped 0",
+    "2026-12-30T21:41:07.9737589Z Release válida: v1.5.0 (add-time-tracker-time-tracking).",
+    "2026-12-30T21:46:08.4516734Z   3 skipped",
+    "2026-12-30T21:46:08.4517220Z   77 passed (4.7m)"
+  ]
+}

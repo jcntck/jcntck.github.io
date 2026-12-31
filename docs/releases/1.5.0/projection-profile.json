@@ -1,0 +1,19 @@
+{
+  "node": "v22.15.0",
+  "platform": "linux",
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13620H",
+  "records": 10000,
+  "visibleFragments": 200,
+  "days": 7,
+  "zone": "UTC",
+  "runsMs": [
+    83.18,
+    60.48,
+    52.82,
+    51.55,
+    50.09
+  ],
+  "networkRequests": 0,
+  "persistedWrites": 0,
+  "scope": "Projeção pura local; não mede Drive real nem homologação física."
+}

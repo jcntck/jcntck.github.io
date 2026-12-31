@@ -1,0 +1,10 @@
+{
+  "project": "desktop",
+  "browser": "Chromium",
+  "records": 10000,
+  "fragments": 200,
+  "hydrationAndRenderMs": 596,
+  "nextPeriodMs": 120,
+  "networkWritesFromNavigation": 0,
+  "scope": "Base sintética em IndexedDB real; inclui validação/hidratação/layout; não é Drive físico."
+}

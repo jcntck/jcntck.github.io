@@ -1,0 +1,50 @@
+[
+  {
+    "message": "Failed to load resource: net::ERR_NETWORK_CHANGED",
+    "url": "http://127.0.0.1:5175/src/modules/time-tracker/ActivityCatalog.tsx"
+  },
+  {
+    "message": "Failed to load resource: net::ERR_NETWORK_CHANGED",
+    "url": "http://127.0.0.1:5175/src/shared/components/DriveFileLink.tsx"
+  },
+  {
+    "message": "Failed to load resource: net::ERR_NETWORK_CHANGED",
+    "url": "http://127.0.0.1:5175/src/modules/mangas/dates.ts"
+  },
+  {
+    "message": "Failed to load resource: net::ERR_NETWORK_CHANGED",
+    "url": "http://127.0.0.1:5175/src/modules/mangas/model.ts"
+  },
+  {
+    "message": "Failed to load resource: net::ERR_NETWORK_CHANGED",
+    "url": "http://127.0.0.1:5175/src/modules/mangas/useLocalDay.ts"
+  },
+  {
+    "message": "Failed to load resource: net::ERR_NETWORK_CHANGED",
+    "url": "http://127.0.0.1:5175/src/modules/mangas/ReadingCard.tsx"
+  },
+  {
+    "message": "Failed to load resource: net::ERR_NETWORK_CHANGED",
+    "url": "http://127.0.0.1:5175/src/modules/mangas/useReadingLayout.ts"
+  },
+  {
+    "message": "Failed to load resource: net::ERR_NETWORK_CHANGED",
+    "url": "http://127.0.0.1:5175/src/modules/mangas/view.ts"
+  },
+  {
+    "message": "Failed to load resource: net::ERR_NETWORK_CHANGED",
+    "url": "http://127.0.0.1:5175/src/modules/mangas/mangas.css"
+  },
+  {
+    "message": "Failed to load resource: net::ERR_NETWORK_CHANGED",
+    "url": "http://127.0.0.1:5175/src/shared/components/DriveNotice.tsx"
+  },
+  {
+    "message": "Failed to load resource: net::ERR_NETWORK_CHANGED",
+    "url": "http://127.0.0.1:5175/src/shared/components/Notice.tsx"
+  },
+  {
+    "message": "Failed to load resource: net::ERR_NETWORK_CHANGED",
+    "url": "http://127.0.0.1:5175/src/shared/session/useDriveActions.ts"
+  }
+]

@@ -1,8 +1,12 @@
-# Contrato de armazenamento do Time Tracker — 1.3.0
+# Contrato de armazenamento do Time Tracker — 1.5.0
 
 Estado: implementação publicada em 1.1.0; change arquivada com pendências documentadas em [add-time-tracker-persistence-sync](../openspec/changes/archive/2026-12-27-add-time-tracker-persistence-sync/proposal.md), issue [#15](https://github.com/jcntck/jcntck.github.io/issues/15). Publicação e homologação são registradas no [relatório da entrega](releases/1.1.0.md). Este contrato não descreve a biblioteca de Mangás nem substitui sua política manual.
 
 ## Fronteiras e uso
+
+Extensão 1.5.0: os commits de apontamentos passam a operações reais de [Time Tracking](time-tracker-tracking-contract.md), com o mesmo documento, IndexedDB, codecs, revisões e fila. Validadores de execução são compostos com Scheduling e injetados nos três pontos de entrada. Futuro é validado no comando; leitura remota não apaga histórico por discrepância de relógio. Intervalos/referências são validados integralmente antes de publicar; histórico fechado Completed permanece válido.
+
+Excluir apontamento exige duas confirmações e conserva deleted/previousRevision/payload. Cópia antiga não restaura a entrada; divergência ou base não confiável mantém conflito/recuperação. O painel mostra atividade e limites reais para seleção manual, sem publicar dois abertos, sobreposição ou vínculo inválido. Provas de resposta perdida, edição durante envio, tombstone e conta A/B estão no [relatório 1.5.0](releases/1.5.0.md), separadas da homologação física Google/Drive.
 
 O domínio em `src/modules/time-tracker/domain` valida fatos e reconcilia registros. A aplicação recebe `TimeTrackerRepository`, `TimeTrackerRemoteStore`, `DriveAccessPort` e `SyncRuntime`. Domínio/aplicação não importam IndexedDB, fetch, JSON, React ou integrações. Codecs e transporte ficam em `adapters`. Há testes que conferem essas dependências.
 
@@ -26,9 +30,9 @@ Nome: `my-hub-time-tracker.json`. MIME: `application/json`. Descoberta: `appProp
 
 O envelope tem `schemaVersion: 1`, `documentType: my-hub-time-tracker`, `documentId`, `revision`, `records` e `receipts`. A versão do envelope é independente da versão física IndexedDB e da aplicação. Extensões compatíveis são preservadas. Tipo, schema ou payloadVersion desconhecido bloqueia escrita em vez de publicar uma versão incompleta.
 
-Cada registro tem `kind`, UUID estável `id`, UUID `revision`, `payloadVersion: 1` e payload. Exclusão acrescenta `deleted` e `previousRevision`; ausência simples não é exclusão. Os tipos estruturais atuais são categoria, atividade e apontamento. O apontamento registra UTC e término nulo para execução aberta, sem duração persistida nem check-out inferido. Duration/Frequency compartilham a mesma estrutura de execução. Referências de planejamento exigirão o codec da respectiva feature; atualmente uma referência não suportada bloqueia escrita.
+Cada registro tem `kind`, UUID estável `id`, UUID `revision`, `payloadVersion: 1` e payload. Exclusão acrescenta `deleted` e `previousRevision`; ausência simples não é exclusão. Os tipos estruturais atuais são categoria, atividade e apontamento. O apontamento registra UTC e término nulo para execução aberta, sem duração persistida nem check-out inferido. Duration/Frequency compartilham a mesma estrutura de execução. Referências de planejamento usam o codec/validador de Scheduling desde 1.3.0; uma referência não suportada bloqueia escrita.
 
-Configurações históricas, exceções e favoritos têm ponto de extensão por codecs versionados nas futuras features. O contrato transporta exemplos de histórico com codecs injetados exclusivamente nos testes. Não há mecanismo de projeção/materialização de recorrências nesta entrega.
+A fundação 1.1.0 transportava somente exemplos de configurações/exceções por codecs injetados nos testes. Desde 1.3.0, Scheduling persiste configurações históricas e exceções e projeta recorrências sem materialização. Favoritos continuam reservados à #19.
 
 Somente consulta completa e bem-sucedida com ausência confirmada habilita “Ativar armazenamento do Time Tracker”. Essa ação cria um envelope vazio real, com intenção local e fileId pré-gerado persistidos antes do POST. Após perda de resposta/409, a aplicação confere o remoto e a mesma reserva; não cria outro arquivo automaticamente. Documento conhecido desaparecido, inacessível, duplicado ou trocado bloqueia substituição.
 

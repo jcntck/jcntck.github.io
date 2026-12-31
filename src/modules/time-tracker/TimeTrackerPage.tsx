@@ -1,5 +1,7 @@
 import { formatDateTime } from '../../shared/presentation/date-time'
 import { CalendarPage } from './CalendarPage'
+import { EntriesPage } from './EntriesPage'
+import { entryLabel } from './tracking-view'
 import { ScheduleManager } from './ScheduleManager'
 import { ActivityCatalog } from './ActivityCatalog'
 import { useEffect, useState, useSyncExternalStore } from 'react'
@@ -8,7 +10,7 @@ import { useAuth, useHub } from '../../shared/session/hooks'
 import { DriveFileLink } from '../../shared/components/DriveFileLink'
 import type { Conflict } from './application/ports'
 import type { RecordVersion } from './domain/model'
-const describe = (record?:RecordVersion) => !record?'Ausente':record.deleted?'Excluído':Object.entries(record.payload).map(([key,value])=>`${({name:'Nome',categoryId:'Categoria',activityId:'Atividade',startedAt:'Início',endedAt:'Fim',status:'Estado',criterion:'Critério',modality:'Modalidade'} as Record<string,string>)[key]??key}: ${value===null?'Em aberto':typeof value==='object'?'Informação vinculada':String(value)}`).join(' · ')
+const describe = (record?:RecordVersion, records?:Record<string,RecordVersion>) => !record?'Ausente':record.kind==='time-entry'?`${record.deleted?'Excluído · ':''}${records?.[`activity:${record.payload.activityId}`]?.payload.name??'Atividade'} · ${entryLabel(record,Intl.DateTimeFormat().resolvedOptions().timeZone)} · UTC: ${record.payload.startedAt} / ${record.payload.endedAt??'Em andamento'}`:record.deleted?'Excluído':Object.entries(record.payload).map(([key,value])=>`${({name:'Nome',categoryId:'Categoria',activityId:'Atividade',startedAt:'Início',endedAt:'Fim',status:'Estado',criterion:'Critério',modality:'Modalidade'} as Record<string,string>)[key]??key}: ${value===null?'Em aberto':typeof value==='object'?'Informação vinculada':String(value)}`).join(' · ')
 function ConflictPanel({conflict}:{conflict:Conflict}) {
   const controller=useHub().timeTracker
   const [choices,setChoices]=useState<Record<string,'local'|'remote'|'remove'>>({})
@@ -24,7 +26,7 @@ function ConflictPanel({conflict}:{conflict:Conflict}) {
     <h2>Revisar versões em conflito</h2><p>{conflict.message} As cópias continuam preservadas neste dispositivo.</p>
     {conflict.keys.map((key,index)=><fieldset key={key} disabled={preview}>
       <legend>Registro {index+1}</legend>
-      <p>Este dispositivo: {describe(conflict.local.records[key])}</p><p>Drive: {describe(conflict.remote.document.records[key])}</p>
+      <p>Este dispositivo: {describe(conflict.local.records[key],conflict.local.records)}</p><p>Drive: {describe(conflict.remote.document.records[key],conflict.remote.document.records)}</p>
       <label>Versão a manter <select value={choices[key]??''} onChange={event=>setChoices({...choices,[key]:event.target.value as 'local'|'remote'|'remove'})}><option value="" disabled>Escolha uma versão</option><option value="local">Este dispositivo</option><option value="remote">Drive</option><option value="remove">Excluir este registro</option></select></label>
     </fieldset>)}
     {error&&<p role="alert">{error}</p>}
@@ -46,6 +48,7 @@ export function TimeTrackerPage() {
   return <section className="connection-page time-tracker-page"><div className="page-heading"><p className="eyebrow">SEU ESPAÇO PESSOAL</p><h1>Time Tracker</h1><p className="page-description">Organize suas atividades, planeje a rotina e acompanhe a sincronização dos seus dados.</p></div>
     <nav className="tracker-submenu" aria-label="Seções do Time Tracker">
       <NavLink to="/time-tracker/calendar">Calendário</NavLink>
+      <NavLink to="/time-tracker/entries">Apontamentos</NavLink>
       <NavLink to="/time-tracker/activities">Atividades</NavLink>
       <NavLink to="/time-tracker/categories">Categorias</NavLink>
       <NavLink to="/time-tracker/schedules">Planejamentos</NavLink>
@@ -54,6 +57,7 @@ export function TimeTrackerPage() {
     <Routes>
       <Route index element={<Navigate to="/time-tracker/calendar" replace/>}/>
       <Route path="calendar" element={<CalendarPage loading={loading} key={`calendar-${auth.identity?.googleId}`}/>}/>
+      <Route path="entries" element={<EntriesPage loading={loading} key={`entries-${auth.identity?.googleId}`}/>}/>
       <Route path="activities" element={<ActivityCatalog key={`activities-${auth.identity?.googleId}`} mode="activity"/>}/>
       <Route path="categories" element={<ActivityCatalog key={`categories-${auth.identity?.googleId}`} mode="category"/>}/>
       <Route path="schedules" element={<ScheduleManager key={`schedules-${auth.identity?.googleId}`}/>}/>
@@ -71,7 +75,7 @@ export function TimeTrackerPage() {
       {state.lastConfirmedAt&&<p>Última gravação confirmada: <time dateTime={state.lastConfirmedAt}>{formatDateTime(state.lastConfirmedAt)}</time></p>}
     </section>
     {state.conflict&&<ConflictPanel key={state.conflict.remote.document.revision} conflict={state.conflict}/>}
-    <p className="page-description">Os dados são salvos neste navegador e sincronizados com autorização válida enquanto este módulo está aberto. Antes de trocar de dispositivo, aguarde a confirmação no Drive e confira a sincronização no próximo. Após recarregar, reconecte o Drive. Use o Calendário para planejar a rotina. Apontamentos serão adicionados na próxima etapa.</p>
+    <p className="page-description">Os dados são salvos neste navegador e sincronizados com autorização válida enquanto este módulo está aberto. Antes de trocar de dispositivo, aguarde a confirmação no Drive e confira a sincronização no próximo. Após recarregar, reconecte o Drive. Use o Calendário para planejar a rotina e Apontamentos para registrar e corrigir a execução real.</p>
       </>}/>
       <Route path="*" element={<Navigate to="/time-tracker/calendar" replace/>}/>
     </Routes>
