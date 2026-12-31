@@ -1,6 +1,6 @@
 # Contrato de apontamentos — Time Tracker 1.5.1
 
-Implementação da [issue #18](https://github.com/jcntck/jcntck.github.io/issues/18), [change e decisões](../openspec/changes/add-time-tracker-time-tracking/design.md). Estende [armazenamento](time-tracker-storage-contract.md), [planejamento](time-tracker-scheduling-contract.md) e [calendário](time-tracker-calendar-contract.md). Publicação e homologação da 1.5.1 dependem das etapas do [relatório de revisão](releases/1.5.1.md); a [entrega inicial](releases/1.5.0.md) conserva suas evidências históricas.
+Implementação da [issue #18](https://github.com/jcntck/jcntck.github.io/issues/18), [change e decisões](../openspec/changes/archive/2026-12-30-add-time-tracker-time-tracking/design.md). Estende [armazenamento](time-tracker-storage-contract.md), [planejamento](time-tracker-scheduling-contract.md) e [calendário](time-tracker-calendar-contract.md). Publicação e homologação da 1.5.1 dependem das etapas do [relatório de revisão](releases/1.5.1.md); a [entrega inicial](releases/1.5.0.md) conserva suas evidências históricas.
 
 ## Identidade e intervalo factual
 

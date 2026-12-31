@@ -2,7 +2,7 @@
 
 ## Context
 
-Motivação e fronteira desta entrega: [proposal.md](proposal.md). O código foi inspecionado na base `c3b54158985fb1604aaeeb23731ae29673d108a8`, aplicação 1.4.1, já com o arquivo administrativo de Calendar Interface integrado pelo titular. Não há change ativa anterior nem PR dev → main aberto na consulta inicial. A homologação funcional da 1.4.1 segue pendente na [issue #17](https://github.com/jcntck/jcntck.github.io/issues/17) e no [relatório](../../../docs/releases/1.4.1.md); planejar #18 não libera sua implementação.
+Motivação e fronteira desta entrega: [proposal.md](proposal.md). O código foi inspecionado na base `c3b54158985fb1604aaeeb23731ae29673d108a8`, aplicação 1.4.1, já com o arquivo administrativo de Calendar Interface integrado pelo titular. Não há change ativa anterior nem PR dev → main aberto na consulta inicial. A homologação funcional da 1.4.1 segue pendente na [issue #17](https://github.com/jcntck/jcntck.github.io/issues/17) e no [relatório](../../../../docs/releases/1.4.1.md); planejar #18 não libera sua implementação.
 
 Observações do código, distintas das adições propostas:
 
@@ -17,7 +17,7 @@ Observações do código, distintas das adições propostas:
 | `TimeTrackerPage.tsx`, `ActivityCatalog.tsx`, `ScheduleEditor.tsx`, `src/shared/session/hub.ts` | Rotas privadas, ciclo de vida por conta, padrões de formulário, estado de sincronização | Serviço de tracking, Apontamentos e resumo de execução ativa |
 | `tests/browser/fixtures/calendar-support.ts`, testes de domínio/aplicação/adapters | Clock/IDs controlados, transporte sintético, IndexedDB real e cenários entre contextos | Testar check-in/out, exclusão e concorrência; separar prova controlada de uso real do Drive |
 
-Os [documentos de produto](../../../docs/product/time-tracker/README.md), BR-026–037/056/060/061/079–083/090, UF-03/05/06 e as issues #13/#15/#16/#17/#18 delimitam o comportamento. #19 e #20 são consumidores futuros; a criação mínima da UF-05 e a troca da BR-033 pertencem à #19, conforme o escopo específico da #18. As specs vigentes de Storage, Activities e Scheduling já exigem tombstones, exclusividade e preservação histórica. Apenas as proibições provisórias de execução em Calendar e na entrada do módulo precisam de deltas, preservando seus cenários anteriores.
+Os [documentos de produto](../../../../docs/product/time-tracker/README.md), BR-026–037/056/060/061/079–083/090, UF-03/05/06 e as issues #13/#15/#16/#17/#18 delimitam o comportamento. #19 e #20 são consumidores futuros; a criação mínima da UF-05 e a troca da BR-033 pertencem à #19, conforme o escopo específico da #18. As specs vigentes de Storage, Activities e Scheduling já exigem tombstones, exclusividade e preservação histórica. Apenas as proibições provisórias de execução em Calendar e na entrada do módulo precisam de deltas, preservando seus cenários anteriores.
 
 ## Goals / Non-Goals
 
