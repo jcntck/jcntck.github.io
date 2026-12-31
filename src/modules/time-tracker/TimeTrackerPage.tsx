@@ -1,5 +1,6 @@
 import { formatDateTime } from '../../shared/presentation/date-time'
 import { CalendarPage } from './CalendarPage'
+import { QuickActionsPanel } from './QuickActionsPanel'
 import { EntriesPage } from './EntriesPage'
 import { entryLabel } from './tracking-view'
 import { ScheduleManager } from './ScheduleManager'
@@ -10,7 +11,14 @@ import { useAuth, useHub } from '../../shared/session/hooks'
 import { DriveFileLink } from '../../shared/components/DriveFileLink'
 import type { Conflict } from './application/ports'
 import type { RecordVersion } from './domain/model'
-const describe = (record?:RecordVersion, records?:Record<string,RecordVersion>) => !record?'Ausente':record.kind==='time-entry'?`${record.deleted?'Excluído · ':''}${records?.[`activity:${record.payload.activityId}`]?.payload.name??'Atividade'} · ${entryLabel(record,Intl.DateTimeFormat().resolvedOptions().timeZone)} · UTC: ${record.payload.startedAt} / ${record.payload.endedAt??'Em andamento'}`:record.deleted?'Excluído':Object.entries(record.payload).map(([key,value])=>`${({name:'Nome',categoryId:'Categoria',activityId:'Atividade',startedAt:'Início',endedAt:'Fim',status:'Estado',criterion:'Critério',modality:'Modalidade'} as Record<string,string>)[key]??key}: ${value===null?'Em aberto':typeof value==='object'?'Informação vinculada':String(value)}`).join(' · ')
+import { favoriteIds } from './domain/quick-actions'
+const describe = (record?:RecordVersion, records?:Record<string,RecordVersion>):string => {
+  if(record?.kind==='quick-action-preferences') {
+    const ids=records?favoriteIds({...records,[`quick-action-preferences:${record.id}`]:record}):[]
+    return ids.length?ids.map((id,index)=>{const activity=records?.[`activity:${id}`];return `${index+1}. ${activity?.payload.name??'Atividade indisponível'} · ${records?.[`category:${activity?.payload.categoryId}`]?.payload.name??'Categoria indisponível'}${activity?.deleted||activity?.payload.status!=='Active'?' (indisponível)':''}`}).join(' → '):'Nenhuma favorita configurada'
+  }
+  return !record?'Ausente':record.kind==='time-entry'?`${record.deleted?'Excluído · ':''}${records?.[`activity:${record.payload.activityId}`]?.payload.name??'Atividade'} · ${entryLabel(record,Intl.DateTimeFormat().resolvedOptions().timeZone)} · UTC: ${record.payload.startedAt} / ${record.payload.endedAt??'Em andamento'}`:record.deleted?'Excluído':Object.entries(record.payload).map(([key,value])=>`${({name:'Nome',categoryId:'Categoria',activityId:'Atividade',startedAt:'Início',endedAt:'Fim',status:'Estado',criterion:'Critério',modality:'Modalidade'} as Record<string,string>)[key]??key}: ${value===null?'Em aberto':typeof value==='object'?'Informação vinculada':String(value)}`).join(' · ')
+}
 function ConflictPanel({conflict}:{conflict:Conflict}) {
   const controller=useHub().timeTracker
   const [choices,setChoices]=useState<Record<string,'local'|'remote'|'remove'>>({})
@@ -27,7 +35,7 @@ function ConflictPanel({conflict}:{conflict:Conflict}) {
     {conflict.keys.map((key,index)=><fieldset key={key} disabled={preview}>
       <legend>Registro {index+1}</legend>
       <p>Este dispositivo: {describe(conflict.local.records[key],conflict.local.records)}</p><p>Drive: {describe(conflict.remote.document.records[key],conflict.remote.document.records)}</p>
-      <label>Versão a manter <select value={choices[key]??''} onChange={event=>setChoices({...choices,[key]:event.target.value as 'local'|'remote'|'remove'})}><option value="" disabled>Escolha uma versão</option><option value="local">Este dispositivo</option><option value="remote">Drive</option><option value="remove">Excluir este registro</option></select></label>
+      <label>Versão a manter <select value={choices[key]??''} onChange={event=>setChoices({...choices,[key]:event.target.value as 'local'|'remote'|'remove'})}><option value="" disabled>Escolha uma versão</option><option value="local">Este dispositivo</option><option value="remote">Drive</option><option value="remove">{(conflict.local.records[key]??conflict.remote.document.records[key])?.kind==='quick-action-preferences'?'Esvaziar favoritas':'Excluir este registro'}</option></select></label>
     </fieldset>)}
     {error&&<p role="alert">{error}</p>}
     {!preview?<button disabled={conflict.keys.some(key=>!choices[key])} onClick={()=>{setPreview(true);setError('')}}>Revisar seleção</button>:<>
@@ -54,6 +62,7 @@ export function TimeTrackerPage() {
       <NavLink to="/time-tracker/schedules">Planejamentos</NavLink>
       <NavLink to="/time-tracker/sync">Sincronização</NavLink>
     </nav>
+    <QuickActionsPanel loading={loading} key={`quick-actions-${auth.identity?.googleId}`}/>
     <Routes>
       <Route index element={<Navigate to="/time-tracker/calendar" replace/>}/>
       <Route path="calendar" element={<CalendarPage loading={loading} key={`calendar-${auth.identity?.googleId}`}/>}/>

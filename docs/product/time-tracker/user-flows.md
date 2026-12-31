@@ -31,6 +31,8 @@ Referências: [visão](README.md), [regras de negócio](business-rules.md), [mod
 
 ## UF-04 — Quick Actions e troca de atividade
 
+Contrato da implementação 1.6.0: [ações rápidas](../../time-tracker-quick-actions-contract.md). Continuar troca e Confirmar troca são as duas confirmações; cadastro/seleção de vínculo não contam. Daily Tasks atendidas por fato vinculado ou execução da atividade no dia/fuso saem das sugestões, permanecendo repetíveis por calendário/favoritas. Favoritas são referências ordenadas, removíveis sem alterar histórico. [Roteiro/estado da entrega](../../releases/1.6.0.md).
+
 ```mermaid
 flowchart TD
     A["Selecionar atividade rápida"] --> B{"Há outra atividade ativa?"}

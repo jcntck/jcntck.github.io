@@ -16,11 +16,11 @@ test('check-in/out, bloqueio de segundo ativo e recuperação após refresh sem 
   await setup(page,context);await goEntries(page)
   await entries(page).getByRole('button',{name:'Iniciar atividade',exact:true}).click();await confirm(page)
   const opened=Object.values((await local(page)).document!.records).find(r=>r.kind==='time-entry')!
-  await expect(entries(page).getByRole('region',{name:'Execução atual'})).toContainText('Estudar')
+  await expect(page.getByRole('region',{name:'Execução atual'})).toContainText('Estudar')
   await entries(page).getByRole('button',{name:'Iniciar atividade',exact:true}).click();await form(page).getByRole('button',{name:'Revisar apontamento',exact:true}).click()
   await expect(form(page).getByRole('alert')).toContainText('Finalize a atividade em andamento');await form(page).getByRole('button',{name:'Cancelar',exact:true}).click()
-  await page.reload();await expect(entries(page)).toBeVisible();await expect(entries(page).getByRole('region',{name:'Execução atual'})).toContainText('Em andamento')
-  await page.clock.fastForward('01:00:00');await entries(page).getByRole('button',{name:'Finalizar',exact:true}).click();await confirm(page)
+  await page.reload();await expect(entries(page)).toBeVisible();await expect(page.getByRole('region',{name:'Execução atual'})).toContainText('Em andamento')
+  await page.clock.fastForward('01:00:00');await page.getByRole('region',{name:'Execução atual'}).getByRole('button',{name:'Finalizar',exact:true}).click();await expect.poll(async()=>Object.values((await local(page)).document!.records).filter(r=>r.kind==='time-entry'&&!r.deleted&&r.payload.endedAt===null).length).toBe(0)
   const state=await local(page);expect(state.document!.records[`time-entry:${opened.id}`].payload.endedAt).not.toBeNull();expect(state.outbox.length).toBeGreaterThan(0)
 })
 test('retroativo valida futuro, sobreposição, adjacência e dupla confirmação de exclusão',async({page,context})=>{
@@ -46,7 +46,7 @@ test('inicia bloco e Daily Task pelo calendário sem salvar previsão',async({pa
   if(testInfo.project.name==='mobile'){await block.scrollIntoViewIfNeeded();await block.tap();await page.getByRole('form',{name:'Formulário de planejamento'}).getByRole('button',{name:'Iniciar esta ocorrência'}).click()}
   else{await block.focus();await page.keyboard.press('Enter');await page.getByRole('button',{name:'Iniciar ocorrência selecionada'}).click()}
   await confirm(page);await page.clock.fastForward(60000)
-  await page.getByRole('region',{name:'Execução atual'}).getByRole('button',{name:'Finalizar',exact:true}).click();await confirm(page)
+  await page.getByRole('region',{name:'Execução atual'}).getByRole('button',{name:'Finalizar',exact:true}).click();await expect.poll(async()=>Object.values((await local(page)).document!.records).filter(r=>r.kind==='time-entry'&&!r.deleted&&r.payload.endedAt===null).length).toBe(0)
   await page.getByRole('region',{name:'Tarefas diárias',exact:true}).getByRole('button',{name:/^Ler/}).first().click()
   await page.getByRole('form',{name:'Formulário de planejamento'}).getByRole('button',{name:'Iniciar esta ocorrência'}).click();await confirm(page)
   const rows=Object.values((await local(page)).document!.records),facts=rows.filter(r=>r.kind==='time-entry')
@@ -61,7 +61,7 @@ test('pagina 21 entradas, mantém ativo fora do filtro e revalida rascunho após
   await expect(entries(page).locator('tbody tr')).toHaveCount(20)
   await entries(page).getByRole('button',{name:'Próxima',exact:true}).click();await expect(entries(page).locator('tbody tr')).toHaveCount(1)
   await entries(page).getByRole('button',{name:'Iniciar atividade',exact:true}).click();await confirm(page)
-  await entries(page).getByLabel('Filtrar atividade').selectOption(id(3));await expect(entries(page).getByRole('region',{name:'Execução atual'})).toContainText('Estudar')
+  await entries(page).getByLabel('Filtrar atividade').selectOption(id(3));await expect(page.getByRole('region',{name:'Execução atual'})).toContainText('Estudar')
   await entries(page).getByLabel('Filtrar atividade').selectOption('');await expect(entries(page).getByRole('button',{name:'Anterior',exact:true})).toBeDisabled()
   await retro(page,'08:00','09:00')
   const state=await local(page),category=state.document!.records[`category:${id(1)}`]
@@ -117,9 +117,9 @@ test('alternância sequencial entre contextos recupera aberto confirmado e encer
   await expect.poll(async()=>(await local(page)).outbox.length).toBe(0)
   const second=await browser.newContext();await backend(second,store);const b=await second.newPage();await b.clock.install({time:new Date('2027-01-04T13:00:00.000Z')});await b.goto(`${fixture}#/time-tracker/entries`)
   await b.getByRole('button',{name:'Entrar com Google'}).click();await connect(b);await goEntries(b)
-  await expect(b.getByRole('region',{name:'Execução atual'})).toContainText('Estudar');await entries(b).getByRole('button',{name:'Finalizar',exact:true}).click();await confirm(b)
+  await expect(b.getByRole('region',{name:'Execução atual'})).toContainText('Estudar');await b.getByRole('region',{name:'Execução atual'}).getByRole('button',{name:'Finalizar',exact:true}).click();await expect.poll(async()=>Object.values((await local(b)).document!.records).filter(r=>r.kind==='time-entry'&&!r.deleted&&r.payload.endedAt===null).length).toBe(0)
   await expect.poll(async()=>(await local(b)).outbox.length).toBe(0)
   await page.getByRole('link',{name:'Sincronização',exact:true}).click();await page.getByRole('button',{name:'Conferir sincronização'}).click();await goEntries(page)
-  await expect(entries(page).getByRole('region',{name:'Execução atual'})).toContainText('Nenhuma atividade em execução')
+  await expect(page.getByRole('region',{name:'Execução atual'})).toContainText('Nenhuma atividade em execução')
   await second.close()
 })

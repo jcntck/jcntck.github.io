@@ -1,0 +1,11 @@
+{
+  "scope": "Suite focada Quick Actions e regressão Tracking, desktop/mobile com fixtures controladas, após correções. Não é homologação física.",
+  "stats": {
+    "startTime": "2026-12-31T16:24:31.446Z",
+    "duration": 95492.446,
+    "expected": 30,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

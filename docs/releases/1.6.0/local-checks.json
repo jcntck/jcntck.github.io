@@ -1,0 +1,37 @@
+{
+  "applicationVersion": "1.6.0",
+  "sourceBaseCommit": "0e9024faa32abad6d7e978c57052b315500fbcbc",
+  "scope": "Estado de trabalho entregue; SHA final e CI identificados no head/checks do PR #34. Não é evidência de produção/homologação.",
+  "checks": {
+    "lockfileInstall": "passed",
+    "lint": "passed",
+    "typecheck": "passed",
+    "vitest": {
+      "passed": 341,
+      "files": 37,
+      "workers": 1
+    },
+    "nodeScripts": {
+      "passed": 17
+    },
+    "build": "passed; aviso de chunk >500 kB",
+    "release": "v1.6.0; add-time-tracker-quick-actions",
+    "openspec": {
+      "passed": 11,
+      "strict": true
+    },
+    "browser": {
+      "distinctPassedAfterReruns": 99,
+      "skipped": 3,
+      "initialRun": "browser-initial.json",
+      "resumedRun": "browser-resumed.json",
+      "finalPaginationRun": "browser-pagination.json"
+    },
+    "documentation": "passed; defasagem preexistente 0.6.2-r3",
+    "dependencyAudit": "warnings; dependency-audit.json"
+  },
+  "manualTestsPerformedByAgent": false,
+  "userHomologationOfThisRelease": false,
+  "agentMerged": false,
+  "agentChangedStatus": false
+}

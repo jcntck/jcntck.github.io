@@ -1,5 +1,7 @@
 # Contrato compartilhado de biblioteca (schema 1)
 
+Time Tracker tem documento, persistência local e sincronizador próprios. A entrega Quick Actions 1.6.0 acrescenta preferências versionadas e comandos compostos nesse documento, sem alterar o envelope/cache manual descritos abaixo: ver [contrato de Quick Actions](time-tracker-quick-actions-contract.md) para favoritas, compatibilidade, atomicidade local e recuperação. Nenhum token é persistido nesse registro.
+
 `src/shared/storage/library.ts` define `Envelope`, `Snapshot`, `Operation` e `LibraryStorage`. `CloudSession` oferece a sessão compartilhada com cache local por conta para consumidores sem dependência direta de GIS ou fetch: conectar, carregar (`reload`), preparar seção (`stageSection`) e sincronizar (`sync`). A interface `getSnapshot`/`subscribe` informa fase, conta, base remota, tentativa pendente e permissão de gravação. A tela e futuros módulos devem compartilhar a mesma instância de sessão.
 
 O envelope JSON exige `schemaVersion: 1`, `revision` não vazia, objetos `diagnostics` e `modules`. Cada alteração recebe UUID em `revision`; a operação usa esse mesmo UUID durante todas as tentativas. Campos extras e seções alheias são preservados. `stageSection('modules', moduleId, jsonValue)` prepara a substituição de somente a seção daquele módulo. Não incluir segredos nos dados de módulos.

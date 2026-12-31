@@ -165,3 +165,9 @@ Rollback de código para 1.5.1 não é migração reversa de preferências: o cl
 ## Open Questions
 
 Nenhuma decisão funcional ou técnica material foi adiada para implementação. Exigem ação explícita do titular: homologação da #18, revisão desta proposta e novo pedido de implementação; após a entrega, testes físicos/Drive, leitor de tela/cotas e homologação 1.6.x. A atualização de Status requer acesso de escrita ainda indisponível. Essas pendências são gates/evidências de entrega, não lacunas de design nem autorização presumida de execução.
+
+## Registro da aplicação — 31/12/2026
+
+O titular confirmou teste em produção/homologação da #18 e autorizou iniciar esta change após a revisão do planejamento. Gate inicial satisfeito, conforme [relatório 1.6.0](../../../docs/releases/1.6.0.md) e registro de aceite no relatório/issue anterior. A entrega usa o PR #34 compatível, exclusivamente para a aplicação 1.6.0; a atualização documental do aceite 1.5.1 não agrupa outra versão de produto. As descrições de bloqueio anteriores são o estado da descoberta, não pendência atual de homologação da #18.
+
+Implementação segue D1–D8: tipo versionado e composições de validadores, seleção pura cacheada, preparação cadastral compartilhada, commit composto com instante capturado antes de awaits, painel e diálogos acessíveis. A fábrica de regras `quickActionRules` estende Tracking sem alterar o comportamento do check-in padrão. Para esvaziar favoritas em resolução, preservar o singleton e gravar array vazio. Testes e resultados reais ficam no relatório, sem converter simulação em homologação física. Nenhuma operação paga, tag manual, merge ou arquivamento de Quick Actions é autorizado por esse registro.

@@ -2,7 +2,6 @@ import { useMemo, useState, useSyncExternalStore } from 'react'
 import { Link } from 'react-router-dom'
 import { useHub } from '../../shared/session/hooks'
 import { EntryEditor, type EntryRequest } from './EntryEditor'
-import { ExecutionSummary } from './ExecutionSummary'
 import { useExecutionClock } from './useExecutionClock'
 import { entryData, timeEntries } from './domain/tracking'
 import { mondayOf } from './calendar/model'
@@ -23,7 +22,6 @@ export function EntriesPage({loading=false}:{loading?:boolean}) {
   const pages=Math.max(1,Math.ceil(rows.length/20)),current=Math.min(page,pages),visible=rows.slice((current-1)*20,current*20)
   const activities=Object.values(records).filter(r=>r.kind==='activity'&&!r.deleted)
   return <section className="connection-card entries-page" aria-label="Apontamentos reais"><h2 id="entries-heading" tabIndex={-1}>Apontamentos</h2>
-    {catalog&&<ExecutionSummary records={records} now={now} disabled={disabled} onOpen={setForm}/>}
     {loading&&!catalog?<p role="status">Carregando apontamentos…</p>:!catalog?<p>Ative ou recupere o armazenamento em <Link to="/time-tracker/sync">Sincronização</Link> para registrar execuções.</p>:<p>{status.pending?`Salvo neste dispositivo · ${status.pending} alteração(ões) aguardando o Drive.`:status.phase==='synced'?'Dados conferidos no Drive.':'Dados disponíveis neste dispositivo.'}{!status.connected&&' Drive desconectado.'} <Link to="/time-tracker/sync">Ver sincronização</Link></p>}
     {status.conflict&&<p role="alert">Resolva o conflito em Sincronização antes de alterar os apontamentos. As cópias foram preservadas.</p>}
     {status.phase==='error'&&<p role="alert">{status.message}</p>}

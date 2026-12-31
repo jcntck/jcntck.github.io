@@ -5,11 +5,7 @@ import type { TimeTrackerController } from './controller'
 export type CatalogCommand = {action:'save';kind:'category'|'activity';id?:string;fields:{name:string}|ActivityFields;originId?:string}|{action:'delete'|'complete'|'reactivate';kind:'category'|'activity';id:string}
 export class ActivityService {
   constructor(private controller:TimeTrackerController,private id:()=>string,private now:()=>number) {}
-  async execute(command:CatalogCommand, revision:number, expectedCatalog?:Pick<Document,'documentId'|'records'>) {
-    const state=await this.controller.readLocal()
-    if(!state.document) throw new StorageError('local','Ative o armazenamento antes de salvar.')
-    if(expectedCatalog ? state.document.documentId!==expectedCatalog.documentId||!equal(state.document.records,expectedCatalog.records) : state.revision!==revision) throw new StorageError('conflict','Os dados mudaram. Reabra o formulário e revise os campos antes de salvar.')
-    const records=state.document.records
+  prepare(command:CatalogCommand, records:Record<string,RecordVersion>) {
     const before=command.id?records[`${command.kind}:${command.id}`]:undefined
     if(command.id&&(!before||before.deleted)) fail('O cadastro não está mais disponível.')
     let after:RecordVersion
@@ -39,9 +35,17 @@ export class ActivityService {
         after.payload.status='Active';delete after.payload.completedAt
       }
     }
-    if(before&&equal(before.payload,after.payload)&&before.deleted===after.deleted) return
+    if(before&&equal(before.payload,after.payload)&&before.deleted===after.deleted) return before
     after.revision=this.id()
     this.controller.validateRecords({...records,[keyOf(after)]:after})
+    return after
+  }
+  async execute(command:CatalogCommand, revision:number, expectedCatalog?:Pick<Document,'documentId'|'records'>) {
+    const state=await this.controller.readLocal()
+    if(!state.document) throw new StorageError('local','Ative o armazenamento antes de salvar.')
+    if(expectedCatalog ? state.document.documentId!==expectedCatalog.documentId||!equal(state.document.records,expectedCatalog.records) : state.revision!==revision) throw new StorageError('conflict','Os dados mudaram. Reabra o formulário e revise os campos antes de salvar.')
+    const records=state.document.records,after=this.prepare(command,records),before=records[keyOf(after)]
+    if(before&&equal(before,after)) return
     await this.controller.commit(state.revision,[{key:keyOf(after),before:before??null,after}],{documentId:state.document.documentId,records})
   }
 }

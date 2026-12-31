@@ -6,7 +6,7 @@ O registro cotidiano ainda exige formulários de apontamento mesmo para iniciar 
 
 ## Version
 
-`1.6.0` — alvo MVP já aprovado no corpo da issue #19 e na [visão do produto](../../../docs/product/time-tracker/README.md). Este planejamento mantém aplicação e lockfile em `1.5.1`; a seleção da release atual também permanece intacta.
+`1.6.0` — alvo MVP já aprovado no corpo da issue #19 e na [visão do produto](../../../docs/product/time-tracker/README.md). Planejamento entregue com aplicação 1.5.1; na aplicação autorizada em 31/12/2026, pacote/lockfile e seleção exclusiva da release foram alinhados a esta change 1.6.0. [Evidências e revisão](../../../docs/releases/1.6.0.md).
 
 ## What Changes
 
@@ -39,13 +39,13 @@ Fontes: [regras BR-038–044, 056, 060, 063, 065/067 e 084–088](../../../docs/
 
 ## Dependencies and Delivery
 
-Dependências técnicas #13/#15/#16/#17 entregues; #18 publicada em 1.5.1, com homologação funcional ainda não declarada nas fontes consultadas. O [relatório da etapa anterior](../../../docs/releases/1.5.1.md) e a issue #18 distinguem arquivamento administrativo de homologação. A implementação depende de aceite explícito dessa etapa e de novo pedido de aplicação desta proposta.
+Dependências técnicas #13/#15/#16/#17 entregues; #18 publicada em 1.5.1 e homologada pelo titular em 31/12/2026 após a entrega do planejamento. O [relatório da etapa anterior](../../../docs/releases/1.5.1.md) e a issue #18 registram seu aceite geral, sem inventar resultados individuais. O novo pedido de aplicação e a confirmação “Sim teste, pode finalizar a outra e iniciar essa” satisfazem o gate da implementação atual.
 
 Planejamento exclusivo em `dev`, PR documental para `main` com `Refs #19`, sem fechamento da issue, incremento, tag ou publicação. Na implementação futura: alinhar alvo/pacote/lockfile e seleção de release a 1.6.0; abrir PR de aplicação imediatamente após checks locais, com vínculo formal e `Closes #19` (fecha no merge pelo titular), roteiro de teste e acompanhamento do CI no SHA atual. Cada correção de aplicação relatada após a entrega incrementa patch no mesmo PR. Merge exclusivo do titular; Prod cria a tag final e publica; registrar testes reais e homologação sem presumir resultados.
 
 ## Review and Pending Decisions
 
-- Homologação funcional da #18 e autorização de implementação pelo titular são gates de execução; não impedem revisar este planejamento.
+- Homologação funcional da #18 e autorização de implementação pelo titular foram confirmadas em 31/12/2026; testes/homologação da 1.6.x seguem seu ciclo próprio e não são presumidos.
 - As decisões técnicas e de seleção contextual estão completas no design e sujeitas à revisão do titular; não há versão ou escolha técnica material deixada para inventar durante a aplicação.
 - Atualização do campo real Status depende de ferramenta com escrita adequada. Corpo/comentário não substitui essa operação; não tratar o planejamento como Done da feature.
 - Reasoning recomendado para aplicar: **high**, pela composição transacional, validação de concorrência, associação temporal e evolução compatível de preferências; detalhes visuais seguem o design proposto e exigem teste desktop/mobile.

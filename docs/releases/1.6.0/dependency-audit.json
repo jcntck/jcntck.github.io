@@ -1,0 +1,196 @@
+{
+  "scope": "Dependências pré-existentes; package-lock alterado somente nos campos de versão da aplicação. Auditoria informativa, sem upgrade de dependências nesta feature.",
+  "vulnerabilities": {
+    "info": 0,
+    "low": 0,
+    "moderate": 1,
+    "high": 10,
+    "critical": 3,
+    "total": 14
+  },
+  "packages": [
+    {
+      "name": "@eslint/config-array",
+      "severity": "high",
+      "direct": false,
+      "via": [
+        "minimatch"
+      ]
+    },
+    {
+      "name": "@isaacs/nonrecursive-glob-match",
+      "severity": "moderate",
+      "direct": false,
+      "via": [
+        {
+          "title": "minimatch: DFA cache eviction bypass causes excessive memory retention in minimatch with fixed patterns",
+          "url": "https://github.com/advisories/GHSA-69rp-mmxg-f33g"
+        }
+      ]
+    },
+    {
+      "name": "@typescript-eslint/eslint-plugin",
+      "severity": "high",
+      "direct": false,
+      "via": [
+        "@typescript-eslint/type-utils",
+        "@typescript-eslint/utils"
+      ]
+    },
+    {
+      "name": "@typescript-eslint/parser",
+      "severity": "high",
+      "direct": false,
+      "via": [
+        "@typescript-eslint/typescript-estree"
+      ]
+    },
+    {
+      "name": "@typescript-eslint/type-utils",
+      "severity": "high",
+      "direct": false,
+      "via": [
+        "@typescript-eslint/typescript-estree",
+        "@typescript-eslint/utils"
+      ]
+    },
+    {
+      "name": "@typescript-eslint/typescript-estree",
+      "severity": "high",
+      "direct": false,
+      "via": [
+        "minimatch"
+      ]
+    },
+    {
+      "name": "@typescript-eslint/utils",
+      "severity": "high",
+      "direct": false,
+      "via": [
+        "@typescript-eslint/typescript-estree"
+      ]
+    },
+    {
+      "name": "cross-spawn",
+      "severity": "critical",
+      "direct": false,
+      "via": [
+        {
+          "title": "cross-spawn: Command injection on Windows when spawning batch files",
+          "url": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m"
+        },
+        {
+          "title": "cross-spawn: Argument injection on Windows via backslashes before a double quote",
+          "url": "https://github.com/advisories/GHSA-m6qr-m48x-3xhh"
+        },
+        {
+          "title": "cross-spawn: Command injection on Windows when the command is not a plain program name or path",
+          "url": "https://github.com/advisories/GHSA-w3gc-668g-rf8f"
+        }
+      ]
+    },
+    {
+      "name": "eslint",
+      "severity": "high",
+      "direct": true,
+      "via": [
+        "minimatch"
+      ]
+    },
+    {
+      "name": "minimatch",
+      "severity": "high",
+      "direct": false,
+      "via": [
+        {
+          "title": "minimatch: Quadratic compile time for long wildcard patterns (regression in 11.0.0 `mergeRows`)",
+          "url": "https://github.com/advisories/GHSA-cf2h-pxjq-68xw"
+        },
+        {
+          "title": "minimatch: minimatch.escape() output matches more or less than the literal input",
+          "url": "https://github.com/advisories/GHSA-c859-jr93-m5j4"
+        },
+        {
+          "title": "minimatch: Superlinear Compile-Time CPU DoS in mergeRows via Repeated #mergeKeys Recomputation",
+          "url": "https://github.com/advisories/GHSA-p9q2-3w37-w9wr"
+        },
+        {
+          "title": "minimatch: DFA cache eviction bypass causes excessive memory retention in minimatch with fixed patterns",
+          "url": "https://github.com/advisories/GHSA-69rp-mmxg-f33g"
+        }
+      ]
+    },
+    {
+      "name": "parse5",
+      "severity": "high",
+      "direct": false,
+      "via": [
+        {
+          "title": "parse5: denial of service through incorrect low-surrogate pairing",
+          "url": "https://github.com/advisories/GHSA-wp8c-jm64-5g84"
+        }
+      ]
+    },
+    {
+      "name": "typescript-eslint",
+      "severity": "high",
+      "direct": true,
+      "via": [
+        "@typescript-eslint/eslint-plugin",
+        "@typescript-eslint/parser",
+        "@typescript-eslint/typescript-estree",
+        "@typescript-eslint/utils"
+      ]
+    },
+    {
+      "name": "vite",
+      "severity": "critical",
+      "direct": true,
+      "via": [
+        {
+          "title": "Vite: Network-exposed development server permits remote code execution",
+          "url": "https://github.com/advisories/GHSA-p4f5-76q4-ffq7"
+        }
+      ]
+    },
+    {
+      "name": "websocket-driver",
+      "severity": "critical",
+      "direct": false,
+      "via": [
+        {
+          "title": "websocket-driver: Denial of service triggered by malformed Sec-WebSocket-Key1 header",
+          "url": "https://github.com/advisories/GHSA-c4gv-fww2-jp3r"
+        },
+        {
+          "title": "websocket-driver: Message corruption and denial of service triggered by crafted client message",
+          "url": "https://github.com/advisories/GHSA-v36f-rjg3-3v46"
+        },
+        {
+          "title": "websocket-driver: Denial of service triggered by client sending a single pong frame",
+          "url": "https://github.com/advisories/GHSA-9g4r-f5gq-qjrr"
+        },
+        {
+          "title": "websocket-driver: Memory exhaustion triggered by buffering of zero-length fragmented frames",
+          "url": "https://github.com/advisories/GHSA-7487-9gcw-9w8w"
+        },
+        {
+          "title": "websocket-driver: Memory exhaustion triggered by buffering of data received after socket is closed",
+          "url": "https://github.com/advisories/GHSA-v674-7268-hvqh"
+        },
+        {
+          "title": "websocket-driver: Memory exhaustion triggered by small fragment frames holding long-lived references to TCP reads",
+          "url": "https://github.com/advisories/GHSA-j7r2-xppq-m353"
+        },
+        {
+          "title": "websocket-driver: Server crash triggered by client sending message data in the same TCP chunk as request headers",
+          "url": "https://github.com/advisories/GHSA-mxfr-rg9v-vp3c"
+        },
+        {
+          "title": "websocket-driver: Memory exhaustion triggered by client continuing to send message data after the server sent a Close frame",
+          "url": "https://github.com/advisories/GHSA-pgmr-8h6h-x8vv"
+        }
+      ]
+    }
+  ]
+}

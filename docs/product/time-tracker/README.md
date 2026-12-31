@@ -85,6 +85,7 @@ As seguintes capacidades fazem parte da visão de produto, sem versão de entreg
 
 ## Documentação complementar
 
+- [Quick Actions 1.6.0](../../time-tracker-quick-actions-contract.md): implementação e regras de contexto/favoritas/troca; [revisão e verificações](../../releases/1.6.0.md). Publicação e homologação são registradas separadamente.
 Documentos complementares aprovados no discovery; detalhes de implementação permanecem para os refinamentos individuais:
 
 - [business-rules.md](business-rules.md): regras de negócio.

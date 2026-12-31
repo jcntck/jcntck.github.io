@@ -253,7 +253,10 @@ export class TimeTrackerController {
       const chosen=choices[key]==='local'?conflict.local.records[key]:choices[key]==='remote'?conflict.remote.document.records[key]:undefined
       const previous=conflict.remote.document.records[key]??conflict.local.records[key]
       if(!previous) throw new StorageError('conflict','Esse conflito precisa ser conferido fora da seleção de registros.')
-      if(!chosen||chosen.deleted) {
+      if(previous.kind==='quick-action-preferences'&&(!chosen||chosen.deleted)) {
+        records[key]={...previous,revision:this.runtime.id(),payload:{...previous.payload,activityIds:[]}}
+        delete records[key].deleted;delete records[key].previousRevision
+      } else if(!chosen||chosen.deleted) {
         if(previous.kind==='time-entry'&&!deleteConfirmed) throw new StorageError('conflict','Confirme novamente a exclusão do apontamento.')
         records[key]={...previous,deleted:true,previousRevision:previous.revision,revision:this.runtime.id()}
       } else records[key]={...chosen,revision:this.runtime.id(),...(chosen.kind==='schedule'?{resolvedRevisions:[...new Set([...(Array.isArray(chosen.resolvedRevisions)?chosen.resolvedRevisions as string[]:[]),...([conflict.local.records[key]?.revision,conflict.remote.document.records[key]?.revision].filter(Boolean) as string[])])]}:{})}
