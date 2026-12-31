@@ -1,7 +1,9 @@
 import { expect, test, type Page } from '@playwright/test'
+import { readFileSync } from 'node:fs'
 import { setup, local, save, id, navigate } from './fixtures/calendar-support'
 import { preferencesId, preferencesKey } from '../../src/modules/time-tracker/domain/quick-actions'
 import type { RecordVersion } from '../../src/modules/time-tracker/domain/model'
+const releaseVersion=(JSON.parse(readFileSync(new URL('../../package.json',import.meta.url),'utf8')) as {version:string}).version
 test.skip(Boolean(process.env.PLAYWRIGHT_BASE_URL), 'Fixtures sintéticas locais, sem escrever dados privados em produção.')
 test.use({ timezoneId: 'UTC' })
 const panel = (page: Page) => page.getByRole('region', { name: 'Ações rápidas', exact: true })
@@ -26,6 +28,10 @@ test('painel disponível nas seis seções, privado, com contexto e ausência no
     await page.getByRole('navigation', { name: 'Seções do Time Tracker' }).getByRole('link', { name: route, exact: true }).click()
     await expect(panel(page)).toBeVisible(); await expect(panel(page).getByRole('region', { name: 'Próxima previsão', exact: true })).toContainText('Estudar')
     await expect(panel(page).getByRole('region', { name: 'Tarefas de hoje', exact: true })).toContainText('Ler')
+    if(route==='Calendário') {
+      const calendar=await page.getByRole('region',{name:'Calendário de planejamento',exact:true}).boundingBox(),actions=await panel(page).boundingBox()
+      expect(calendar).not.toBeNull();expect(actions).not.toBeNull();expect(actions!.y).toBeGreaterThanOrEqual(calendar!.y+calendar!.height)
+    }
   }
   await navigate(page, 'Mangás'); await expect(panel(page)).toHaveCount(0)
   await navigate(page, 'Time Tracker'); await expect(panel(page)).toBeVisible()
@@ -110,7 +116,7 @@ test('ordena mais de vinte favoritas por teclado, mantém legibilidade nos temas
     await page.evaluate(value => { document.documentElement.dataset.theme = value }, theme)
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
     await panel(page).getByRole('heading', { name: 'Ações rápidas', exact: true }).scrollIntoViewIfNeeded()
-    await page.screenshot({ path: `docs/releases/1.6.0/quick-actions-${testInfo.project.name}-${theme}.png`, fullPage: false })
+    await page.screenshot({ path: `docs/releases/${releaseVersion}/quick-actions-${testInfo.project.name}-${theme}.png`, fullPage: false })
   }
   const grid = page.locator('.calendar-scroll'); await expect(grid).toBeVisible()
   await grid.evaluate(node => { node.scrollTop = 700 }); const top = await grid.evaluate(node => node.scrollTop);expect(top).toBeGreaterThan(0);await page.clock.fastForward(60000);expect(await grid.evaluate(node => node.scrollTop)).toBe(top)

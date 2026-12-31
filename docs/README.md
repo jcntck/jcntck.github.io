@@ -42,6 +42,7 @@ ADRs descrevem decisões; mudanças futuras devem registrar a substituição da 
 
 ## Contratos das novas entregas
 
+- [Revisão de Quick Actions — 1.6.1](releases/1.6.1.md): comandos abaixo do calendário e diagnóstico das observações do titular.
 - [Quick Actions Time Tracker — 1.6.0](time-tracker-quick-actions-contract.md): contexto, favoritas, troca integral, cadastro mínimo e recuperação. [Roteiro/evidências](releases/1.6.0.md).
 - [Apontamentos Time Tracker — 1.5.1](time-tracker-tracking-contract.md): execução real, associação, correção/exclusão e recuperação local/remota.
 - [Correções de revisão Time Tracker 1.5.1](releases/1.5.1.md): substituição visual da previsão vinculada e estabilidade da rolagem.

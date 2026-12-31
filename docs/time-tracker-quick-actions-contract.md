@@ -1,10 +1,10 @@
-# Quick Actions do Time Tracker — 1.6.0
+# Quick Actions do Time Tracker — 1.6.1
 
 Implementação da [issue #19](https://github.com/jcntck/jcntck.github.io/issues/19), conforme a [change](../openspec/changes/add-time-tracker-quick-actions/proposal.md). Checks/revisão/homologação no [relatório 1.6.0](releases/1.6.0.md). Disponibilidade em produção depende do merge e Prod.
 
 ## Onde usar
 
-O painel Ações rápidas está em Calendário, Apontamentos, Atividades, Categorias, Planejamentos e Sincronização, com a proteção privada do módulo. Não aparece nos outros módulos. Sem base local utilizável, orienta ativação/recuperação; abrir o painel não cria dados nem pede consentimento Google automaticamente.
+O painel Ações rápidas está em Calendário, Apontamentos, Atividades, Categorias, Planejamentos e Sincronização, com a proteção privada do módulo. Na seção Calendário fica abaixo de todo o calendário, na mesma ordem visual e de teclado; nas outras seções mantém a posição após o submenu. Não aparece nos outros módulos. Sem base local utilizável, orienta ativação/recuperação; abrir o painel não cria dados nem pede consentimento Google automaticamente.
 
 Iniciar sem execução aberta e finalizar explicitamente usam agora, sem formulário de horário. Cadastro mínimo e associação ambígua exigem seus campos/escolhas. Selecionar a própria atividade ativa não altera dados. Correções, retroativos, exclusões e planejamento detalhado continuam nos seus fluxos existentes.
 

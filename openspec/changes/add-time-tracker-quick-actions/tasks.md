@@ -1,4 +1,4 @@
-# Tasks — Quick Actions 1.6.0
+# Tasks — Quick Actions 1.6.1
 
 Aplicação autorizada em 31/12/2026 após homologação explícita da #18 pelo titular. Evidências e limitações: [relatório 1.6.0](../../../docs/releases/1.6.0.md). Base: [proposal](proposal.md), [design D1–D8](design.md), [nova spec](specs/time-tracker-quick-actions/spec.md) e [delta do módulo](specs/time-tracker/spec.md). Marcar somente mediante a evidência indicada; CI, merge, publicação e homologação têm resultados independentes.
 
@@ -66,6 +66,11 @@ Aplicação autorizada em 31/12/2026 após homologação explícita da #18 pelo 
 - [ ] 9.2 Conferir merge realizado exclusivamente pelo titular e acompanhar Prod do commit final até terminar, sem merge/auto-merge pelo agente. Evidência: CI correto, tag final `v<versão>` no mesmo SHA, `version.json`, URL real `https://jcntck.github.io/#/time-tracker/calendar` e smoke efetivo; não mover tag ou criar commit em main.
 - [ ] 9.3 Registrar separadamente teste físico desktop/celular, alternância Google/Drive, acessibilidade com leitor de tela, cotas/configuração gratuita e homologação explícita 1.6.x. Exigir resultado/fonte do titular, manter limitações abertas e não iniciar #20 por CI verde/issue fechada.
 - [ ] 9.4 Atualizar relatório/issue com versão, SHAs, PR, execuções, URL e resultados efetivos; conferir Status real e opções para revisão/conclusão quando houver acesso e reler após mutação. Distinguir ação do agente de leitura após ação externa; sem capacidade, registrar atualização pendente sem substituir campo por comentário.
+
+## 10. Revisão de apresentação — 1.6.1
+
+- [x] 10.1 Posicionar Quick Actions abaixo do calendário em desktop/mobile, mantendo disponibilidade e posição das demais seções. Verificar a ordem visual/DOM na navegação existente, ações funcionais e registros sem alteração por consulta.
+- [x] 10.2 Conferir pacote/lockfile/alvo 1.6.1, OpenSpec, lint, tipos, testes/build pertinentes e navegador com um worker; registrar evidências locais e roteiro do patch. Entrega e acompanhamento de CI do head atual no mesmo PR #34 seguem o ciclo 8.3/8.4/9.1, com resultado final na descrição/checks do PR. Não presumir teste manual nem merge.
 
 ## Matriz de aceitação e verificação
 

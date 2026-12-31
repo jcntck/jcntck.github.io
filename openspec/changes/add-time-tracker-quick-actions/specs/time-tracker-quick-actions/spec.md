@@ -7,7 +7,7 @@ Reduzir a fricção para registrar execução cotidiana por ações contextuais 
 ## ADDED Requirements
 
 ### Requirement: Oferecer painel privado nas seções do Time Tracker
-O sistema SHALL oferecer ações rápidas em Calendário, Apontamentos, Atividades, Categorias, Planejamentos e Sincronização, em computador e celular. SHALL preservar proteção de identidade e estado real de armazenamento. MUST NOT adicionar ações globais a outros módulos nem inicializar dados ou consentimento ao consultar o painel.
+O sistema SHALL oferecer ações rápidas em Calendário, Apontamentos, Atividades, Categorias, Planejamentos e Sincronização, em computador e celular. Na seção Calendário SHALL posicionar o painel depois do calendário, também na ordem de teclado. SHALL preservar proteção de identidade e estado real de armazenamento. MUST NOT adicionar ações globais a outros módulos nem inicializar dados ou consentimento ao consultar o painel.
 
 #### Scenario: Abrir qualquer seção com ou sem base
 - **WHEN** o usuário autenticado abre uma seção do Time Tracker

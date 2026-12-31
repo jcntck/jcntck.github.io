@@ -6,7 +6,7 @@ import { entryLabel } from './tracking-view'
 import { ScheduleManager } from './ScheduleManager'
 import { ActivityCatalog } from './ActivityCatalog'
 import { useEffect, useState, useSyncExternalStore } from 'react'
-import { Link, NavLink, Navigate, Route, Routes } from 'react-router-dom'
+import { Link, NavLink, Navigate, Route, Routes, useMatch } from 'react-router-dom'
 import { useAuth, useHub } from '../../shared/session/hooks'
 import { DriveFileLink } from '../../shared/components/DriveFileLink'
 import type { Conflict } from './application/ports'
@@ -50,6 +50,7 @@ function ConflictPanel({conflict}:{conflict:Conflict}) {
 export function TimeTrackerPage() {
   const controller=useHub().timeTracker
   const auth=useAuth()
+  const isCalendar=!!useMatch('/time-tracker/calendar')
   const [loading,setLoading]=useState(true)
   const state=useSyncExternalStore(controller.subscribe,controller.getSnapshot)
   useEffect(()=>{let active=true;void controller.activate().finally(()=>{if(active)setLoading(false)});return()=>{active=false;controller.deactivate()}},[controller])
@@ -62,7 +63,7 @@ export function TimeTrackerPage() {
       <NavLink to="/time-tracker/schedules">Planejamentos</NavLink>
       <NavLink to="/time-tracker/sync">Sincronização</NavLink>
     </nav>
-    <QuickActionsPanel loading={loading} key={`quick-actions-${auth.identity?.googleId}`}/>
+    {!isCalendar&&<QuickActionsPanel loading={loading} key={`quick-actions-${auth.identity?.googleId}`}/>}
     <Routes>
       <Route index element={<Navigate to="/time-tracker/calendar" replace/>}/>
       <Route path="calendar" element={<CalendarPage loading={loading} key={`calendar-${auth.identity?.googleId}`}/>}/>
@@ -88,5 +89,6 @@ export function TimeTrackerPage() {
       </>}/>
       <Route path="*" element={<Navigate to="/time-tracker/calendar" replace/>}/>
     </Routes>
+    {isCalendar&&<QuickActionsPanel loading={loading} key={`quick-actions-${auth.identity?.googleId}`}/>}
   </section>
 }

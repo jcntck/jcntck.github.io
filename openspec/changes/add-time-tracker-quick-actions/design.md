@@ -1,4 +1,4 @@
-# Design — Quick Actions 1.6.0
+# Design — Quick Actions 1.6.1
 
 ## Context
 
@@ -31,7 +31,7 @@ As specs vigentes `time-tracker`, `time-tracker-activities`, `time-tracker-sched
 
 ### D1 — Painel único e desenho de interação
 
-Compor `QuickActionsPanel` no contêiner do Time Tracker após o submenu e antes da rota. Ele compartilha snapshot e relógio de execução, com identidade de componente vinculada à conta para limpar rascunhos e confirmações. Não introduzir nova rota obrigatória, barra global ou navegação externa. Manter os formulários detalhados das páginas e mover o resumo atual para esse painel, preservando acesso a Corrigir início e Ver apontamentos; impedir duas regiões conflitantes de execução atual.
+Compor `QuickActionsPanel` no contêiner do Time Tracker: na seção Calendário, depois do conteúdo do calendário, conforme revisão do titular em 1.6.1; nas outras seções, após o submenu e antes da rota. A ordem visual e a ordem de navegação pelo DOM devem coincidir. Ele compartilha snapshot e relógio de execução, com identidade de componente vinculada à conta para limpar rascunhos e confirmações. Não introduzir nova rota obrigatória, barra global ou navegação externa. Manter os formulários detalhados das páginas e mover o resumo atual para esse painel, preservando acesso a Corrigir início e Ver apontamentos; impedir duas regiões conflitantes de execução atual.
 
 Desenho original usando tokens/estilos existentes: faixa de execução atual com nome, início/duração e botão Finalizar; área Contexto com grupos Agora, Próxima e Tarefas de hoje; área Favoritas com ordem manual e Gerenciar; ações Escolher atividade e Nova atividade. No desktop, contexto e favoritas em duas colunas sob a execução; no celular, fluxo vertical de uma coluna, sem overlay fixo sobre a grade. Grupos longos são recolhíveis e paginados em vinte itens, sem limite de favoritos; execução e acesso às ações principais ficam visíveis quando recolhidos. Não persistir abrir/recolher ou ticks do relógio. Nenhuma animação ou reposicionamento automático deve disputar a rolagem corrigida em 1.5.1.
 
@@ -156,7 +156,7 @@ Para esta entrega de planejamento: apenas OpenSpec estrito, coerência da releas
 
 Esta proposta não executa migração nem muda versão. Na aplicação autorizada, compor o novo tipo/validadores antes de oferecer edição; ausência do singleton é vazia e não exige escrita de abertura. Preservar schemaVersion 1/payloadVersion 1/banco 1 e todos os campos desconhecidos compatíveis. Não reescrever históricos, recibos, IDs, modal ou planejamento. Testar leitura de documentos 1.5.1 sem preferências e cópias com preferências nas três camadas.
 
-Na entrega de aplicação em `dev`, alinhar `package.json`, as versões correspondentes de `package-lock.json`, alvo da proposal e `.release.json` exclusivamente a esta change 1.6.0. Após verificações locais, abrir/reutilizar PR compatível e liberar teste imediatamente. Configurar vínculo formal com #19 e `Closes #19`, explicitando encerramento no merge pelo titular. Manter revisão/teste/homologação separados. Fix de aplicação após entrega usa próximo patch, mantendo alvo/pacote/lockfile sincronizados no mesmo PR. Não agrupar #20.
+Na entrega de aplicação em `dev`, alinhar `package.json`, as versões correspondentes de `package-lock.json`, alvo da proposal e `.release.json` exclusivamente a esta change, com o alvo atual 1.6.1. Após verificações locais, abrir/reutilizar PR compatível e liberar teste imediatamente. Configurar vínculo formal com #19 e `Closes #19`, explicitando encerramento no merge pelo titular. Manter revisão/teste/homologação separados. Fix de aplicação após entrega usa próximo patch, mantendo alvo/pacote/lockfile sincronizados no mesmo PR. Não agrupar #20.
 
 CI Dev no head completo apenas valida; titular faz merge. Prod valida commit final, gera artefato, cria tag final `v<versão>` e publica no Pages no mesmo workflow, sem commit de versão em main. Conferir execução, tag/SHA, `version.json`, URL real, smoke e aceite funcional. Não mover tags. Registrar relatório de release e limitações; sincronizar/arquivar somente quando solicitado e com evidências aplicáveis.
 
@@ -171,3 +171,10 @@ Nenhuma decisão funcional ou técnica material foi adiada para implementação.
 O titular confirmou teste em produção/homologação da #18 e autorizou iniciar esta change após a revisão do planejamento. Gate inicial satisfeito, conforme [relatório 1.6.0](../../../docs/releases/1.6.0.md) e registro de aceite no relatório/issue anterior. A entrega usa o PR #34 compatível, exclusivamente para a aplicação 1.6.0; a atualização documental do aceite 1.5.1 não agrupa outra versão de produto. As descrições de bloqueio anteriores são o estado da descoberta, não pendência atual de homologação da #18.
 
 Implementação segue D1–D8: tipo versionado e composições de validadores, seleção pura cacheada, preparação cadastral compartilhada, commit composto com instante capturado antes de awaits, painel e diálogos acessíveis. A fábrica de regras `quickActionRules` estende Tracking sem alterar o comportamento do check-in padrão. Para esvaziar favoritas em resolução, preservar o singleton e gravar array vazio. Testes e resultados reais ficam no relatório, sem converter simulação em homologação física. Nenhuma operação paga, tag manual, merge ou arquivamento de Quick Actions é autorizado por esse registro.
+
+
+## Revisão de apresentação — 1.6.1
+
+O titular validou o funcionamento de Quick Actions e solicitou o painel abaixo do calendário. A montagem segue a rota ativa: Calendário apresenta seu conteúdo antes do painel; outras seções preservam a posição anterior. A ordem de DOM/teclado acompanha a visual, sem CSS order ou painel duplicado. Atualizar o delta de Calendar preservando seus cenários de execução fora do período. O patch não grava dados de negócio por navegação nem cria replanejamento automático.
+
+A observação do almoço foi confrontada com BR-014/017 e com a seção pós-MVP: conflitos continuam manuais, enquanto a futura resolução assistida exige escolhas/confirmação. A omissão de início/fim no texto do bloco realizado foi confirmada como apresentação; os valores já existem nos rótulos/detalhes. A inclusão dessa correção no patch foi perguntada ao titular e não é presumida. Evidências e estado da revisão em [1.6.1](../../../docs/releases/1.6.1.md).

@@ -6,7 +6,7 @@ O registro cotidiano ainda exige formulários de apontamento mesmo para iniciar 
 
 ## Version
 
-`1.6.0` — alvo MVP já aprovado no corpo da issue #19 e na [visão do produto](../../../docs/product/time-tracker/README.md). Planejamento entregue com aplicação 1.5.1; na aplicação autorizada em 31/12/2026, pacote/lockfile e seleção exclusiva da release foram alinhados a esta change 1.6.0. [Evidências e revisão](../../../docs/releases/1.6.0.md).
+`1.6.1` — patch de revisão autorizado pela regra permanente do projeto sobre o alvo inicial 1.6.0. O titular solicitou Quick Actions abaixo do calendário. O alvo MVP foi aprovado no corpo da issue #19 e na [visão do produto](../../../docs/product/time-tracker/README.md). Planejamento entregue com aplicação 1.5.1; na aplicação autorizada em 31/12/2026, pacote/lockfile e seleção exclusiva da release foram alinhados inicialmente a 1.6.0 e agora ao patch 1.6.1. [Entrega inicial](../../../docs/releases/1.6.0.md) e [revisão 1.6.1](../../../docs/releases/1.6.1.md).
 
 ## What Changes
 
@@ -27,6 +27,7 @@ Ficam fora: recomendações por frequência, central de pendências, alertas de 
 
 ### Modified Capabilities
 
+- `time-tracker-calendar`: apresentar o resumo e os comandos de execução no painel abaixo do calendário, preservando acesso fora do período e atualizações sem escrita.
 - `time-tracker`: disponibilizar Quick Actions no módulo preservando cenários históricos e proteção privada. O contrato padrão de `time-tracker-tracking` continua bloqueando outro check-in; a troca explícita pertence à nova capacidade.
 
 Storage e cadastro já exigem commit composto, formato compatível e identidade estável; não precisam de requisitos duplicados. Os detalhes de preferências e sua compatibilidade ficam na nova capacidade e no design.
