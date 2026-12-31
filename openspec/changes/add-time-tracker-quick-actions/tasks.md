@@ -57,8 +57,8 @@ Aplicação autorizada em 31/12/2026 após homologação explícita da #18 pelo 
 
 - [x] 8.1 Somente na implementação, alinhar `package.json`, campos de versão de `package-lock.json`, `## Version` da change e seleção exclusiva de `.release.json` a 1.6.0. Verificar `node scripts/check-release.mjs` e identificação pública gerada, mantendo propostas futuras fora da entrega.
 - [x] 8.2 Executar instalação pelo lockfile, lint, tipos, testes, build/release, browser e OpenSpec estrito pertinentes ao diff completo. Registrar comandos/SHAs/resultados; nenhuma falha ou teste dispensado conta como sucesso. Nesta etapa de planejamento esses checks de aplicação não são executados.
-- [ ] 8.3 Abrir imediatamente o PR de aplicação `dev` → `main` após checks locais, ou reutilizar compatível informando motivo e atualizando título/descrição pelo diff inteiro. Verificar vínculo formal da #19 e `Closes #19`, explicitando fechamento no merge pelo titular; acompanhar Dev até conclusão no SHA completo atual.
-- [ ] 8.4 Liberar a entrega para teste com instruções `npm ci`, `npm run dev -- --host 0.0.0.0` e roteiro AC-01–12, URL local e limitações reais; registrar versão/SHA/PR/execução no relatório em `docs/releases/` e referência da issue, sem credenciais nem presumir aceite.
+- [x] 8.3 Abrir imediatamente o PR de aplicação `dev` → `main` após checks locais, ou reutilizar compatível informando motivo e atualizando título/descrição pelo diff inteiro. Verificar vínculo formal da #19 e `Closes #19`, explicitando fechamento no merge pelo titular; acompanhar Dev até conclusão no SHA completo atual.
+- [x] 8.4 Liberar a entrega para teste com instruções `npm ci`, `npm run dev -- --host 0.0.0.0` e roteiro AC-01–12, URL local e limitações reais; registrar versão/SHA/PR/execução no relatório em `docs/releases/` e referência da issue, sem credenciais nem presumir aceite.
 
 ## 9. Revisão, produção e homologação posteriores
 
