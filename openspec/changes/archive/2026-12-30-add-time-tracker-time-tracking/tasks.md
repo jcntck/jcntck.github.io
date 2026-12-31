@@ -61,7 +61,7 @@ Implementação da [issue #18](https://github.com/jcntck/jcntck.github.io/issues
 ## 8. Revisão do titular, publicação e homologação
 
 - [ ] 8.1 Aguardar e registrar teste local/decisão do titular; em cada fix de aplicação pedido após o PR de teste, incrementar patch em pacote/lockfile/alvo no mesmo PR, atualizar roteiro/evidências e acompanhar checks do novo head. Verificar que alterações administrativas isoladas não geram incremento e que ausência de feedback permanece pendência.
-- [ ] 8.2 Depois do merge exclusivo do titular, acompanhar Prod do SHA final e conferir tag imutável `v<versão>`, SHA da tag, version.json e URL real `https://jcntck.github.io/#/time-tracker/entries`; registrar execução efetiva e coerência com pacote/lockfile/change. Não mover tag, alterar versão em produção nem inferir sucesso de deploy a partir do Dev.
+- [x] 8.2 Depois do merge exclusivo do titular, acompanhar Prod do SHA final e conferir tag imutável `v<versão>`, SHA da tag, version.json e URL real `https://jcntck.github.io/#/time-tracker/entries`; registrar execução efetiva e coerência com pacote/lockfile/change. Não mover tag, alterar versão em produção nem inferir sucesso de deploy a partir do Dev.
 - [ ] 8.3 Executar/registrar com o titular o roteiro real em computador/celular e mesma conta Google/Drive: A inicia/confirma, B recupera/encerra/confirma, A recupera fim; refresh, offline/reconexão, correção e exclusão sem ressurreição. Registrar resultados/cotas/recursos gratuitos, testes não feitos, homologação explícita ou pendências; reler issue/Status após ações externas distinguindo autoria. Não liberar #19 por fechamento automático.
 
 ## Matriz de aceitação e evidências
@@ -92,7 +92,7 @@ Cada critério mantém o ID da issue #18. Nomes de requisitos referem-se às spe
 
 ## Evidências locais — aplicação 1.5.0
 
-Aceite anterior explícito registrado no design e no relatório 1.4.1. Implementação, 312 testes Vitest, três arquivos Node, tipos/lint, contratos, carga de 10.000 entradas e regressão de navegador estão no [relatório 1.5.0](../../../docs/releases/1.5.0.md). Registros distinguem a falha inicial de transporte, reexecução aprovada e verificações físicas não realizadas. Status real, teste do titular, merge/produção/tag/site e homologação da nova entrega continuam pendentes.
+Aceite anterior explícito registrado no design e no relatório 1.4.1. Implementação, 312 testes Vitest, três arquivos Node, tipos/lint, contratos, carga de 10.000 entradas e regressão de navegador estão no [relatório 1.5.0](../../../../docs/releases/1.5.0.md). Registros distinguem a falha inicial de transporte, reexecução aprovada e verificações físicas não realizadas. Status real, teste do titular, merge/produção/tag/site e homologação da nova entrega continuam pendentes.
 
 CI da entrega de aplicação: Dev 52845498327, success no SHA f81153861529469c255375ae5017fa9aad678297, com todas as etapas executadas. Vínculo formal e encerramento da #18 conferidos na leitura pública do GitHub. O CI de cada commit documental posterior também é acompanhado no head atual e registrado na descrição/checks do PR #32. Restam 1.2 e 8.1–8.3; não representam verificações concluídas.
 
@@ -101,6 +101,12 @@ CI da entrega de aplicação: Dev 52845498327, success no SHA f81153861529469c25
 - [x] 9.1 Alinhar pacote, lockfile e alvo a 1.5.1; registrar decisão do titular nas specs/design/contratos. Verificar release/OpenSpec e preservar evidências anteriores da 1.5.0.
 - [x] 9.2 Substituir visualmente previsões vinculadas por suas execuções, removendo faixas fixas Previsto/Real e preservando planejamento no armazenamento. Verificar referência exata, várias entradas, espontâneo, aberto sem duração, outros dias, overnight/DST, exclusão e próxima previsão por unitários e navegador nos dois layouts.
 - [x] 9.3 Reproduzir o ciclo de scrollTop com rolagem nativa e corrigir a realimentação entre scroll/estado/efeito. Verificar roda/toque, ambos sentidos, posições próximas às bordas, atualização de relógio e base, restauração e Hoje; registrar evidência sem novas escritas de negócio.
-- [ ] 9.4 Executar checks pertinentes, registrar roteiro/evidências 1.5.1, enviar ao mesmo PR #32 e acompanhar Dev do SHA atual até terminar; verificar vínculo #18 e manter revisão/merge/produção/homologação com o titular.
+- [x] 9.4 Executar checks pertinentes, registrar roteiro/evidências 1.5.1, enviar ao mesmo PR #32 e acompanhar Dev do SHA atual até terminar; verificar vínculo #18 e manter revisão/merge/produção/homologação com o titular.
 
-Evidências da revisão 1.5.1: [relatório e roteiro](../../../docs/releases/1.5.1.md), 316 testes Vitest/35 arquivos, três arquivos Node e 83 cenários distintos de navegador aprovados (três dispensados), com falhas ambientais preservadas e reexecuções aprovadas. 9.4 continua pendente: Dev aguardando runner durante incidente oficial do GitHub Actions; não considerar CI concluído nem usar SHA anterior para validar o head atual. O PR #32 contém a execução e o SHA atuais. Status real e revisão/produção/homologação continuam pendentes.
+Evidências da revisão 1.5.1: [relatório e roteiro](../../../../docs/releases/1.5.1.md), 316 testes Vitest/35 arquivos, três arquivos Node e 83 cenários distintos de navegador aprovados (três dispensados), com falhas ambientais preservadas e reexecuções aprovadas. 9.4 concluída após conferência do Dev 52864253236, success no head final d6600eb928565d39012b8adb04a86df0ea39af28. Prod 52869082063, tag v1.5.1 e site real conferidos no merge cee9935e0044aeaec0a01654eb1a3aa3498d6e7f. O PR #32 contém a execução e o SHA atuais. Status real e revisão/produção/homologação continuam pendentes.
+
+## Arquivamento administrativo — 30/12/2026
+
+Pedido explícito do titular: “Pode arquivar”. Artefatos 4/4 completos; tarefas 39/42. A conferência de Dev, merge pelo titular, Prod, tag e site real conclui 9.4 e 8.2. O Status nativo da #18 foi relido como Done após ação externa; o agente não o alterou.
+
+Permanecem abertas 1.2 (capacidade de mutação e Target Version estruturado), 8.1 (aceite/testes do titular sem resultados específicos relatados) e 8.3 (Google/Drive entre dispositivos físicos, leitor de tela/cotas e homologação). O pedido autoriza o arquivo administrativo com essas limitações, sem presumir testes manuais nem liberar #19. Evidências de publicação, pendências e PR documental estão no relatório 1.5.1.

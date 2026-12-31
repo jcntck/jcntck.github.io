@@ -4,6 +4,7 @@
   ],
   "archivedChanges": {
     "add-time-tracker-activity-scheduling": "2026-12-28-add-time-tracker-activity-scheduling",
-    "add-time-tracker-calendar-interface": "2026-12-29-add-time-tracker-calendar-interface"
+    "add-time-tracker-calendar-interface": "2026-12-29-add-time-tracker-calendar-interface",
+    "add-time-tracker-time-tracking": "2026-12-30-add-time-tracker-time-tracking"
   }
 }

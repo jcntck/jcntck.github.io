@@ -1,0 +1,26 @@
+{
+  "readAt": "2026-12-31T00:37:22.951774+00:00",
+  "url": "https://jcntck.github.io/",
+  "routes": [
+    "/#/time-tracker/calendar",
+    "/#/time-tracker/entries"
+  ],
+  "httpStatus": 200,
+  "version": {
+    "version": "1.5.1",
+    "commit": "cee9935e0044aeaec0a01654eb1a3aa3498d6e7f"
+  },
+  "assets": [
+    {
+      "path": "/assets/index-_kdKpNE0.js",
+      "status": 200,
+      "bytes": 727160
+    },
+    {
+      "path": "/assets/index-CjPFvda_.css",
+      "status": 200,
+      "bytes": 49871
+    }
+  ],
+  "privateManualTestsPerformed": false
+}

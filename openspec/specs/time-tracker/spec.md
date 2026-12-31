@@ -47,7 +47,7 @@ O sistema SHALL permitir abrir Time Tracker com identidade válida sem exigir au
 - **AND** o módulo informa que sincronizar exige reconexão por ação explícita, sem restaurar token Drive persistido
 
 ### Requirement: Apresentar capacidades disponíveis do Time Tracker
-O sistema SHALL apresentar título Time Tracker, gerenciamento de categorias/atividades conforme `time-tracker-activities`, planejamentos conforme `time-tracker-scheduling`, calendário conforme `time-tracker-calendar` e estado real de armazenamento. SHALL preservar inicialização vazia explícita, acompanhamento e recuperação da sincronização. MUST NOT apresentar registros fictícios nem controles de execução, ações rápidas ou relatórios ainda indisponíveis.
+O sistema SHALL apresentar título Time Tracker, categorias/atividades conforme `time-tracker-activities`, planejamentos conforme `time-tracker-scheduling`, calendário conforme `time-tracker-calendar`, apontamentos conforme `time-tracker-tracking` e estado real de armazenamento. SHALL preservar inicialização vazia explícita e recuperação da sincronização. MUST NOT apresentar registros fictícios nem ações rápidas ou relatórios ainda indisponíveis.
 
 #### Scenario: Consultar a primeira entrega
 - **WHEN** o usuário autorizado abre o módulo na entrega 1.0.0
@@ -86,6 +86,16 @@ O sistema SHALL apresentar título Time Tracker, gerenciamento de categorias/ati
 - **WHEN** o usuário acessa diretamente Calendário, restaura sessão ou retorna ao módulo após login
 - **THEN** a rota aplica a proteção privada existente e preserva o destino solicitado; o endereço raiz do módulo retorna ao Calendário
 - **AND** logout, expiração ou troca de identidade removem conteúdo, seleção de ocorrência e rascunhos da identidade anterior
+
+#### Scenario: Registrar execução na entrega 1.5.0
+- **WHEN** o usuário autorizado abre o módulo com Time Tracking disponível
+- **THEN** encontra Apontamentos em `/#/time-tracker/entries`, ao lado das seções existentes, e mantém Calendário como entrada padrão
+- **AND** pode iniciar/finalizar atividades existentes, registrar retroativo, corrigir e excluir histórico nos formulários correspondentes, com estado local/remoto real e sem Quick Actions ou relatórios futuros
+
+#### Scenario: Proteger apontamentos e recuperar execução da mesma conta
+- **WHEN** o usuário acessa diretamente Apontamentos ou recarrega com execução aberta
+- **THEN** a rota aguarda identidade válida e recupera somente dados e pendências da mesma conta
+- **AND** logout, expiração ou troca removem conteúdo, execução visível e rascunhos anteriores sem apagar suas pendências duráveis
 
 ### Requirement: Integrar a apresentação ao shell existente
 O sistema SHALL apresentar Time Tracker com os temas, hierarquia visual e comportamento responsivo do hub, mantendo navegação por teclado, foco visível e controles utilizáveis em computador e celular.
