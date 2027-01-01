@@ -1,6 +1,6 @@
 # Quick Actions do Time Tracker — 1.6.1
 
-Implementação da [issue #19](https://github.com/jcntck/jcntck.github.io/issues/19), conforme a [change](../openspec/changes/add-time-tracker-quick-actions/proposal.md). Checks/revisão/homologação no [relatório 1.6.0](releases/1.6.0.md). Disponibilidade em produção depende do merge e Prod.
+Implementação da [issue #19](https://github.com/jcntck/jcntck.github.io/issues/19), conforme a [change](../openspec/changes/archive/2027-01-01-add-time-tracker-quick-actions/proposal.md). Histórico inicial no [relatório 1.6.0](releases/1.6.0.md); produção e homologação final registradas no [relatório 1.6.1](releases/1.6.1.md). Specs sincronizadas e change arquivada administrativamente após conferência de merge, CI, tag e site real.
 
 ## Onde usar
 

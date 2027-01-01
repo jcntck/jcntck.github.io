@@ -47,7 +47,7 @@ O sistema SHALL permitir abrir Time Tracker com identidade válida sem exigir au
 - **AND** o módulo informa que sincronizar exige reconexão por ação explícita, sem restaurar token Drive persistido
 
 ### Requirement: Apresentar capacidades disponíveis do Time Tracker
-O sistema SHALL apresentar título Time Tracker, categorias/atividades conforme `time-tracker-activities`, planejamentos conforme `time-tracker-scheduling`, calendário conforme `time-tracker-calendar`, apontamentos conforme `time-tracker-tracking` e estado real de armazenamento. SHALL preservar inicialização vazia explícita e recuperação da sincronização. MUST NOT apresentar registros fictícios nem ações rápidas ou relatórios ainda indisponíveis.
+O sistema SHALL apresentar título Time Tracker, categorias/atividades conforme `time-tracker-activities`, planejamentos conforme `time-tracker-scheduling`, calendário conforme `time-tracker-calendar`, apontamentos conforme `time-tracker-tracking`, ações rápidas conforme `time-tracker-quick-actions` e estado real de armazenamento. SHALL preservar inicialização vazia explícita e recuperação da sincronização. MUST NOT apresentar registros fictícios nem relatórios ainda indisponíveis.
 
 #### Scenario: Consultar a primeira entrega
 - **WHEN** o usuário autorizado abre o módulo na entrega 1.0.0
@@ -96,6 +96,16 @@ O sistema SHALL apresentar título Time Tracker, categorias/atividades conforme 
 - **WHEN** o usuário acessa diretamente Apontamentos ou recarrega com execução aberta
 - **THEN** a rota aguarda identidade válida e recupera somente dados e pendências da mesma conta
 - **AND** logout, expiração ou troca removem conteúdo, execução visível e rascunhos anteriores sem apagar suas pendências duráveis
+
+#### Scenario: Usar Quick Actions na entrega 1.6.0
+- **WHEN** o usuário autorizado abre qualquer seção do Time Tracker com Quick Actions disponível
+- **THEN** encontra painel contextual e favoritas, início/fim diretos, troca com duas confirmações e cadastro espontâneo mínimo conforme a capacidade própria
+- **AND** Calendário permanece como entrada padrão, os fluxos detalhados continuam disponíveis e outros módulos não recebem ações globais
+
+#### Scenario: Proteger o painel e suas confirmações
+- **WHEN** há restauração de sessão, logout, expiração ou troca de identidade durante consulta ou confirmação de ação rápida
+- **THEN** o painel segue a proteção existente, sem expor dados antecipados ou de outra conta
+- **AND** remove rascunhos e confirmações anteriores sem apagar pendências duráveis por conta
 
 ### Requirement: Integrar a apresentação ao shell existente
 O sistema SHALL apresentar Time Tracker com os temas, hierarquia visual e comportamento responsivo do hub, mantendo navegação por teclado, foco visível e controles utilizáveis em computador e celular.

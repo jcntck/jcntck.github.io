@@ -199,7 +199,7 @@ O calendário SHALL mostrar apontamentos finalizados preenchidos, com atividade,
 - **AND** a duração decorre dos instantes reais, sem duplicar registros ou interpretar repetição civil como execução simultânea
 
 ### Requirement: Manter execução ativa visível fora do período
-O calendário SHALL apresentar acima dos controles a atividade em execução, início e duração parcial, mesmo quando o intervalo está fora da janela consultada. SHALL oferecer finalizar/corrigir e acesso aos apontamentos, com ações por formulário. Atualização de relógio SHALL somente recalcular a apresentação, sem persistir término, rolar espontaneamente ou iniciar sincronização periódica.
+O calendário SHALL apresentar no painel de ações rápidas abaixo do calendário a atividade em execução, início e duração parcial, mesmo quando o intervalo está fora da janela consultada. SHALL oferecer finalizar/corrigir e acesso aos apontamentos, com comandos rápidos e acesso aos formulários detalhados. Atualização de relógio SHALL somente recalcular a apresentação, sem persistir término, rolar espontaneamente ou iniciar sincronização periódica.
 
 #### Scenario: Navegar enquanto há execução aberta
 - **WHEN** o usuário consulta outra semana ou dia enquanto um apontamento permanece aberto

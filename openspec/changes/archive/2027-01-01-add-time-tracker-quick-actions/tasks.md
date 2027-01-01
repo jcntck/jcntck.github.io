@@ -1,6 +1,6 @@
 # Tasks — Quick Actions 1.6.1
 
-Aplicação autorizada em 31/12/2026 após homologação explícita da #18 pelo titular. Evidências e limitações: [relatório 1.6.0](../../../docs/releases/1.6.0.md). Base: [proposal](proposal.md), [design D1–D8](design.md), [nova spec](specs/time-tracker-quick-actions/spec.md) e [delta do módulo](specs/time-tracker/spec.md). Marcar somente mediante a evidência indicada; CI, merge, publicação e homologação têm resultados independentes.
+Aplicação autorizada em 31/12/2026 após homologação explícita da #18 pelo titular. Evidências e limitações: [relatório 1.6.0](../../../../docs/releases/1.6.0.md). Base: [proposal](proposal.md), [design D1–D8](design.md), [nova spec](specs/time-tracker-quick-actions/spec.md) e [delta do módulo](specs/time-tracker/spec.md). Marcar somente mediante a evidência indicada; CI, merge, publicação e homologação têm resultados independentes.
 
 ## 1. Gates e preparação da implementação
 
@@ -62,10 +62,10 @@ Aplicação autorizada em 31/12/2026 após homologação explícita da #18 pelo 
 
 ## 9. Revisão, produção e homologação posteriores
 
-- [ ] 9.1 Aguardar avaliação do titular e, para cada fix da aplicação após PR aberto, incrementar patch atual no pacote/lockfile/alvo, atualizar evidências/seleção e enviar ao mesmo PR. Verificar checks do novo SHA; alterações administrativas isoladas não incrementam a aplicação.
-- [ ] 9.2 Conferir merge realizado exclusivamente pelo titular e acompanhar Prod do commit final até terminar, sem merge/auto-merge pelo agente. Evidência: CI correto, tag final `v<versão>` no mesmo SHA, `version.json`, URL real `https://jcntck.github.io/#/time-tracker/calendar` e smoke efetivo; não mover tag ou criar commit em main.
+- [x] 9.1 Aguardar avaliação do titular e, para cada fix da aplicação após PR aberto, incrementar patch atual no pacote/lockfile/alvo, atualizar evidências/seleção e enviar ao mesmo PR. Verificar checks do novo SHA; alterações administrativas isoladas não incrementam a aplicação.
+- [x] 9.2 Conferir merge realizado exclusivamente pelo titular e acompanhar Prod do commit final até terminar, sem merge/auto-merge pelo agente. Evidência: CI correto, tag final `v<versão>` no mesmo SHA, `version.json`, URL real `https://jcntck.github.io/#/time-tracker/calendar` e smoke efetivo; não mover tag ou criar commit em main.
 - [ ] 9.3 Registrar separadamente teste físico desktop/celular, alternância Google/Drive, acessibilidade com leitor de tela, cotas/configuração gratuita e homologação explícita 1.6.x. Exigir resultado/fonte do titular, manter limitações abertas e não iniciar #20 por CI verde/issue fechada.
-- [ ] 9.4 Atualizar relatório/issue com versão, SHAs, PR, execuções, URL e resultados efetivos; conferir Status real e opções para revisão/conclusão quando houver acesso e reler após mutação. Distinguir ação do agente de leitura após ação externa; sem capacidade, registrar atualização pendente sem substituir campo por comentário.
+- [x] 9.4 Atualizar relatório/issue com versão, SHAs, PR, execuções, URL e resultados efetivos; conferir Status real e opções para revisão/conclusão quando houver acesso e reler após mutação. Distinguir ação do agente de leitura após ação externa; sem capacidade, registrar atualização pendente sem substituir campo por comentário.
 
 ## 10. Revisão de apresentação — 1.6.1
 
@@ -74,7 +74,7 @@ Aplicação autorizada em 31/12/2026 após homologação explícita da #18 pelo 
 
 ## Matriz de aceitação e verificação
 
-Os IDs abaixo correspondem exatamente à issue #19. As evidências são previstas para a aplicação futura; este plano não as declara aprovadas.
+Os IDs abaixo correspondem à issue #19. Resultados da implementação e revisão estão nos relatórios 1.6.0/1.6.1; a matriz preserva as verificações previstas, sem converter cenários sintéticos em testes físicos.
 
 | Critério | Tarefas de implementação | Verificação objetiva e evidência |
 | --- | --- | --- |
@@ -95,3 +95,13 @@ Os IDs abaixo correspondem exatamente à issue #19. As evidências são prevista
 
 - Após pedido explícito de arquivamento e evidências pertinentes, sincronizar deltas preservando cenários, arquivar com `.openspec.yaml`, atualizar `archivedChanges` e relatório/issue; entregar fechamento em `dev` por PR documental, sem incremento, tag adicional ou republicação.
 - Não alterar `docs/release.json` apenas para fechar a change. Sem resultados manuais efetivos, manter suas tarefas/limitações abertas; arquivamento administrativo não homologa nem libera analytics.
+
+## Fechamento autorizado — 01/01/2027
+
+O titular declarou “Homologado, pode finalizar” nesta conversa. A correção de revisão 1.6.1 foi aceita; 9.1 concluída com Dev [53016576881](https://github.com/jcntck/jcntck.github.io/actions/runs/53016576881) aprovado no head `12c0ef665ab17eff6b1bd6bf56fb5351fdc4b3b7`.
+
+9.2: merge do PR #34 realizado pelo titular em `7343d67f2d350f6025a59e359f83bc48053bab30`; Prod [53128557430](https://github.com/jcntck/jcntck.github.io/actions/runs/53128557430) aprovado. Tag `v1.6.1`, pacote/lockfile, alvo e `https://jcntck.github.io/version.json` coerentes. Produção validou 341 Vitest, 17 Node e 99 browser (3 dispensas); smoke público real aprovou 8 (94 cenários privados dispensados), sem acesso aos dados do titular.
+
+9.3 permanece aberta como limitação de evidência: homologação funcional explícita registrada, sem descrição individual de dispositivo físico desktop/celular, alternância Google/Drive, leitor de tela ou cotas/configuração gratuita. Nenhum desses resultados foi presumido. O titular autorizou o fechamento administrativo; o arquivo conserva **39/40 tarefas**, com uma ressalva, sem iniciar #20.
+
+9.4: relatório e issue atualizados com versão, SHAs, PR, execuções, URL e decisão. Status nativo **Done** apenas verificado após ação externa, sem mutação pelo agente; o conector continua sem escrita nesse campo. Evidências públicas em [fechamento 1.6.1](../../../../docs/releases/1.6.1/closure-evidence.json). Specs sincronizadas e arquivamento documental autorizados, preservando limitações e sem incremento/publicação.

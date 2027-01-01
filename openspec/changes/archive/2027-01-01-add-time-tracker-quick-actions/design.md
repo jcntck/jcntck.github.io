@@ -2,7 +2,7 @@
 
 ## Context
 
-Ver [proposal](proposal.md) para motivação, escopo aprovado e gates. Fontes funcionais: issue [#19](https://github.com/jcntck/jcntck.github.io/issues/19), sem comentários na consulta de 31/12/2026; [produto](../../../docs/product/time-tracker/README.md), [BRs](../../../docs/product/time-tracker/business-rules.md), [modelo](../../../docs/product/time-tracker/domain-model.md) e [UF-04/05](../../../docs/product/time-tracker/user-flows.md). Issues #13/#15/#16/#17/#18 e seus comentários foram consultados; o registro final da #18 mantém homologação funcional pendente. A branch `dev` foi alinhada por fast-forward ao merge documental #33 em `1af9b57`, preservando alterações locais de terceiros.
+Ver [proposal](proposal.md) para motivação, escopo aprovado e gates. Fontes funcionais: issue [#19](https://github.com/jcntck/jcntck.github.io/issues/19), sem comentários na consulta de 31/12/2026; [produto](../../../../docs/product/time-tracker/README.md), [BRs](../../../../docs/product/time-tracker/business-rules.md), [modelo](../../../../docs/product/time-tracker/domain-model.md) e [UF-04/05](../../../../docs/product/time-tracker/user-flows.md). Issues #13/#15/#16/#17/#18 e seus comentários foram consultados; o registro final da #18 mantém homologação funcional pendente. A branch `dev` foi alinhada por fast-forward ao merge documental #33 em `1af9b57`, preservando alterações locais de terceiros.
 
 ### Estado observado no código e nas specs
 
@@ -168,7 +168,7 @@ Nenhuma decisão funcional ou técnica material foi adiada para implementação.
 
 ## Registro da aplicação — 31/12/2026
 
-O titular confirmou teste em produção/homologação da #18 e autorizou iniciar esta change após a revisão do planejamento. Gate inicial satisfeito, conforme [relatório 1.6.0](../../../docs/releases/1.6.0.md) e registro de aceite no relatório/issue anterior. A entrega usa o PR #34 compatível, exclusivamente para a aplicação 1.6.0; a atualização documental do aceite 1.5.1 não agrupa outra versão de produto. As descrições de bloqueio anteriores são o estado da descoberta, não pendência atual de homologação da #18.
+O titular confirmou teste em produção/homologação da #18 e autorizou iniciar esta change após a revisão do planejamento. Gate inicial satisfeito, conforme [relatório 1.6.0](../../../../docs/releases/1.6.0.md) e registro de aceite no relatório/issue anterior. A entrega usa o PR #34 compatível, exclusivamente para a aplicação 1.6.0; a atualização documental do aceite 1.5.1 não agrupa outra versão de produto. As descrições de bloqueio anteriores são o estado da descoberta, não pendência atual de homologação da #18.
 
 Implementação segue D1–D8: tipo versionado e composições de validadores, seleção pura cacheada, preparação cadastral compartilhada, commit composto com instante capturado antes de awaits, painel e diálogos acessíveis. A fábrica de regras `quickActionRules` estende Tracking sem alterar o comportamento do check-in padrão. Para esvaziar favoritas em resolução, preservar o singleton e gravar array vazio. Testes e resultados reais ficam no relatório, sem converter simulação em homologação física. Nenhuma operação paga, tag manual, merge ou arquivamento de Quick Actions é autorizado por esse registro.
 
@@ -177,4 +177,4 @@ Implementação segue D1–D8: tipo versionado e composições de validadores, s
 
 O titular validou o funcionamento de Quick Actions e solicitou o painel abaixo do calendário. A montagem segue a rota ativa: Calendário apresenta seu conteúdo antes do painel; outras seções preservam a posição anterior. A ordem de DOM/teclado acompanha a visual, sem CSS order ou painel duplicado. Atualizar o delta de Calendar preservando seus cenários de execução fora do período. O patch não grava dados de negócio por navegação nem cria replanejamento automático.
 
-A observação do almoço foi confrontada com BR-014/017 e com a seção pós-MVP: conflitos continuam manuais, enquanto a futura resolução assistida exige escolhas/confirmação. A omissão de início/fim no texto do bloco realizado foi confirmada como apresentação; os valores já existem nos rótulos/detalhes. A inclusão dessa correção no patch foi perguntada ao titular e não é presumida. Evidências e estado da revisão em [1.6.1](../../../docs/releases/1.6.1.md).
+A observação do almoço foi confrontada com BR-014/017 e com a seção pós-MVP: conflitos continuam manuais, enquanto a futura resolução assistida exige escolhas/confirmação. A omissão de início/fim no texto do bloco realizado foi confirmada como apresentação; os valores já existem nos rótulos/detalhes. A inclusão dessa correção no patch foi perguntada ao titular e não é presumida. Evidências e estado da revisão em [1.6.1](../../../../docs/releases/1.6.1.md).
