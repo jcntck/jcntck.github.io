@@ -38,7 +38,7 @@ async function confirmed(page:Page){await expect.poll(()=>page.evaluate(async()=
 test('inicializa documento real vazio, restaura no refresh e lê no segundo dispositivo sem duplicação',async({page,browser})=>{
   const state=remote();await routes(page,state);await connect(page);await expect(page.getByRole('button',{name:'Ativar armazenamento do Time Tracker'})).toBeVisible();expect(state.writes).toBe(0);await initialize(page)
   expect(state.document!.records).toEqual({});expect(state.creations).toBe(1)
-  const reads=state.reads;await page.reload();await expect(page.getByText('Drive desconectado.',{exact:false})).toBeVisible();expect(state.reads).toBe(reads)
+  const reads=state.reads;await page.reload();await expect(page.getByRole('region',{name:'Armazenamento do Time Tracker'}).getByText('Drive desconectado.',{exact:false})).toBeVisible();expect(state.reads).toBe(reads)
   const context=await browser.newContext(),second=await context.newPage();await routes(second,state);await connect(second)
   await expect(second.getByRole('link',{name:'Abrir documento do Time Tracker'})).toBeVisible();expect(state.writes).toBe(1);expect(state.creations).toBe(1);await context.close()
 })

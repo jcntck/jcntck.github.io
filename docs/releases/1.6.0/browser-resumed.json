@@ -1,0 +1,11 @@
+{
+  "scope": "Retomada com um worker e traces desativados para reduzir carga local; todas as asserções mantidas. Dois testes de paginação falharam pelo seletor global Próxima e foram encaminhados à repetição específica.",
+  "stats": {
+    "startTime": "2026-12-31T17:52:32.257Z",
+    "duration": 197767.407,
+    "expected": 28,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

@@ -9,7 +9,6 @@ import { formatDate, formatDateTime, timeZoneLabel } from '../../shared/presenta
 import './calendar/calendar.css'
 import './tracking.css'
 import { EntryEditor, type EntryRequest } from './EntryEditor'
-import { ExecutionSummary } from './ExecutionSummary'
 import { timeEntries } from './domain/tracking'
 import { entryFragments, executedOccurrenceKeys } from './calendar/entries'
 
@@ -76,7 +75,6 @@ export function CalendarPage({ loading = false }: { loading?: boolean }) {
   function openEntry(request: EntryRequest) { setForm(undefined);setDetail(undefined);setEntryForm(request) }
   return <section className="calendar-page" aria-label="Calendário de planejamento" ref={viewport}>
     <header className="calendar-heading"><div><p className="eyebrow">SUA ROTINA</p><h2 id="calendar-heading" tabIndex={-1}>Calendário</h2><p>{wide ? 'Semana de segunda a domingo' : 'Um dia de cada vez'}</p></div><button disabled={disabled || !active.length} onClick={event => setForm({ action: 'create', baseline: catalog, proposal: { date: selectedDate }, opener: event.currentTarget })}>Novo planejamento</button></header>
-    {catalog && <ExecutionSummary records={records} now={now} disabled={disabled} onOpen={openEntry}/>}
     <section className="calendar-summary" aria-label="Resumo do planejamento">
       <div className="calendar-summary-card calendar-current"><span className="calendar-summary-label">Agora</span><time dateTime={now}>{time.at(now, zone).time}</time><span>{formatDate(today)}</span></div>
       <div className="calendar-summary-card"><span className="calendar-summary-label">Próxima atividade prevista:</span>{next ? <><strong>{name(next)}</strong><time dateTime={next.start}>{formatDateTime(next.start!, zone)}</time></> : <strong>Nenhum bloco previsto nos próximos 366 dias.</strong>}<small>Busca de até 366 dias</small></div>

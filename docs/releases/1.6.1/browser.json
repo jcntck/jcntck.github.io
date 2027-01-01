@@ -1,0 +1,11 @@
+{
+  "scope": "38 cenários de Quick Actions, calendário factual/rolagem e apontamentos em desktop/mobile; um worker; traces locais desativados para reduzir carga. Ordem visual e DOM verificada. Não comprova homologação manual.",
+  "stats": {
+    "startTime": "2026-12-31T18:19:49.568Z",
+    "duration": 213818.556,
+    "expected": 38,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

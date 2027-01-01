@@ -1,0 +1,43 @@
+{
+  "scope": "Bateria completa anterior à correção dos seletores; sete falhas mantidas como histórico, sem declarar aprovação.",
+  "stats": {
+    "startTime": "2026-12-31T16:27:57.498Z",
+    "duration": 309492.838,
+    "expected": 92,
+    "skipped": 3,
+    "unexpected": 7,
+    "flaky": 0
+  },
+  "unexpected": [
+    {
+      "project": "desktop",
+      "title": "registra, sincroniza, corrige e reabre leituras pelo mesmo estado compartilhado"
+    },
+    {
+      "project": "desktop",
+      "title": "planeja, revisa, remarca e cancela com histórico e refresh offline"
+    },
+    {
+      "project": "mobile",
+      "title": "planeja, revisa, remarca e cancela com histórico e refresh offline"
+    },
+    {
+      "project": "desktop",
+      "title": "pagina séries e mantém revisão de formulário acessível nos dois temas"
+    },
+    {
+      "project": "mobile",
+      "title": "pagina séries e mantém revisão de formulário acessível nos dois temas"
+    },
+    {
+      "project": "desktop",
+      "title": "inicializa documento real vazio, restaura no refresh e lê no segundo dispositivo sem duplicação"
+    },
+    {
+      "project": "mobile",
+      "title": "inicializa documento real vazio, restaura no refresh e lê no segundo dispositivo sem duplicação"
+    }
+  ],
+  "transientTransport": "Trace de Mangás registrou ERR_NETWORK_CHANGED; não houve alteração do módulo Mangás.",
+  "interruption": "Repetição posterior interrompida pelo travamento/fechamento do VS Code relatado pelo titular; sem resultado conclusivo."
+}
