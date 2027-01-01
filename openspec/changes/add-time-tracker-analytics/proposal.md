@@ -8,7 +8,7 @@ O Time Tracker já preserva cadastros, planejamento histórico e execução real
 
 `1.7.0`
 
-Versão aprovada pelo titular no corpo da issue e na [visão do produto](../../../docs/product/time-tracker/README.md). Este PR entrega somente planejamento: aplicação e lockfile permanecem em `1.6.1`, sem alterar seleção de release, tag ou publicação. O campo estruturado Target Version da issue ainda contém `1.0.0`; sua correção administrativa está pendente, sem invalidar a aprovação explícita de `1.7.0`.
+Versão aprovada pelo titular no corpo da issue e na [visão do produto](../../../docs/product/time-tracker/README.md). O planejamento foi entregue antes da autorização de aplicação, preservando então a versão 1.6.1. Após novo pedido explícito do titular, o mesmo PR compatível entrega a implementação 1.7.0, com pacote, lockfile e seleção de release alinhados; merge/publicação/homologação continuam pendentes. O campo estruturado Target Version da issue ainda contém `1.0.0`; sua correção administrativa está pendente, sem invalidar a aprovação explícita de `1.7.0`.
 
 ## What Changes
 
@@ -41,4 +41,4 @@ Fontes: [regras BR-036–037, BR-045–058 e BR-089–093](../../../docs/product
 
 A implementação exige novo pedido do titular. Ocorrerá em `dev`, com pacote/lockfile/seleção de release alinhados a `1.7.0`, PR para `main` formalmente associado à issue e entrega imediata para teste após os checks locais. Correções da aplicação nesse ciclo incrementam patch no mesmo PR; merge, avaliação e homologação pertencem ao titular. CI e produção serão acompanhados no SHA atual; só o workflow existente cria a tag e publica após o merge.
 
-O PR atual usa referência à issue, sem encerrá-la. Status nativo observado: `Backlog`; ferramentas permitem sua leitura via REST, mas não alteração nem descoberta das opções do campo. Mudanças reais para andamento/revisão ficam pendentes, sem substituí-las por texto ou por fechamento da issue.
+O PR de planejamento usou referência sem encerramento. Na entrega da aplicação, `Closes #20` vincula formalmente a issue e a fecha quando o titular integrar o PR; isso não equivale a produção ou homologação. Status nativo observado: `Backlog`; ferramentas permitem sua leitura via REST, mas não alteração nem descoberta das opções do campo. Mudanças reais para andamento/revisão ficam pendentes, sem substituí-las por texto ou por fechamento da issue.

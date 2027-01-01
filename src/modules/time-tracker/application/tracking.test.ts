@@ -1,3 +1,4 @@
+import { analytics } from '../domain/analytics'
 import { IDBFactory, IDBObjectStore } from 'fake-indexeddb'
 import { expect, it, vi } from 'vitest'
 import { IndexedDbRepository } from '../adapters/indexeddb'
@@ -160,4 +161,24 @@ it('uma edição durante resposta remota permanece pendente após confirmação 
 it('isola logout e não expõe catálogo ou comando à nova identidade',async()=>{
   const f=await fixture();await f.execute({action:'start',activityId:id(3)});f.logout()
   expect(f.controller.getCatalog()).toBeUndefined();await expect(f.state()).rejects.toThrow(/Entre/);await f.repository.close()
+})
+
+it('analytics recalcula após comandos reais sem enfileirar escrita de consulta',async()=>{
+ const f=await fixture()
+ const e=await f.execute({action:'createClosed',activityId:id(3),startedAt:'2027-01-02T09:00:00.000Z',endedAt:'2027-01-02T10:00:00.000Z'})
+ const report=async()=>{const before=await f.state();const result=analytics(before.document!.records,'2027-01-02','day','UTC','2027-01-02T12:00:00.123Z',time);expect(await f.state()).toEqual(before);expect(f.writes).not.toHaveBeenCalled();return result}
+ expect((await report()).total.real).toBe(3600000)
+ await f.execute({action:'correct',id:e!.id,endedAt:'2027-01-02T10:30:00.000Z'})
+ expect((await report()).total.real).toBe(5400000)
+ let revision=(await f.state()).revision
+ await f.activities.execute({action:'save',kind:'category',fields:{name:'Outra'}},revision)
+ const category=Object.values((await f.state()).document!.records).find(r=>r.kind==='category'&&r.payload.name==='Outra')!
+ revision=(await f.state()).revision
+ await f.activities.execute({action:'save',kind:'activity',id:id(3),fields:{name:'Estudar',categoryId:category.id,criterion:'Frequency',modality:'Daily Task'}},revision)
+ expect((await report()).rows[0]).toMatchObject({categoryId:category.id,criterion:'Frequency',metrics:{real:5400000}})
+ const state=await f.state();await f.activities.execute({action:'complete',kind:'activity',id:id(3)},state.revision)
+ expect((await report()).total.real).toBe(5400000)
+ await f.execute({action:'delete',id:e!.id,confirmed:true})
+ expect((await report()).total.real).toBe(0)
+ await f.repository.close()
 })

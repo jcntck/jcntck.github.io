@@ -1,0 +1,42 @@
+{
+  "version": "1.7.0",
+  "environment": {
+    "os": "Linux",
+    "architecture": "x86_64",
+    "node": "22.15.0"
+  },
+  "focusedTests": {
+    "passed": 29,
+    "failed": 0
+  },
+  "benchmark": {
+    "scenario": "ano bissexto com 10.000 fatos e 100 séries, sem mutar dados",
+    "durationMs": 1010.7046200000001,
+    "status": "passed"
+  },
+  "manualTests": {
+    "physicalDevices": "not performed",
+    "privateDrive": "not performed",
+    "screenReader": "not performed",
+    "homologation": "pending"
+  },
+  "statusChangedByAgent": false,
+  "mergeByAgent": false,
+  "browser": {
+    "fullRun": {
+      "passed": 98,
+      "failed": 5,
+      "skipped": 3
+    },
+    "sequentialFinalReports": {
+      "passed": 6,
+      "failed": 0,
+      "retries": 0
+    },
+    "sequentialAffectedLegacy": {
+      "passed": 4,
+      "failed": 0,
+      "retries": 0
+    }
+  }
+}
