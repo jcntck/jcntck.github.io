@@ -45,7 +45,7 @@ Implementação 1.7.0 autorizada após planejamento. Pré-condições conferidas
 ## 7. Entrega da aplicação para revisão
 
 - [x] 7.1 Após checks locais, conferir PR `dev` → `main` compatível e abrir/atualizar imediatamente com diff completo; associar formalmente à #20 usando `Closes #20` como padrão, conferir vínculo e explicar que o merge do titular fecha a issue. Se houver exceção explícita por homologação, respeitá-la. Entregar instruções `npm ci` / `npm run dev` e roteiro em `docs/releases/1.7.0.md`, com versão, SHA, PR e pendências reais.
-- [ ] 7.2 Acompanhar Dev até término no SHA completo atual, registrar execução/resultado no PR e relatório; atualizar Status real para revisão com releitura se disponível, ou registrar impedimento. CI pendente/reprovado não equivale a aprovado, e não autoriza merge.
+- [x] 7.2 Acompanhar Dev até término no SHA completo atual, registrar execução/resultado no PR e relatório; atualizar Status real para revisão com releitura se disponível, ou registrar impedimento. CI pendente/reprovado não equivale a aprovado, e não autoriza merge.
 
 ## 8. Revisão do titular, produção e homologação
 
