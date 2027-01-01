@@ -1,0 +1,80 @@
+{
+  "version": "1.7.0",
+  "environment": {
+    "os": "Linux",
+    "architecture": "x86_64",
+    "node": "22.15.0"
+  },
+  "focusedTests": {
+    "passed": 29,
+    "failed": 0
+  },
+  "benchmark": {
+    "scenario": "ano bissexto com 10.000 fatos e 100 séries, sem mutar dados",
+    "durationMs": 1010.7046200000001,
+    "status": "passed"
+  },
+  "manualTests": {
+    "physicalDevices": "not performed",
+    "privateDrive": "not performed",
+    "screenReader": "not performed",
+    "homologation": "pending"
+  },
+  "statusChangedByAgent": false,
+  "mergeByAgent": false,
+  "browser": {
+    "fullRun": {
+      "passed": 98,
+      "failed": 5,
+      "skipped": 3
+    },
+    "sequentialFinalReports": {
+      "passed": 6,
+      "failed": 0,
+      "retries": 0
+    },
+    "sequentialAffectedLegacy": {
+      "passed": 4,
+      "failed": 0,
+      "retries": 0
+    }
+  },
+  "developmentLink": {
+    "verified": true,
+    "pullRequest": 36,
+    "issue": 20,
+    "method": "GitHub public PR sidebar: Development",
+    "closingKeyword": "Closes #20",
+    "effect": "issue closes on merge by owner",
+    "source": "https://github.com/jcntck/jcntck.github.io/pull/36"
+  },
+  "browserAnnualLoad": [
+    {
+      "project": "mobile",
+      "records": 10000,
+      "additionalSeries": 100,
+      "year": 2028,
+      "durationMs": 1099,
+      "additionalWrites": 0,
+      "scope": "Fixture IndexedDB/Chromium, não é teste físico/Drive privado."
+    },
+    {
+      "project": "desktop",
+      "records": 10000,
+      "additionalSeries": 100,
+      "year": 2028,
+      "durationMs": 1082,
+      "additionalWrites": 0,
+      "scope": "Fixture IndexedDB/Chromium, não é teste físico/Drive privado."
+    }
+  ],
+  "implementationCI": {
+    "run": "https://github.com/jcntck/jcntck.github.io/actions/runs/53136028392",
+    "sha": "6886721a7f8c2812cc14d3fe376999aebb6a883c",
+    "conclusion": "success",
+    "vitest": 352,
+    "node": 17,
+    "browserPassed": 105,
+    "browserSkipped": 3
+  }
+}

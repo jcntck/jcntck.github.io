@@ -1,3 +1,4 @@
+import { ReportsPage } from './ReportsPage'
 import { formatDateTime } from '../../shared/presentation/date-time'
 import { CalendarPage } from './CalendarPage'
 import { QuickActionsPanel } from './QuickActionsPanel'
@@ -57,6 +58,7 @@ export function TimeTrackerPage() {
   return <section className="connection-page time-tracker-page"><div className="page-heading"><p className="eyebrow">SEU ESPAÇO PESSOAL</p><h1>Time Tracker</h1><p className="page-description">Organize suas atividades, planeje a rotina e acompanhe a sincronização dos seus dados.</p></div>
     <nav className="tracker-submenu" aria-label="Seções do Time Tracker">
       <NavLink to="/time-tracker/calendar">Calendário</NavLink>
+      <NavLink to="/time-tracker/reports">Relatórios</NavLink>
       <NavLink to="/time-tracker/entries">Apontamentos</NavLink>
       <NavLink to="/time-tracker/activities">Atividades</NavLink>
       <NavLink to="/time-tracker/categories">Categorias</NavLink>
@@ -67,6 +69,7 @@ export function TimeTrackerPage() {
     <Routes>
       <Route index element={<Navigate to="/time-tracker/calendar" replace/>}/>
       <Route path="calendar" element={<CalendarPage loading={loading} key={`calendar-${auth.identity?.googleId}`}/>}/>
+      <Route path="reports" element={<ReportsPage loading={loading} key={`reports-${auth.identity?.googleId}`}/>}/>
       <Route path="entries" element={<EntriesPage loading={loading} key={`entries-${auth.identity?.googleId}`}/>}/>
       <Route path="activities" element={<ActivityCatalog key={`activities-${auth.identity?.googleId}`} mode="activity"/>}/>
       <Route path="categories" element={<ActivityCatalog key={`categories-${auth.identity?.googleId}`} mode="category"/>}/>

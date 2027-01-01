@@ -22,6 +22,7 @@ Os documentos em `product/` descrevem funcionalidades planejadas e decisões de 
 | Documento | Conteúdo |
 | --- | --- |
 | [Time Tracker — visão de produto](product/time-tracker/README.md) | Objetivo, princípios, escopo do MVP e evolução planejada. |
+| [Planejamento de Time Analytics — 1.7.0](../openspec/changes/add-time-tracker-analytics/proposal.md) | Issue #20: proposta, design, specs e tarefas com matriz de aceitação; implementação 1.7.0 em revisão. |
 | [Time Tracking — 1.5.1 (arquivada)](../openspec/changes/archive/2026-12-30-add-time-tracker-time-tracking/proposal.md) | Change da issue #18: proposta, design, specs e tarefas arquivadas; publicação 1.5.1 conferida, com pendências manuais registradas. |
 
 ## Como interpretar estes documentos
@@ -41,6 +42,8 @@ Ao alterar autenticação, armazenamento, sincronização, implantação ou fron
 ADRs descrevem decisões; mudanças futuras devem registrar a substituição da decisão anterior, preservando o histórico. Uma entrega exclusivamente documental não incrementa a versão da aplicação nem publica o site. Veja o [fluxo documental](documentation-releases.md). As regras operacionais do repositório continuam em [AGENTS.md](../AGENTS.md).
 
 ## Contratos das novas entregas
+
+- [Time Analytics — 1.7.0](time-tracker-analytics-contract.md): fórmulas, comparação e leitura privada; [roteiro de teste](releases/1.7.0.md).
 
 - [Revisão de Quick Actions — 1.6.1](releases/1.6.1.md): comandos abaixo do calendário, homologação, produção e fechamento da change.
 - [Quick Actions Time Tracker — 1.6.0](time-tracker-quick-actions-contract.md): contexto, favoritas, troca integral, cadastro mínimo e recuperação. [Roteiro/evidências](releases/1.6.0.md).
